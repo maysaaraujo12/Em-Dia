@@ -1514,11 +1514,11 @@
         <h2>Sobre a Desenvolvedora</h2>
         <div class="dev-grid">
           <img id="devPortraitImg" class="dev-portrait" alt="Retrato ilustrado de Maysa Araújo" />
+          <img id="devPortraitImg" class="dev-portrait" alt="Retrato ilustrado de Maysa Araújo em outra postura" />
           <div>
             <p style="margin:0 0 8px;">
-              Criado por <strong>Maya Oliveira </strong>, moradora de Seul, na Coreia do Sul, é pós-graduada em Gestão Estratégica e
-              exerce a função há 5 anos em Seul, como Chefe do Departamento de Planejamento e Estratégia no Centro Empresarial Ganam. Tem dois cachorros
-              e um gato e adora passear na natureza, seja fazendo trilha ou acampando.
+              Criado por <strong>Maysa Araújo </strong>, moradora da Baixada Fluminense, no Estado do Rio de Janeiro, é pós-graduada em Administração Pública.
+              Atualmente trabalha no Instituto Força Jovem Bushido como Coordenadora Geral há 3 anos e Assessoria de Imprensa há 2 meses.
             </p>
             <p style="margin:0 0 8px;">
             <strong>Base e inspiração: </strong> Une a visão de organização e gestão estratégica à experiência prática de planejamento no dia a dia profissional.
@@ -1530,46 +1530,45 @@
       </section>
 
             <section id="contato" class="landing-section">
-              <div class="home-widgets-grid">
-             <!-- FILHO 2: TUDO DA DIREITA FICA DENTRO DESTE FORM -->
-          <div>
-         <h1>Traga sua ideia ou dúvida.</h1>
-          <p>
-            Estamos abertos a conversas com usuários, estudantes, equipes e parceiros que desejam
-      sugerir melhorias, tirar dúvidas ou compartilhar experiências com o <strong>Em Dia. </strong>
-             </p>
-            Fale diretamente pelo e-mail <strong>contato@exemplo.com</strong> ou envie uma mensagem:
-           </p>
+  <div class="home-widgets-grid" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 4rem; width: 100%;">
+    
+    <!-- Bloco 1: Coluna da Esquerda (Texto) -->
+    <div style="max-width: 480px;">
+      <h1>Traga sua ideia ou dúvida.</h1>
+      <p>
+        Estamos abertos a conversas com usuários, estudantes, equipes e parceiros que desejam
+        sugerir melhorias, tirar dúvidas ou compartilhar experiências com o <strong>Em Dia.</strong>
+      </p>
+      <p>
+        Fale diretamente pelo e-mail <strong>contato@exemplo.com</strong> ou envie uma mensagem:
+      </p>
+    </div>
+
+    <!-- Bloco 2: Coluna da Direita (Formulário) -->
+    <div class="panel-card" style="margin-left: auto; width: 100%; max-width: 420px;">
+      <h2>Contato</h2>
+      <form id="contactMessageForm" class="contact-form">
+        <div class="field-group">
+          <label for="contactName">Seu nome</label>
+          <input type="text" id="contactName" required placeholder="Digite seu nome" data-spellcheck="true" />
         </div>
+        <div class="field-group">
+          <label for="contactEmail">Seu e-mail</label>
+          <input type="email" id="contactEmail" required placeholder="voce@exemplo.com" />
+        </div>
+        <div class="field-group">
+          <label for="contactMessage">Mensagem</label>
+          <textarea id="contactMessage" rows="3" required placeholder="Escreva sua mensagem..." data-spellcheck="true"></textarea>
+        </div>
+        <div>
+          <button type="submit" class="primary">Enviar mensagem</button>
+        </div>
+        <div id="contactFeedback" class="section-sub"></div>
+      </form>
+    </div>
 
-        <div style="margin-right:0 0 100px;" </div>
-            
-
-   <!-- Bloco 2: Coluna da Direita -->
-            <div class="panel-card">
-        <h2>Contato</h2>
-        <p style="margin-top:0;">
-          <form id="contactMessageForm" class="contact-form">
-          <div class="field-group">
-            <label for="contactName">Seu nome</label>
-            <input type="text" id="contactName" required placeholder="Digite seu nome" data-spellcheck="true" />
-          </div>
-          <div class="field-group">
-            <label for="contactEmail">Seu e-mail</label>
-            <input type="email" id="contactEmail" required placeholder="voce@exemplo.com" />
-          </div>
-          <div class="field-group">
-            <label for="contactMessage">Mensagem</label>
-            <textarea id="contactMessage" rows="3" required placeholder="Escreva sua mensagem..." data-spellcheck="true"></textarea>
-          </div>
-          <div>
-            <button type="submit" class="primary">Enviar mensagem</button>
-          </div>
-          <div id="contactFeedback" class="section-sub"></div>
-        </form>
-            </div>
-              </div>
-      </section>
+  </div>
+</section>
     </main>
 
     <section id="authScreen" class="auth-wrapper hidden">
