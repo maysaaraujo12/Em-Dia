@@ -27,31 +27,33 @@
   align-items: center;
   gap: 24px;
 }
+
 .social-round-btn {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: none;
-  color: #000000;
+  background: transparent;
+  color: #111111;
   border: 1px solid #111111;
   text-decoration: none;
-  transition: background 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
+
 .social-round-btn svg {
-  width: 100%;
-  height: 100%;
+  width: 20px;
+  height: 20px;
   display: block;
 }
+
 .social-round-btn:hover {
-  background: #FFFFFF;
-  opacity: 0.9;
+  background: #111111;
+  color: #ffffff;
   transform: translateY(-1px);
 }
-    
-
     
     body.dark-theme {
       --bg: #0f1115;
@@ -1638,35 +1640,35 @@
     © 2026 <strong>Em Dia</strong> — Todos os direitos reservados.
   </div>
 
-  <div style="display: flex; align-items: center; gap: 12px;">
-
-<a
-  href="https://wa.me/5521974341995?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20o%20Em%20Dia."
+  <div class="social-links-row">
+  <a
+    href="https://wa.me/5521974341995?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20o%20Em%20Dia."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="WhatsApp"
     title="WhatsApp"
-    class="social-round-btn WhatsApp:hover"
+    class="social-round-btn"
   >
-    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" style="color" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.08c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.29.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.28 2.31 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"
+      ></path>
     </svg>
   </a>
-    
+
   <a
     href="https://www.instagram.com/maysaaraujo___/"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Instagram"
     title="Instagram"
-    class="social-round-btn Instagram:hover"
+    class="social-round-btn"
   >
-    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" style="color" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle>
     </svg>
   </a>
 
@@ -1676,10 +1678,13 @@
     rel="noopener noreferrer"
     aria-label="LinkedIn"
     title="LinkedIn"
-    class="social-round-btn LinkedIn:hover"
+    class="social-round-btn"
   >
-    <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true">
-      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"></path>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="4" ry="4" fill="currentColor"></rect>
+      <circle cx="8" cy="8.2" r="1.3" fill="#ffffff"></circle>
+      <rect x="6.8" y="10.8" width="2.4" height="6.4" rx="0.6" fill="#ffffff"></rect>
+      <path d="M11.2 10.8h2.3v0.9c0.4-0.6 1.1-1.1 2.1-1.1 1.7 0 2.6 1.1 2.6 2.9v3.9h-2.4v-3.5c0-0.9-0.4-1.5-1.2-1.5-0.7 0-1.1 0.5-1.3 1-0.1 0.2-0.1 0.5-0.1 0.8v3.4h-2.4z" fill="#ffffff"></path>
     </svg>
   </a>
 </div>
