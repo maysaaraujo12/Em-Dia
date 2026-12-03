@@ -1634,6 +1634,91 @@
         </div>
       </section>
 
+
+      <section id="termos" class="dev-layout">
+        <!-- LINKS NO RODAPÉ OU PRÓXIMO AO CADASTRO -->
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.85rem;">
+  <button
+    type="button"
+    id="openPrivacyModalBtn"
+    style="background: transparent; border: none; padding: 0; color: var(--text); text-decoration: underline; font-weight: 600; cursor: pointer;"
+  >
+    Política de Privacidade
+  </button>
+
+  <button
+    type="button"
+    id="openTermsModalBtn"
+    style="background: transparent; border: none; padding: 0; color: var(--text); text-decoration: underline; font-weight: 600; cursor: pointer;"
+  >
+    Termos e Condições
+  </button>
+</div>
+
+<!-- MODAL: POLÍTICA DE PRIVACIDADE -->
+<dialog id="privacyPolicyDialog" style="max-width: 680px; width: calc(100% - 24px);">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+    <h2 style="margin: 0; font-size: 1.2rem;">Política de Privacidade</h2>
+    <button type="button" id="closePrivacyTopBtn" aria-label="Fechar Política de Privacidade">✕</button>
+  </div>
+
+  <div
+    id="privacyPolicyContent"
+    style="max-height: 60vh; overflow-y: auto; padding-right: 6px; line-height: 1.65; font-size: 0.9rem; color: var(--text);"
+  >
+    <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+    <p>
+      Cole aqui o texto completo da sua <strong>Política de Privacidade</strong> do projeto <strong>Em Dia</strong>.
+      Você pode usar parágrafos <code>&lt;p&gt;</code>, subtítulos <code>&lt;h3&gt;</code> e listas <code>&lt;ul&gt;</code> para organizar as seções como coleta de dados, uso das informações, armazenamento local no navegador e contato.
+    </p>
+    <h3 style="margin: 16px 0 6px; font-size: 1rem;">1. Informações que tratamos</h3>
+    <p style="margin: 0 0 12px;">
+      Descreva aqui quais dados são informados pela pessoa usuária (como nome, e-mail, tarefas, notas e preferências de tema) e como eles são utilizados.
+    </p>
+    <h3 style="margin: 16px 0 6px; font-size: 1rem;">2. Contato</h3>
+    <p style="margin: 0;">
+      Em caso de dúvidas sobre privacidade, entre em contato pelo e-mail informado na seção de contato do site.
+    </p>
+  </div>
+
+  <div class="dialog-actions">
+    <button type="button" class="primary" id="closePrivacyBottomBtn">Fechar</button>
+  </div>
+</dialog>
+
+<!-- MODAL: TERMOS E CONDIÇÕES -->
+<dialog id="termsConditionsDialog" style="max-width: 680px; width: calc(100% - 24px);">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+    <h2 style="margin: 0; font-size: 1.2rem;">Termos e Condições</h2>
+    <button type="button" id="closeTermsTopBtn" aria-label="Fechar Termos e Condições">✕</button>
+  </div>
+
+  <div
+    id="termsConditionsContent"
+    style="max-height: 60vh; overflow-y: auto; padding-right: 6px; line-height: 1.65; font-size: 0.9rem; color: var(--text);"
+  >
+    <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+    <p>
+      Cole aqui o texto completo dos <strong>Termos e Condições</strong> de uso do <strong>Em Dia</strong>.
+      Explique as regras de utilização da plataforma, responsabilidades da pessoa usuária, limites de uso e alterações destes termos.
+    </p>
+    <h3 style="margin: 16px 0 6px; font-size: 1rem;">1. Aceitação e uso da plataforma</h3>
+    <p style="margin: 0 0 12px;">
+      Ao utilizar o Em Dia, a pessoa usuária concorda em cumprir as condições descritas neste documento e as leis aplicáveis.
+    </p>
+    <h3 style="margin: 16px 0 6px; font-size: 1rem;">2. Atualizações dos termos</h3>
+    <p style="margin: 0;">
+      Este documento pode ser atualizado periodicamente para refletir melhorias ou ajustes no serviço.
+    </p>
+  </div>
+
+  <div class="dialog-actions">
+    <button type="button" class="primary" id="closeTermsBottomBtn">Fechar</button>
+  </div>
+</dialog>
+
+      
+
       
 <footer style="margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted);">
   <div>
@@ -2723,6 +2808,51 @@
       e.target.reset();
     });
 
+const privacyPolicyDialogEl = document.getElementById("privacyPolicyDialog");
+const termsConditionsDialogEl = document.getElementById("termsConditionsDialog");
+
+function openLegalModal(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.showModal === "function") {
+    if (!dialogEl.open) dialogEl.showModal();
+  } else {
+    dialogEl.setAttribute("open", "");
+  }
+}
+
+function closeLegalModal(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.close === "function") {
+    dialogEl.close();
+  } else {
+    dialogEl.removeAttribute("open");
+  }
+}
+
+document.getElementById("openPrivacyModalBtn")?.addEventListener("click", () => {
+  openLegalModal(privacyPolicyDialogEl);
+});
+
+document.getElementById("openTermsModalBtn")?.addEventListener("click", () => {
+  openLegalModal(termsConditionsDialogEl);
+});
+
+document.getElementById("closePrivacyTopBtn")?.addEventListener("click", () => {
+  closeLegalModal(privacyPolicyDialogEl);
+});
+
+document.getElementById("closePrivacyBottomBtn")?.addEventListener("click", () => {
+  closeLegalModal(privacyPolicyDialogEl);
+});
+
+document.getElementById("closeTermsTopBtn")?.addEventListener("click", () => {
+  closeLegalModal(termsConditionsDialogEl);
+});
+
+document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => {
+  closeLegalModal(termsConditionsDialogEl);
+});
+    
     /* PÚBLICO: PÁGINA INICIAL + LOGIN / CRIAR CONTA */
     const publicAreaEl = document.getElementById("publicArea");
     const landingPageViewEl = document.getElementById("landingPageView");
