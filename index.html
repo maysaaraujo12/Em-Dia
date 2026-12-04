@@ -98,6 +98,53 @@
       color: var(--text);
     }
 
+.mood-energy-banner {
+  margin: 14px 0 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border-soft, #e5e7eb);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mood-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #111111;
+  color: #ffffff;
+}
+
+.mood-energy-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Destaque dinâmico nos cards de tarefas / lembretes conforme o  */
+body[data-energy-mode="light"] .task-non-essential {
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+
+body[data-energy-mode="light"] .task-essential,
+body[data-energy-mode="power"] .task-priority-high,
+body[data-energy-mode="dense"] .task-deep-work {
+  border-left: 3px solid #111111 !important;
+  padding-left: 10px;
+}
+
+    
     button {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -2005,11 +2052,11 @@ Estes Termos são regidos pelas leis do Brasil.
         <div class="home-header-card">
           <div>
             <h1 id="welcomeGreetingTitle">Que bom vê-lo novamente 😊</h1>
-            <div id="greetingMoodSubtitle" class="section-sub">Humor do dia: 😊 Motivado(a)</div>
+            <div id="greetingMoodSubtitle" class="section-sub"> do dia: 😊 Motivado(a)</div>
           </div>
 
           <div class="field-group" style="min-width:200px;">
-            <label for="moodSelect">Humor de hoje</label>
+            <label for="moodSelect"> de hoje</label>
             <select id="moodSelect">
               <option value="😊 Motivado(a)">😊 Motivado(a)</option>
               <option value="⚡ Focado(a)">⚡ Focado(a)</option>
@@ -2017,7 +2064,28 @@ Estes Termos são regidos pelas leis do Brasil.
               <option value="💪 Determinado(a)">💪 Determinado(a)</option>
               <option value="😴 Cansado(a)">😴 Cansado(a)</option>
             </select>
-          </div>
+
+            <div id="moodEnergyBanner" class="mood-energy-banner" data-mood-mode="dense">
+  <div class="mood-energy-info">
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <span id="moodBadgePill" class="mood-badge-pill">⚡ Foco Alto</span>
+      <strong id="moodModeTitle" style="font-size: 0.96rem;">Modo de hoje: Blocos de execução densos</strong>
+    </div>
+    <p id="moodModeDescription" style="margin: 6px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45;">
+      Priorizando tarefas de maior concentração e entregas de alto impacto.
+    </p>
+  </div>
+
+  <div class="mood-energy-actions">
+    <button type="button" id="splitShortStepsBtn" class="secondary-btn" style="display: none;">
+      ✂️ Dividir em passos curtos
+    </button>
+    <button type="button" id="solMoodActionBtn" class="primary">
+      ✨ Organizar com a Sol IA
+    </button>
+  </div>
+</div>           
+          </div>                
         </div>
 
         <div class="home-widgets-grid">
@@ -5255,7 +5323,7 @@ document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => 
         usuario: {
           nome: state.user.name || "Usuário",
           usuarioArroba: state.user.username || "",
-          humor: state.user.mood || ""
+          : state.user.mood || ""
         },
         totalQuadros: state.boards.length,
         limiteQuadros: MAX_BOARDS,
@@ -5420,7 +5488,7 @@ document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => 
           ? `Que bom vê-lo novamente, ${firstName} 😊`
           : "Que bom vê-lo novamente 😊";
         document.getElementById("greetingMoodSubtitle").textContent =
-          `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
+          ` do dia: ${state.user.mood || "😊 Motivado(a)"}`;
         quickNotepadEl.value = state.notepadText || "";
         renderEssentialTipsVisibility();
         renderMiniCalendar();
