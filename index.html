@@ -1718,26 +1718,26 @@
 
           <!-- Bloco 2: Coluna da Direita (Formulário) -->
           <div class="panel-card" style="width: 100%; max-width: 420px; flex: 1 1 320px;">
-            <h2>Contato</h2>
-            <form id="contactMessageForm" class="contact-form">
-              <div class="field-group">
-                <label for="contactName">Seu nome</label>
-                <input type="text" id="contactName" required placeholder="Digite seu nome" data-spellcheck="true" />
-              </div>
-              <div class="field-group">
-                <label for="contactEmail">Seu e-mail</label>
-                <input type="email" id="contactEmail" required placeholder="voce@exemplo.com" />
-              </div>
-              <div class="field-group">
-                <label for="contactMessage">Mensagem</label>
-                <textarea id="contactMessage" rows="3" required placeholder="Escreva sua mensagem..." data-spellcheck="true"></textarea>
-              </div>
-              <div>
-                <button type="submit" class="primary">Enviar mensagem</button>
-              </div>
-              <div id="contactFeedback" class="section-sub"></div>
-            </form>
-          </div>
+  <h2>Contato</h2>
+  <form id="contactMessageForm" class="contact-form">
+    <div class="field-group">
+      <label for="contactName">Seu nome</label>
+      <input type="text" id="contactName" name="nome" required placeholder="Digite seu nome" data-spellcheck="true" />
+    </div>
+    <div class="field-group">
+      <label for="contactEmail">Seu e-mail</label>
+      <input type="email" id="contactEmail" name="email" required placeholder="voce@exemplo.com" />
+    </div>
+    <div class="field-group">
+      <label for="contactMessage">Mensagem</label>
+      <textarea id="contactMessage" name="mensagem" rows="3" required placeholder="Escreva sua mensagem..." data-spellcheck="true"></textarea>
+    </div>
+    <div>
+      <button type="submit" id="contactSubmitBtn" class="primary">Enviar mensagem</button>
+    </div>
+    <div id="contactFeedback" class="section-sub"></div>
+  </form>
+</div>
         </div>
       </section>
 
