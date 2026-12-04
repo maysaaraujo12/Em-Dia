@@ -22,39 +22,6 @@
       --radius: 10px;
     }
 
-  .social-links-row {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.social-round-btn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  color: #111111;
-  border: 1px solid #111111;
-  text-decoration: none;
-  flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
-}
-
-.social-round-btn svg {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.social-round-btn:hover {
-  background: #111111;
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-    
     body.dark-theme {
       --bg: #0f1115;
       --surface: #171a21;
@@ -98,53 +65,6 @@
       color: var(--text);
     }
 
-.mood-energy-banner {
-  margin: 14px 0 18px;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: var(--surface, #ffffff);
-  border: 1px solid var(--border-soft, #e5e7eb);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.mood-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: #111111;
-  color: #ffffff;
-}
-
-.mood-energy-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* Destaque dinâmico nos cards de tarefas / lembretes conforme o  */
-body[data-energy-mode="light"] .task-non-essential {
-  opacity: 0.45;
-  transition: opacity 0.2s ease;
-}
-
-body[data-energy-mode="light"] .task-essential,
-body[data-energy-mode="power"] .task-priority-high,
-body[data-energy-mode="dense"] .task-deep-work {
-  border-left: 3px solid #111111 !important;
-  padding-left: 10px;
-}
-
-    
     button {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -175,6 +95,10 @@ body[data-energy-mode="dense"] .task-deep-work {
       border-color: var(--accent-color);
     }
 
+    body.dark-theme button.primary {
+      color: var(--bg);
+    }
+
     button.primary:hover:not(:disabled) {
       opacity: 0.9;
     }
@@ -195,6 +119,7 @@ body[data-energy-mode="dense"] .task-deep-work {
     input[type="email"],
     input[type="password"],
     input[type="date"],
+    input[type="search"],
     select,
     textarea {
       background: var(--surface);
@@ -264,86 +189,178 @@ body[data-energy-mode="dense"] .task-deep-work {
       padding: 32px 20px 64px;
     }
 
-    .hero-card {
+    .landing-block {
+      margin: 48px 0;
+    }
+
+    .features-columns {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
+      margin: 40px 0;
     }
 
-    .hero-card h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      line-height: 1.15;
+    .feature-col {
+      padding-right: 20px;
+      border-right: 1px solid var(--border-soft);
     }
 
-    .hero-card p {
-      margin: 0 0 18px;
+    .feature-col:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+
+    .feature-col h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .feature-col p {
+      margin: 0;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
-    .digital-clock-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
+    .about-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .about-col-text {
+      flex: 1 1 250px;
+      min-width: 240px;
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .about-col-photo {
+      flex: 0 0 280px;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .dev-photo {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      object-fit: contain;
       border-radius: 8px;
-      padding: 14px;
-      text-align: center;
+      display: block;
     }
 
-    .digital-clock-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .digital-clock-time {
-      font-size: 1.5rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      margin-top: 4px;
-    }
-
-    .landing-section {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .landing-section h2 {
-      margin: 0 0 12px;
-      font-size: 1.2rem;
-    }
-
-    .dev-grid {
-      display: grid;
-      grid-template-columns: 150px 1fr;
+    .about-col-details {
+      flex: 1 1 250px;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
       gap: 18px;
-      align-items: center;
+      line-height: 1.5;
+      font-size: 0.95rem;
     }
 
-    .dev-portrait {
-      width: 150px;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    .contact-split {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      flex-wrap: wrap;
+      width: 100%;
     }
 
     .contact-form {
       display: grid;
       gap: 12px;
       max-width: 560px;
+    }
+
+    .social-links-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-round-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .social-round-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .social-round-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+      transform: translateY(-1px);
+    }
+
+    .landing-footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      text-decoration: underline;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .legal-dialog-body {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      line-height: 1.65;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .legal-dialog-body h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+    }
+
+    .legal-dialog-body ul {
+      margin: 8px 0 16px 20px;
+      padding: 0;
+    }
+
+    .legal-dialog-body li {
+      margin-bottom: 8px;
     }
 
     /* AUTENTICAÇÃO */
@@ -1509,14 +1526,25 @@ body[data-energy-mode="dense"] .task-deep-work {
     }
 
     @media (max-width: 900px) {
-      .hero-card,
+      .features-columns,
       .home-widgets-grid,
       .insights-grid,
       .charts-grid,
       .kanban-board,
-      .settings-layout,
-      .dev-grid {
+      .settings-layout {
         grid-template-columns: 1fr;
+      }
+
+      .feature-col {
+        padding-right: 0;
+        padding-bottom: 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .feature-col:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
       }
 
       .modal-row-2 {
@@ -1546,129 +1574,114 @@ body[data-energy-mode="dense"] .task-deep-work {
     </header>
 
     <main id="landingPageView" class="landing-container">
-  <section id="inicio" class="dev-layout" style="margin-bottom: 50px;">
-    <div>
-      <h1 style="margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15;">
-        Organize suas tarefas, prazos e quadros com clareza.
-      </h1>
-      <p style="margin: 0 0 25px; color: var(--muted); font-size: 0.96rem; max-width: 760px;">
-        O <strong>Em Dia</strong> reúne quadros, calendário colorido por status, lembretes de prazo,
-        bloco de notas rápido e visualizações em Kanban, Cronograma, Tabela e Gantt.
-      </p>
-      <button type="button" class="primary" id="heroStartBtn">Começar agora</button>
-    </div>
-  </section>
-
-      <section class="dev-layout style="margin: 50px">
-  <div style="display: flex; align-items: stretch; gap: 24px; margin: 20px 0;">
-    <!-- EXPLICAÇÃO 1 -->
-    <div class="text-header" style="flex: 1; min-width: 0;">
-      <h2 style="margin: 0 0 8px;">O que é o aplicativo</h2>
-      <p style="margin: 0;">
-        O <strong>Em Dia</strong> é uma plataforma web de organização pessoal e em equipe que reúne quadros de
-        tarefas, calendário colorido por status, lembretes de prazo, bloco de notas e a assistente Sol em um só ambiente.
-      </p>
-    </div>
-
-    <!-- SEPARADOR 1 -->
-    <div style="width: 1px; background: var(--border-soft); flex-shrink: 0;"></div>
-
-    <!-- EXPLICAÇÃO 2 -->
-    <div class="text-header" style="flex: 1; min-width: 0;">
-      <h2 style="margin: 0 0 8px;">Para qual público</h2>
-      <p style="margin: 0;">
-        Foi criado para estudantes, profissionais autônomos, gestores, assessores, equipes de projetos e qualquer
-        pessoa que queira manter a rotina e os prazos sob controle.
-      </p>
-    </div>
-
-    <!-- SEPARADOR 2 -->
-    <div style="width: 1px; background: var(--border-soft); flex-shrink: 0;"></div>
-
-    <!-- EXPLICAÇÃO 3 -->
-    <div class="text-header" style="flex: 1; min-width: 0;">
-      <h2 style="margin: 0 0 8px;">Por que usá-lo</h2>
-      <p style="margin: 0;">
-        Porque une clareza visual, flexibilidade para adaptar o fluxo de trabalho e praticidade no dia a dia,
-        eliminando a necessidade de alternar entre várias ferramentas diferentes.
-      </p>
-    </div>
-  </div>
-</section>
-            <section id="sobre" class="dev-layout" style="margin: 50px 0; padding: 0; background: transparent; border: none; box-shadow: none;">
-  <h2 style="margin: 0 0 22px; font-size: 1.35rem; font-weight: 700; text-align: left;">
-    Sobre Me
-  </h2>
-
-  <div style="display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap;">
-    <!-- COLUNA ESQUERDA: TEXTO PRINCIPAL -->
-    <div class="text-header" style="flex: 1 1 250px; min-width: 240px; margin: 0; line-height: 1.55; font-size: 0.95rem; font-weight: 400;">
-      <p style="margin: 0;">
-        Bacharel em Administração Pública (UFF) com experiência na área Administrativa e gestão remota no terceiro setor, atuando como Coordenadora Geral,
-        Vice-Coordenadora da Comissão ODS e na comunicação institucional. Especialista na organização de fluxos de trabalho digitais, articulação entre equipes,
-        redação corporativa e consolidação de indicadores de impacto.
-      </p>
-    </div>
-
-    <!-- COLUNA DO MEIO: IMAGEM -->
-<div style="flex: 0 0 280px; max-width: 100%; display: flex; justify-content: center;">
-  <img
-    id="devPortraitImg"
-    style="width: 100%; max-width: 280px; height: auto; object-fit: contain; border-radius: 8px; display: block;"
-    class="dev-photo"
-    alt="Maysa Araújo"
-    src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%20width%3D%22600%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ded8cf%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23cbc3b8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22deskGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d8be96%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23c6aa81%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23wallGrad)%22%2F%3E%3Crect%20x%3D%22460%22%20y%3D%220%22%20width%3D%2222%22%20height%3D%22580%22%20fill%3D%22%23c2bab0%22%2F%3E%3Crect%20x%3D%22482%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22580%22%20fill%3D%22%23ebe5dc%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22340%22%20width%3D%22130%22%20height%3D%22240%22%20fill%3D%22%23c9bfa9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22380%22%20width%3D%22115%22%20height%3D%2222%22%20fill%3D%22%23e6dec8%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22425%22%20width%3D%22115%22%20height%3D%2222%22%20fill%3D%22%23efe9d8%22%2F%3E%3Cpath%20d%3D%22M165%20255%20C140%20165%2C%20225%2075%2C%20335%2090%20C440%20105%2C%20485%20195%2C%20455%20295%20C445%20335%2C%20405%20355%2C%20375%20345%20L215%20345%20C180%20340%2C%20170%20295%2C%20165%20255%20Z%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22145%22%20r%3D%2246%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22265%22%20cy%3D%22105%22%20r%3D%2252%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%22100%22%20r%3D%2254%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22395%22%20cy%3D%22130%22%20r%3D%2248%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22425%20cy%3D%22195%22%20r%3D%2244%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22185%20cy%3D%22215%22%20r%3D%2240%22%20fill%3D%22%23181615%22%2F%3E%3Cpath%20d%3D%22M275%20370%20L375%20370%20L385%20450%20L265%20450%20Z%22%20fill%3D%22%236d4732%22%2F%3E%3Cpath%20d%3D%22M135%20545%20C145%20455%2C%20220%20420%2C%20295%20420%20L385%20420%20C465%20420%2C%20525%20465%2C%20540%20620%20L125%20620%20Z%22%20fill%3D%22%231b1c20%22%2F%3E%3Cpath%20d%3D%22M245%20215%20C255%20155%2C%20395%20155%2C%20415%20225%20C428%20275%2C%20415%20350%2C%20365%20385%20C335%20405%2C%20295%20402%2C%20270%20375%20C242%20342%2C%20236%20270%2C%20245%20215%20Z%22%20fill%3D%22%23774e36%22%2F%3E%3Cpath%20d%3D%22M250%20205%20C270%20175%2C%20315%20172%2C%20335%20192%20C315%20205%2C%20285%20218%2C%20265%20245%20Z%22%20fill%3D%22%23181615%22%2F%3E%3Cpath%20d%3D%22M275%20232%20Q305%20222%20332%20232%22%20stroke%3D%22%231f1510%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M368%20232%20Q395%20224%20415%20234%22%20stroke%3D%22%231f1510%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%22305%22%20cy%3D%22252%22%20rx%3D%2214%22%20ry%3D%229%22%20fill%3D%22%23231712%22%2F%3E%3Ccircle%20cx%3D%22308%22%20cy%3D%22250%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.7%22%2F%3E%3Cellipse%20cx%3D%22388%22%20cy%3D%22254%22%20rx%3D%2214%22%20ry%3D%229%22%20fill%3D%22%23231712%22%2F%3E%3Ccircle%20cx%3D%22391%20cy%3D%22252%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%22306%22%20cy%3D%22254%22%20r%3D%2244%22%20fill%3D%22%23d9ecff%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%224.5%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22256%22%20r%3D%2244%22%20fill%3D%22%23d9ecff%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M350%20253%20Q348%20247%20346%20253%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M262%20252%20L242%20246%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M434%20256%20L452%20248%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M352%20258%20L346%20302%20Q356%20312%20368%20304%22%20stroke%3D%22%235b3926%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M326%20338%20Q352%20330%20378%20338%20Q354%20356%20326%20338%20Z%22%20fill%3D%22%238b5942%22%2F%3E%3Cpath%20d%3D%22M328%20338%20Q352%20341%20376%20338%22%20stroke%3D%22%234d2c1d%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M475%20510%20C515%20535%2C%20555%20585%2C%20585%20645%20L535%20670%20C505%20620%2C%20475%20585%2C%20445%20565%20Z%22%20fill%3D%22%236d4732%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22655%22%20width%3D%22600%22%20height%3D%22145%22%20fill%3D%22url(%23deskGrad)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22652%22%20width%3D%22600%22%20height%3D%226%22%20fill%3D%22%23e6cfab%22%2F%3E%3C%2Fsvg%3E"
-  />
-</div>
-
-    <!-- COLUNA DIREITA: DEMAIS ITENS UM DEBAIXO DO OUTRO -->
-    <div style="flex: 1 1 250px; min-width: 240px; display: flex; flex-direction: column; gap: 18px; line-height: 1.5; font-size: 0.95rem;">
-      <p style="margin: 0; font-weight: 700; font-size: 1rem;">
-        O que me motiva
-      </p>
-
-      <div class="text-header">
-                <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Fé</h3>
-        <p style="margin: 0; font-size: 0.95rem; font-weight: 400;">
-          Meu relacionamento com Deus é o fundamento de tudo que eu faço.
+      <section id="inicio" style="margin-bottom: 48px;">
+        <h1 style="margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15;">
+          Organize suas tarefas, prazos e quadros com clareza.
+        </h1>
+        <p style="margin: 0 0 24px; color: var(--muted); font-size: 0.96rem; max-width: 760px;">
+          O <strong>Em Dia</strong> reúne quadros, calendário colorido por status, lembretes de prazo,
+          bloco de notas rápido e visualizações em Kanban, Cronograma, Tabela e Gantt.
         </p>
-      </div>
+        <button type="button" class="primary" id="heroStartBtn">Começar agora</button>
+      </section>
 
-      <div class="text-header">
-               <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Hobbies</h3>
-        <p style="margin: 0; font-size: 0.95rem; font-weight: 400;">
-          Gosto de escrever sobre assuntos religiosos e desenhar à lápis.
-        </p>
-      </div>
+      <section class="features-columns">
+        <div class="feature-col">
+          <h2>O que é o aplicativo</h2>
+          <p>
+            O <strong>Em Dia</strong> é uma plataforma web de organização pessoal e em equipe que reúne quadros de
+            tarefas, calendário colorido por status, lembretes de prazo, bloco de notas e a assistente Sol em um só ambiente.
+          </p>
+        </div>
 
-      <div class="text-header">
-                <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Gostos Pessoais</h3>
-        <p style="margin: 0; font-size: 0.95rem; font-weight: 400;">
-          Gosto de ouvir música sul coreana, assistir animes e jogar vídeo game.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-        
+        <div class="feature-col">
+          <h2>Para qual público</h2>
+          <p>
+            Foi criado para estudantes, profissionais autônomos, gestores, assessores, equipes de projetos e qualquer
+            pessoa que queira manter a rotina e os prazos sob controle.
+          </p>
+        </div>
 
-      <section id="contato" class="dev-layout style="margin: 50px">
-        <div class="home-widgets-grid" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 4rem; 
-          width: 100%; margin-top: 20;">
-         <!-- Bloco 1: Coluna da Esquerda (Texto) -->
-          <div style="max-width: 480px;">
-            <h1>Traga sua ideia ou dúvida.</h1>
-            <p>
+        <div class="feature-col">
+          <h2>Por que usá-lo</h2>
+          <p>
+            Porque une clareza visual, flexibilidade para adaptar o fluxo de trabalho e praticidade no dia a dia,
+            eliminando a necessidade de alternar entre várias ferramentas diferentes.
+          </p>
+        </div>
+      </section>
+
+      <section id="sobre" class="landing-block">
+        <h2 style="margin: 0 0 22px; font-size: 1.35rem; font-weight: 700;">
+          Sobre Mim
+        </h2>
+
+        <div class="about-grid">
+          <!-- COLUNA ESQUERDA: TEXTO PRINCIPAL -->
+          <div class="about-col-text">
+            <p style="margin: 0;">
+              Bacharel em Administração Pública (UFF) com experiência na área Administrativa e gestão remota no terceiro setor, atuando como Coordenadora Geral,
+              Vice-Coordenadora da Comissão ODS e na comunicação institucional. Especialista na organização de fluxos de trabalho digitais, articulação entre equipes,
+              redação corporativa e consolidação de indicadores de impacto.
+            </p>
+          </div>
+
+          <!-- COLUNA DO MEIO: IMAGEM -->
+          <div class="about-col-photo">
+            <img
+              id="devPortraitImg"
+              class="dev-photo"
+              alt="Maysa Araújo"
+              src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20800%22%20width%3D%22600%22%20height%3D%22800%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23ded8cf%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23cbc3b8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22deskGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d8be96%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23c6aa81%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22600%22%20height%3D%22800%22%20fill%3D%22url(%23wallGrad)%22%2F%3E%3Crect%20x%3D%22460%22%20y%3D%220%22%20width%3D%2222%22%20height%3D%22580%22%20fill%3D%22%23c2bab0%22%2F%3E%3Crect%20x%3D%22482%22%20y%3D%220%22%20width%3D%2212%22%20height%3D%22580%22%20fill%3D%22%23ebe5dc%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22340%22%20width%3D%22130%22%20height%3D%22240%22%20fill%3D%22%23c9bfa9%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22380%22%20width%3D%22115%22%20height%3D%2222%22%20fill%3D%22%23e6dec8%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22425%22%20width%3D%22115%22%20height%3D%2222%22%20fill%3D%22%23efe9d8%22%2F%3E%3Cpath%20d%3D%22M165%20255%20C140%20165%2C%20225%2075%2C%20335%2090%20C440%20105%2C%20485%20195%2C%20455%20295%20C445%20335%2C%20405%20355%2C%20375%20345%20L215%20345%20C180%20340%2C%20170%20295%2C%20165%20255%20Z%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22145%22%20r%3D%2246%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22265%22%20cy%3D%22105%22%20r%3D%2252%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%22100%22%20r%3D%2254%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22395%22%20cy%3D%22130%22%20r%3D%2248%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22425%22%20cy%3D%22195%22%20r%3D%2244%22%20fill%3D%22%23181615%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22215%22%20r%3D%2240%22%20fill%3D%22%23181615%22%2F%3E%3Cpath%20d%3D%22M275%20370%20L375%20370%20L385%20450%20L265%20450%20Z%22%20fill%3D%22%236d4732%22%2F%3E%3Cpath%20d%3D%22M135%20545%20C145%20455%2C%20220%20420%2C%20295%20420%20L385%20420%20C465%20420%2C%20525%20465%2C%20540%20620%20L125%20620%20Z%22%20fill%3D%22%231b1c20%22%2F%3E%3Cpath%20d%3D%22M245%20215%20C255%20155%2C%20395%20155%2C%20415%20225%20C428%20275%2C%20415%20350%2C%20365%20385%20C335%20405%2C%20295%20402%2C%20270%20375%20C242%20342%2C%20236%20270%2C%20245%20215%20Z%22%20fill%3D%22%23774e36%22%2F%3E%3Cpath%20d%3D%22M250%20205%20C270%20175%2C%20315%20172%2C%20335%20192%20C315%20205%2C%20285%20218%2C%20265%20245%20Z%22%20fill%3D%22%23181615%22%2F%3E%3Cpath%20d%3D%22M275%20232%20Q305%20222%20332%20232%22%20stroke%3D%22%231f1510%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M368%20232%20Q395%20224%20415%20234%22%20stroke%3D%22%231f1510%22%20stroke-width%3D%225%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%22305%22%20cy%3D%22252%22%20rx%3D%2214%22%20ry%3D%229%22%20fill%3D%22%23231712%22%2F%3E%3Ccircle%20cx%3D%22308%22%20cy%3D%22250%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.7%22%2F%3E%3Cellipse%20cx%3D%22388%22%20cy%3D%22254%22%20rx%3D%2214%22%20ry%3D%229%22%20fill%3D%22%23231712%22%2F%3E%3Ccircle%20cx%3D%22391%22%20cy%3D%22252%22%20r%3D%223%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%22306%22%20cy%3D%22254%22%20r%3D%2244%22%20fill%3D%22%23d9ecff%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%224.5%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22256%22%20r%3D%2244%22%20fill%3D%22%23d9ecff%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%224.5%22%2F%3E%3Cpath%20d%3D%22M350%20253%20Q348%20247%20346%20253%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M262%20252%20L242%20246%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M434%20256%20L452%20248%22%20stroke%3D%22%23d8b89a%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M352%20258%20L346%20302%20Q356%20312%20368%20304%22%20stroke%3D%22%235b3926%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M326%20338%20Q352%20330%20378%20338%20Q354%20356%20326%20338%20Z%22%20fill%3D%22%238b5942%22%2F%3E%3Cpath%20d%3D%22M328%20338%20Q352%20341%20376%20338%22%20stroke%3D%22%234d2c1d%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M475%20510%20C515%20535%2C%20555%20585%2C%20585%20645%20L535%20670%20C505%20620%2C%20475%20585%2C%20445%20565%20Z%22%20fill%3D%22%236d4732%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22655%22%20width%3D%22600%22%20height%3D%22145%22%20fill%3D%22url(%23deskGrad)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22652%22%20width%3D%22600%22%20height%3D%226%22%20fill%3D%22%23e6cfab%22%2F%3E%3C%2Fsvg%3E"
+            />
+          </div>
+
+          <!-- COLUNA DIREITA: DEMAIS ITENS UM DEBAIXO DO OUTRO -->
+          <div class="about-col-details">
+            <p style="margin: 0; font-weight: 700; font-size: 1rem;">
+              O que me motiva
+            </p>
+
+            <div>
+              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Fé</h3>
+              <p style="margin: 0; font-size: 0.95rem;">
+                Meu relacionamento com Deus é o fundamento de tudo que eu faço.
+              </p>
+            </div>
+
+            <div>
+              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Hobbies</h3>
+              <p style="margin: 0; font-size: 0.95rem;">
+                Gosto de escrever sobre assuntos religiosos e desenhar à lápis.
+              </p>
+            </div>
+
+            <div>
+              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Gostos Pessoais</h3>
+              <p style="margin: 0; font-size: 0.95rem;">
+                Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="landing-block">
+        <div class="contact-split">
+          <!-- Bloco 1: Coluna da Esquerda (Texto) -->
+          <div style="max-width: 480px; flex: 1 1 300px;">
+            <h2 style="margin: 0 0 12px; font-size: 1.5rem;">Traga sua ideia ou dúvida.</h2>
+            <p style="color: var(--muted);">
               Estamos abertos a conversas com usuários, estudantes, equipes e parceiros que desejam
-              sugerir melhorias, tirar dúvidas ou compartilhar experiências com o <strong>Em Dia.</strong>
+              sugerir melhorias, tirar dúvidas ou compartilhar experiências com o <strong>Em Dia</strong>.
             </p>
             <p>
-              Fale diretamente pelo e-mail <a href="mailto:maysavieiradearaujo@gmail.co"> clique aqui</a>  ou envie uma mensagem:
+              Fale diretamente pelo e-mail <a href="mailto:maysavieiradearaujo@gmail.com">clique aqui</a> ou envie uma mensagem:
             </p>
           </div>
 
           <!-- Bloco 2: Coluna da Direita (Formulário) -->
-          <div class="panel-card" style="margin-left: auto; width: 100%; max-width: 420px;">
+          <div class="panel-card" style="width: 100%; max-width: 420px; flex: 1 1 320px;">
             <h2>Contato</h2>
             <form id="contactMessageForm" class="contact-form">
               <div class="field-group">
@@ -1692,283 +1705,75 @@ body[data-energy-mode="dense"] .task-deep-work {
         </div>
       </section>
 
+      <section class="landing-block">
+        <div class="social-links-row">
+          <a
+            href="https://wa.me/5521974341995?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20o%20Em%20Dia."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+            class="social-round-btn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.08c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.29.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.28 2.31 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"
+              ></path>
+            </svg>
+          </a>
 
- <section class="dev-layout style="margin: 50px">
+          <a
+            href="https://www.instagram.com/maysaaraujo___/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+            class="social-round-btn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle>
+            </svg>
+          </a>
 
-   <div class="social-links-row">
-  <a
-    href="https://wa.me/5521974341995?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20o%20Em%20Dia."
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp"
-    title="WhatsApp"
-    class="social-round-btn"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.75 14.08c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.45.27-.29.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.23 1.6 1.99 1.1.98 2.03 1.28 2.31 1.43.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"
-      ></path>
-    </svg>
-  </a>
-
-  <a
-    href="https://www.instagram.com/maysaaraujo___/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-    title="Instagram"
-    class="social-round-btn"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
-      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
-      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle>
-    </svg>
-  </a>
-
-  <a
-    href="https://www.linkedin.com/in/maysavieiradearaujo/"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="LinkedIn"
-    title="LinkedIn"
-    class="social-round-btn"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="4" ry="4" fill="currentColor"></rect>
-      <circle cx="8" cy="8.2" r="1.3" fill="#ffffff"></circle>
-      <rect x="6.8" y="10.8" width="2.4" height="6.4" rx="0.6" fill="#ffffff"></rect>
-      <path d="M11.2 10.8h2.3v0.9c0.4-0.6 1.1-1.1 2.1-1.1 1.7 0 2.6 1.1 2.6 2.9v3.9h-2.4v-3.5c0-0.9-0.4-1.5-1.2-1.5-0.7 0-1.1 0.5-1.3 1-0.1 0.2-0.1 0.5-0.1 0.8v3.4h-2.4z" fill="#ffffff"></path>
-    </svg>
-  </a>
-</div>
+          <a
+            href="https://www.linkedin.com/in/maysavieiradearaujo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            class="social-round-btn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4" ry="4" fill="currentColor"></rect>
+              <circle cx="8" cy="8.2" r="1.3" fill="var(--bg)"></circle>
+              <rect x="6.8" y="10.8" width="2.4" height="6.4" rx="0.6" fill="var(--bg)"></rect>
+              <path d="M11.2 10.8h2.3v0.9c0.4-0.6 1.1-1.1 2.1-1.1 1.7 0 2.6 1.1 2.6 2.9v3.9h-2.4v-3.5c0-0.9-0.4-1.5-1.2-1.5-0.7 0-1.1 0.5-1.3 1-0.1 0.2-0.1 0.5-0.1 0.8v3.4h-2.4z" fill="var(--bg)"></path>
+            </svg>
+          </a>
+        </div>
       </section>
-     
 
-      
-<footer style="margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted);">
-  <div>
-    © 2026 <strong>Em Dia</strong> — Todos os direitos reservados.
-  </div>
+      <footer class="landing-footer">
+        <div>
+          © 2026 <strong>Em Dia</strong> — Todos os direitos reservados.
+        </div>
 
-  <!-- LINKS NO RODAPÉ OU PRÓXIMO AO CADASTRO -->
-<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.85rem;">
-  <button
-    type="button"
-    id="openPrivacyModalBtn"
-    style="background: transparent; border: none; padding: 0; color: var(--text); text-decoration: underline; font-weight: 600; cursor: pointer;"
-  >
-    Política de Privacidade
-  </button>
+        <div class="footer-legal-links">
+          <button type="button" id="openPrivacyModalBtn" class="footer-link-btn">
+            Política de Privacidade
+          </button>
 
-  <button
-    type="button"
-    id="openTermsModalBtn"
-    style="background: transparent; border: none; padding: 0; color: var(--text); text-decoration: underline; font-weight: 600; cursor: pointer;"
-  >
-    Termos e Condições
-  </button>
-</div>
+          <button type="button" id="openTermsModalBtn" class="footer-link-btn">
+            Termos e Condições
+          </button>
+        </div>
+      </footer>
+    </main>
 
-<!-- MODAL: POLÍTICA DE PRIVACIDADE -->
-<dialog id="privacyPolicyDialog" style="max-width: 680px; width: calc(100% - 24px);">
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
-    <h2 style="margin: 0; font-size: 1.2rem;">Política de Privacidade</h2>
-    <button type="button" id="closePrivacyTopBtn" aria-label="Fechar Política de Privacidade">✕</button>
-  </div>
-
-  <div
-    id="privacyPolicyContent"
-    style="max-height: 60vh; overflow-y: auto; padding-right: 6px; line-height: 1.65; font-size: 0.9rem; color: var(--text);"
-  >
-    <p><strong>Última atualização:</strong> Dezembro de 2026</p>
-    <p>
-  A sua privacidade é muito importante. Esta Política de Privacidade explica de forma transparente como os seus dados pessoais são coletados, 
-      usados e protegidos no Em Dia, operado pela desenvolvedora independente Maysa Araujo, em conformidade com a Lei Geral de Proteção de 
-      Dados (LGPD – Lei nº 13.709/2018).
-
-<h3> <strong> 1. Coletamos apenas o estritamente necessário para que o site funcione bem para você:</strong> </h3>
-      <ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-               Dados de Cadastro: Seu nome (ou apelido), endereço de e-mail e senha (armazenada de forma criptografada).
-       </li>
-         <li style="margin-bottom: 8px;">
-Dados de Uso (Suas Tarefas): Os títulos, descrições, datas e listas das tarefas que você cria dentro da plataforma.
-       </li>
-<li style="margin-bottom: 8px;">
-Dados Técnicos Básicos: Endereço IP, tipo de navegador e cookies essenciais para manter sua sessão ativa (login) e garantir a segurança do site.
-       </li>
-      </ul>
-
-      <p>
-<h3> <strong>2. Seus dados são utilizados exclusivamente para: </strong> </h3>
-<ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-Criar e gerenciar sua conta de acesso;
-       </li>
-  <li style="margin-bottom: 8px;">
-Salvar, sincronizar e exibir suas tarefas na interface do site;
-       </li>
-    <li style="margin-bottom: 8px;">
-Enviar comunicações essenciais (como recuperação de senha ou avisos importantes sobre o sistema);
-       </li>
-   <li style="margin-bottom: 8px;">
-Corrigir bugs e melhorar a estabilidade da plataforma.
-       </li>
-   <li style="margin-bottom: 8px;">
-Compromisso: Eu não vendo, alugo ou comercializo seus dados pessoais ou o conteúdo das suas tarefas para terceiros, nem utilizo suas anotações para exibir anúncios direcionados.
-       </li>
-</ul>
-        </p>
-
-  <p> 
-    <h3> <strong>3. Compartilhamento com Serviços Terceiros</strong> </h3> </p>
-    <p>Para colocar o site no ar, utilizo serviços de infraestrutura confiáveis (como provedores de hospedagem, banco de dados e envio de e-mails 
-    transacionais). Esses parceiros processam os dados apenas para manter a infraestrutura funcionando e seguem padrões rigorosos de segurança.</p>
-
-  <p>
-    <h3> <strong>4. Armazenamento e Segurança</strong> </h3>
-<ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-Criar e gerenciar sua Suas senhas são protegidas por criptografia (hash) e a comunicação com o site é feita via protocolo seguro (HTTPS).
-       </li>
-  <li style="margin-bottom: 8px;">
-Seus dados ficam armazenados enquanto sua conta estiver ativa.
-       </li>
-</ul>
-  </p>
-
-<p> 
-    <h3> <strong>5. Como titular dos dados, você tem o direito de, a qualquer momento:</strong> </h3>
-<ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-Acessar e corrigir seus dados cadastrais diretamente no seu perfil;
-       </li>
-  <li style="margin-bottom: 8px;">
-Exportar suas tarefas (caso a funcionalidade esteja disponível) ou solicitar informações sobre seus dados;
-       </li>
-   <li style="margin-bottom: 8px;">
-Excluir sua conta: Ao excluir sua conta, seus dados pessoais e suas tarefas serão permanentemente apagados do banco de dados ativo em até 30 dias (salvo obrigações legais de retenção).
-       </li>
-</ul>
-  </p>
-
-<p> 
-    <h3> <strong>6. Cookies</strong> </h3>
-</p>
-    <p>
-Utilizamos apenas cookies essenciais para autenticação (para você não precisar fazer login a cada clique) e preferências básicas de interface (como tema claro/escuro).
-</p>
-
-<p> 
-    <h3> <strong>7. Contato</strong> </h3> </p>
-<p>Para exercer seus direitos da LGPD ou tirar dúvidas sobre privacidade, entre em contato diretamente comigo pelo e-mail: <a href="mailto:maysavieiradearaujo@gmail.co">Enviar e-mail</a> 
-</p>
-  </div>
-
-  <div class="dialog-actions">
-    <button type="button" class="primary" id="closePrivacyBottomBtn">Fechar</button>
-  </div>
-</dialog>
-
-<!-- MODAL: TERMOS E CONDIÇÕES -->
-<dialog id="termsConditionsDialog" style="max-width: 680px; width: calc(100% - 24px);">
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
-    <h2 style="margin: 0; font-size: 1.2rem;">Termos e Condições</h2>
-    <button type="button" id="closeTermsTopBtn" aria-label="Fechar Termos e Condições">✕</button>
-  </div>
-
-  <div
-    id="termsConditionsContent"
-    style="max-height: 60vh; overflow-y: auto; padding-right: 6px; line-height: 1.65; font-size: 0.9rem; color: var(--text);"
-  >
-    <p>
-     <strong>Última atualização:</strong> Dezembro de 2026</p>
-          <p>
-      Olá! Estes Termos e Condições de Uso ("Termos") regulam o acesso e o uso do Em dia, uma ferramenta online de gestão de tarefas e produtividade criada e mantida de forma independente por Maysa Araújo.
-      Ao criar uma conta ou utilizar a Plataforma, você concorda com as regras abaixo. Se não concordar, por favor, não utilize o serviço.
-</p>
-     <p>
-      <h3 <strong>1. O Serviço</strong> </h3>
-       <p>O Em Dia é um aplicativo web projetado para ajudar você a organizar suas tarefas, listas, prazos e projetos pessoais ou profissionais de forma simples.
-</p>
-</p>
-    <p>
-    <h3 <strong> 2. Sua Conta </strong> </h3>
-      <ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-    Cadastro: Para usar a Plataforma, você precisa fornecer um e-mail válido e criar uma senha. Você deve ter pelo menos 18 anos (ou autorização dos responsáveis).
-  </li>
-        <li style="margin-bottom: 8px;">
-      Segurança: Você é responsável por manter sua senha segura e por tudo o que acontece na sua conta.
-          </li>
-      </ul>
-</p>
-<p>
-  <h3 <strong> 3. Seus Dados e Conteúdo </strong> </h3>
-  <ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-  O que é seu, continua seu: Todas as tarefas, notas, listas e textos que você cria na Plataforma pertencem exclusivamente a você. Eu não reivindico propriedade sobre o seu conteúdo e o utilizo apenas para fazer o sistema funcionar para você.
-  </li>
-        <li style="margin-bottom: 8px;">
-  Propriedade do Site: O código, o visual, a marca e a estrutura do Em Dia são de propriedade intelectual da Desenvolvedora.
-          </li>
-      </ul>
-</p>
-    <p>
-    <h3 <strong> 4. Uso Aceitável </strong> </h3>
-       Você concorda em utilizar a Plataforma de boa-fé e não deve:
-      <ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-            Usar o site para atividades ilegais ou armazenar conteúdo ilícito;
-  </li>
-        <li style="margin-bottom: 8px;">
-      Tentar invadir, sobrecarregar, fazer engenharia reversa ou explorar falhas de segurança do sistema;
-          </li>
-          <li style="margin-bottom: 8px;">
-      Usar robôs ou scripts automatizados para extrair dados da Plataforma.
-          </li>
-        </ul>
-</p>
-    <p>
-      <h3 <strong>5. Disponibilidade e Limitação de Responsabilidade</strong> </h3>
-      <ul style="margin: 10px 0 16px 20px; padding: 0; line-height: 1.65;">
-     <li style="margin-bottom: 8px;">
-      Por ser um projeto desenvolvido e mantido de forma independente, faço o meu melhor para manter o Em Dia sempre online, rápido e seguro. No entanto, o serviço é fornecido "como está".
-  </li>
-        <li style="margin-bottom: 8px;">
-      Podem ocorrer instabilidades temporárias ou pausas para manutenção e melhorias.
-  </li>
-        <li style="margin-bottom: 8px;">
-      Não me responsabilizo por eventuais perdas de dados decorrentes de falhas técnicas imprevistas — recomendo que você mantenha cópias de segurança (backups) de informações extremamente críticas.
-  </li>
-         </ul>
-</p>
-    <p>
-<h3 <strong>6. Encerramento e Alterações</strong> </h3>
-      <p>
-Você pode excluir sua conta a qualquer momento. Também me reservo o direito de suspender contas que violem estes Termos ou de atualizar 
-        este documento futuramente (avisando você por e-mail ou no próprio site caso haja mudanças importantes).
-</p>
-    </p>
-    <p>
-<h3 <strong>7. Contato e Foro </strong> </h3>
-Estes Termos são regidos pelas leis do Brasil. 
-      <p> Se tiver qualquer dúvida, sugestão ou precisar de suporte, fale diretamente comigo 
-      pelo e-mail: <a href="mailto:maysavieiradearaujo@gmail.co">Enviar e-mail</a>   
-    </p>
-  </p>
-       </div>
-
-  <div class="dialog-actions">
-    <button type="button" class="primary" id="closeTermsBottomBtn">Fechar</button>
-  </div>
-</dialog>
-  
-</footer>
-          </main>
-
+    <!-- TELA DE AUTENTICAÇÃO -->
     <section id="authScreen" class="auth-wrapper hidden">
       <div class="auth-card">
         <div style="margin-bottom:12px;">
@@ -2030,6 +1835,157 @@ Estes Termos são regidos pelas leis do Brasil.
     </section>
   </div>
 
+  <!-- MODAL: POLÍTICA DE PRIVACIDADE -->
+  <dialog id="privacyPolicyDialog" style="max-width: 680px; width: calc(100% - 24px);">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+      <h2 style="margin: 0; font-size: 1.2rem;">Política de Privacidade</h2>
+      <button type="button" id="closePrivacyTopBtn" aria-label="Fechar Política de Privacidade">✕</button>
+    </div>
+
+    <div id="privacyPolicyContent" class="legal-dialog-body">
+      <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+      <p>
+        A sua privacidade é muito importante. Esta Política de Privacidade explica de forma transparente como os seus dados pessoais são coletados,
+        usados e protegidos no Em Dia, operado pela desenvolvedora independente Maysa Araújo, em conformidade com a Lei Geral de Proteção de
+        Dados (LGPD – Lei nº 13.709/2018).
+      </p>
+
+      <h3>1. Coletamos apenas o estritamente necessário para que o site funcione bem para você:</h3>
+      <ul>
+        <li>
+          <strong>Dados de Cadastro:</strong> Seu nome (ou apelido), endereço de e-mail e senha (armazenada de forma criptografada).
+        </li>
+        <li>
+          <strong>Dados de Uso (Suas Tarefas):</strong> Os títulos, descrições, datas e listas das tarefas que você cria dentro da plataforma.
+        </li>
+        <li>
+          <strong>Dados Técnicos Básicos:</strong> Endereço IP, tipo de navegador e cookies essenciais para manter sua sessão ativa (login) e garantir a segurança do site.
+        </li>
+      </ul>
+
+      <h3>2. Seus dados são utilizados exclusivamente para:</h3>
+      <ul>
+        <li>Criar e gerenciar sua conta de acesso;</li>
+        <li>Salvar, sincronizar e exibir suas tarefas na interface do site;</li>
+        <li>Enviar comunicações essenciais (como recuperação de senha ou avisos importantes sobre o sistema);</li>
+        <li>Corrigir bugs e melhorar a estabilidade da plataforma;</li>
+        <li><strong>Compromisso:</strong> Eu não vendo, alugo ou comercializo seus dados pessoais ou o conteúdo das suas tarefas para terceiros, nem utilizo suas anotações para exibir anúncios direcionados.</li>
+      </ul>
+
+      <h3>3. Compartilhamento com Serviços Terceiros</h3>
+      <p>
+        Para colocar o site no ar, utilizo serviços de infraestrutura confiáveis (como provedores de hospedagem, banco de dados e envio de e-mails
+        transacionais). Esses parceiros processam os dados apenas para manter a infraestrutura funcionando e seguem padrões rigorosos de segurança.
+      </p>
+
+      <h3>4. Armazenamento e Segurança</h3>
+      <ul>
+        <li>Suas senhas são protegidas por criptografia (hash) e a comunicação com o site é feita via protocolo seguro (HTTPS).</li>
+        <li>Seus dados ficam armazenados enquanto sua conta estiver ativa.</li>
+      </ul>
+
+      <h3>5. Como titular dos dados, você tem o direito de, a qualquer momento:</h3>
+      <ul>
+        <li>Acessar e corrigir seus dados cadastrais diretamente no seu perfil;</li>
+        <li>Exportar suas tarefas (caso a funcionalidade esteja disponível) ou solicitar informações sobre seus dados;</li>
+        <li><strong>Excluir sua conta:</strong> Ao excluir sua conta, seus dados pessoais e suas tarefas serão permanentemente apagados do banco de dados ativo em até 30 dias (salvo obrigações legais de retenção).</li>
+      </ul>
+
+      <h3>6. Cookies</h3>
+      <p>
+        Utilizamos apenas cookies essenciais para autenticação (para você não precisar fazer login a cada clique) e preferências básicas de interface (como tema claro/escuro).
+      </p>
+
+      <h3>7. Contato</h3>
+      <p>
+        Para exercer seus direitos da LGPD ou tirar dúvidas sobre privacidade, entre em contato diretamente comigo pelo e-mail:
+        <a href="mailto:maysavieiradearaujo@gmail.com">Enviar e-mail</a>.
+      </p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="primary" id="closePrivacyBottomBtn">Fechar</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL: TERMOS E CONDIÇÕES -->
+  <dialog id="termsConditionsDialog" style="max-width: 680px; width: calc(100% - 24px);">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+      <h2 style="margin: 0; font-size: 1.2rem;">Termos e Condições</h2>
+      <button type="button" id="closeTermsTopBtn" aria-label="Fechar Termos e Condições">✕</button>
+    </div>
+
+    <div id="termsConditionsContent" class="legal-dialog-body">
+      <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+      <p>
+        Olá! Estes Termos e Condições de Uso ("Termos") regulam o acesso e o uso do Em Dia, uma ferramenta online de gestão de tarefas e produtividade criada e mantida de forma independente por Maysa Araújo.
+        Ao criar uma conta ou utilizar a Plataforma, você concorda com as regras abaixo. Se não concordar, por favor, não utilize o serviço.
+      </p>
+
+      <h3>1. O Serviço</h3>
+      <p>
+        O Em Dia é um aplicativo web projetado para ajudar você a organizar suas tarefas, listas, prazos e projetos pessoais ou profissionais de forma simples.
+      </p>
+
+      <h3>2. Sua Conta</h3>
+      <ul>
+        <li>
+          <strong>Cadastro:</strong> Para usar a Plataforma, você precisa fornecer um e-mail válido e criar uma senha. Você deve ter pelo menos 18 anos (ou autorização dos responsáveis).
+        </li>
+        <li>
+          <strong>Segurança:</strong> Você é responsável por manter sua senha segura e por tudo o que acontece na sua conta.
+        </li>
+      </ul>
+
+      <h3>3. Seus Dados e Conteúdo</h3>
+      <ul>
+        <li>
+          <strong>O que é seu, continua seu:</strong> Todas as tarefas, notas, listas e textos que você cria na Plataforma pertencem exclusivamente a você. Eu não reivindico propriedade sobre o seu conteúdo e o utilizo apenas para fazer o sistema funcionar para você.
+        </li>
+        <li>
+          <strong>Propriedade do Site:</strong> O código, o visual, a marca e a estrutura do Em Dia são de propriedade intelectual da Desenvolvedora.
+        </li>
+      </ul>
+
+      <h3>4. Uso Aceitável</h3>
+      <p>Você concorda em utilizar a Plataforma de boa-fé e não deve:</p>
+      <ul>
+        <li>Usar o site para atividades ilegais ou armazenar conteúdo ilícito;</li>
+        <li>Tentar invadir, sobrecarregar, fazer engenharia reversa ou explorar falhas de segurança do sistema;</li>
+        <li>Usar robôs ou scripts automatizados para extrair dados da Plataforma.</li>
+      </ul>
+
+      <h3>5. Disponibilidade e Limitação de Responsabilidade</h3>
+      <ul>
+        <li>
+          Por ser um projeto desenvolvido e mantido de forma independente, faço o meu melhor para manter o Em Dia sempre online, rápido e seguro. No entanto, o serviço é fornecido "como está".
+        </li>
+        <li>
+          Podem ocorrer instabilidades temporárias ou pausas para manutenção e melhorias.
+        </li>
+        <li>
+          Não me responsabilizo por eventuais perdas de dados decorrentes de falhas técnicas imprevistas — recomendo que você mantenha cópias de segurança (backups) de informações extremamente críticas.
+        </li>
+      </ul>
+
+      <h3>6. Encerramento e Alterações</h3>
+      <p>
+        Você pode excluir sua conta a qualquer momento. Também me reservo o direito de suspender contas que violem estes Termos ou de atualizar
+        este documento futuramente (avisando você por e-mail ou no próprio site caso haja mudanças importantes).
+      </p>
+
+      <h3>7. Contato e Foro</h3>
+      <p>
+        Estes Termos são regidos pelas leis do Brasil. Se tiver qualquer dúvida, sugestão ou precisar de suporte, fale diretamente comigo
+        pelo e-mail: <a href="mailto:maysavieiradearaujo@gmail.com">Enviar e-mail</a>.
+      </p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="primary" id="closeTermsBottomBtn">Fechar</button>
+    </div>
+  </dialog>
+
   <!-- ÁREA AUTENTICADA -->
   <div id="appShell" class="hidden">
     <header class="app-topbar">
@@ -2052,11 +2008,11 @@ Estes Termos são regidos pelas leis do Brasil.
         <div class="home-header-card">
           <div>
             <h1 id="welcomeGreetingTitle">Que bom vê-lo novamente 😊</h1>
-            <div id="greetingMoodSubtitle" class="section-sub"> do dia: 😊 Motivado(a)</div>
+            <div id="greetingMoodSubtitle" class="section-sub">Humor do dia: 😊 Motivado(a)</div>
           </div>
 
           <div class="field-group" style="min-width:200px;">
-            <label for="moodSelect"> de hoje</label>
+            <label for="moodSelect">Humor de hoje</label>
             <select id="moodSelect">
               <option value="😊 Motivado(a)">😊 Motivado(a)</option>
               <option value="⚡ Focado(a)">⚡ Focado(a)</option>
@@ -2064,28 +2020,7 @@ Estes Termos são regidos pelas leis do Brasil.
               <option value="💪 Determinado(a)">💪 Determinado(a)</option>
               <option value="😴 Cansado(a)">😴 Cansado(a)</option>
             </select>
-
-            <div id="moodEnergyBanner" class="mood-energy-banner" data-mood-mode="dense">
-  <div class="mood-energy-info">
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-      <span id="moodBadgePill" class="mood-badge-pill">⚡ Foco Alto</span>
-      <strong id="moodModeTitle" style="font-size: 0.96rem;">Modo de hoje: Blocos de execução densos</strong>
-    </div>
-    <p id="moodModeDescription" style="margin: 6px 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45;">
-      Priorizando tarefas de maior concentração e entregas de alto impacto.
-    </p>
-  </div>
-
-  <div class="mood-energy-actions">
-    <button type="button" id="splitShortStepsBtn" class="secondary-btn" style="display: none;">
-      ✂️ Dividir em passos curtos
-    </button>
-    <button type="button" id="solMoodActionBtn" class="primary">
-      ✨ Organizar com a Sol IA
-    </button>
-  </div>
-</div>           
-          </div>                
+          </div>
         </div>
 
         <div class="home-widgets-grid">
@@ -2617,7 +2552,7 @@ Estes Termos são regidos pelas leis do Brasil.
 
   <script>
     const DB_KEY = "em_dia_workspace_v18";
-    const CONTACT_EMAIL = "contato@exemplo.com";
+    const CONTACT_EMAIL = "maysavieiradearaujo@gmail.com";
     const MAX_BOARDS = 10;
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
@@ -2941,21 +2876,6 @@ Estes Termos são regidos pelas leis do Brasil.
       return `<span class="${sizeClass}" aria-label="${escapeHtml(name || "Perfil")}">👤</span>`;
     }
 
-    /* RELÓGIO DIGITAL MINIMALISTA */
-    function updateMinimalDigitalClock() {
-      const clockEl = document.getElementById("minimalDigitalClock");
-      if (!clockEl) return;
-      const now = new Date();
-      clockEl.textContent = now.toLocaleTimeString("pt-BR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-
-    setInterval(updateMinimalDigitalClock, 1000);
-    updateMinimalDigitalClock();
-
     /* VERIFICAÇÃO ORTOGRÁFICA AO DIGITAR */
     function checkSpellingAndRender(inputEl) {
       if (!inputEl || inputEl.dataset.spellcheck !== "true") return;
@@ -3021,51 +2941,51 @@ Estes Termos são regidos pelas leis do Brasil.
       e.target.reset();
     });
 
-const privacyPolicyDialogEl = document.getElementById("privacyPolicyDialog");
-const termsConditionsDialogEl = document.getElementById("termsConditionsDialog");
+    const privacyPolicyDialogEl = document.getElementById("privacyPolicyDialog");
+    const termsConditionsDialogEl = document.getElementById("termsConditionsDialog");
 
-function openLegalModal(dialogEl) {
-  if (!dialogEl) return;
-  if (typeof dialogEl.showModal === "function") {
-    if (!dialogEl.open) dialogEl.showModal();
-  } else {
-    dialogEl.setAttribute("open", "");
-  }
-}
+    function openLegalModal(dialogEl) {
+      if (!dialogEl) return;
+      if (typeof dialogEl.showModal === "function") {
+        if (!dialogEl.open) dialogEl.showModal();
+      } else {
+        dialogEl.setAttribute("open", "");
+      }
+    }
 
-function closeLegalModal(dialogEl) {
-  if (!dialogEl) return;
-  if (typeof dialogEl.close === "function") {
-    dialogEl.close();
-  } else {
-    dialogEl.removeAttribute("open");
-  }
-}
+    function closeLegalModal(dialogEl) {
+      if (!dialogEl) return;
+      if (typeof dialogEl.close === "function") {
+        dialogEl.close();
+      } else {
+        dialogEl.removeAttribute("open");
+      }
+    }
 
-document.getElementById("openPrivacyModalBtn")?.addEventListener("click", () => {
-  openLegalModal(privacyPolicyDialogEl);
-});
+    document.getElementById("openPrivacyModalBtn")?.addEventListener("click", () => {
+      openLegalModal(privacyPolicyDialogEl);
+    });
 
-document.getElementById("openTermsModalBtn")?.addEventListener("click", () => {
-  openLegalModal(termsConditionsDialogEl);
-});
+    document.getElementById("openTermsModalBtn")?.addEventListener("click", () => {
+      openLegalModal(termsConditionsDialogEl);
+    });
 
-document.getElementById("closePrivacyTopBtn")?.addEventListener("click", () => {
-  closeLegalModal(privacyPolicyDialogEl);
-});
+    document.getElementById("closePrivacyTopBtn")?.addEventListener("click", () => {
+      closeLegalModal(privacyPolicyDialogEl);
+    });
 
-document.getElementById("closePrivacyBottomBtn")?.addEventListener("click", () => {
-  closeLegalModal(privacyPolicyDialogEl);
-});
+    document.getElementById("closePrivacyBottomBtn")?.addEventListener("click", () => {
+      closeLegalModal(privacyPolicyDialogEl);
+    });
 
-document.getElementById("closeTermsTopBtn")?.addEventListener("click", () => {
-  closeLegalModal(termsConditionsDialogEl);
-});
+    document.getElementById("closeTermsTopBtn")?.addEventListener("click", () => {
+      closeLegalModal(termsConditionsDialogEl);
+    });
 
-document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => {
-  closeLegalModal(termsConditionsDialogEl);
-});
-    
+    document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => {
+      closeLegalModal(termsConditionsDialogEl);
+    });
+
     /* PÚBLICO: PÁGINA INICIAL + LOGIN / CRIAR CONTA */
     const publicAreaEl = document.getElementById("publicArea");
     const landingPageViewEl = document.getElementById("landingPageView");
@@ -5323,7 +5243,7 @@ document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => 
         usuario: {
           nome: state.user.name || "Usuário",
           usuarioArroba: state.user.username || "",
-          : state.user.mood || ""
+          humor: state.user.mood || ""
         },
         totalQuadros: state.boards.length,
         limiteQuadros: MAX_BOARDS,
@@ -5488,7 +5408,7 @@ document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => 
           ? `Que bom vê-lo novamente, ${firstName} 😊`
           : "Que bom vê-lo novamente 😊";
         document.getElementById("greetingMoodSubtitle").textContent =
-          ` do dia: ${state.user.mood || "😊 Motivado(a)"}`;
+          `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
         quickNotepadEl.value = state.notepadText || "";
         renderEssentialTipsVisibility();
         renderMiniCalendar();
