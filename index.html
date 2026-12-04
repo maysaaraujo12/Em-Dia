@@ -41,6 +41,37 @@
       box-sizing: border-box;
     }
 
+.home-header-right {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.digital-clock-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 14px;
+  text-align: right;
+  min-width: 132px;
+}
+
+.digital-clock-time {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+
+.digital-clock-date {
+  font-size: 0.74rem;
+  color: var(--muted);
+  text-transform: capitalize;
+  margin-top: 2px;
+}
+    
     body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -2007,9 +2038,34 @@
       <section id="homeDashboardView">
         <div class="home-header-card">
           <div>
-            <h1 id="welcomeGreetingTitle">Que bom vê-lo novamente 😊</h1>
+            <h1 id="welcomeGreetingTitle">Que bom vê-lo novamente .</h1>
             <div id="greetingMoodSubtitle" class="section-sub">Humor do dia: 😊 Motivado(a)</div>
           </div>
+
+          <div class="home-header-card">
+  <div>
+    <h1 id="welcomeGreetingTitle">Que bom vê-lo novamente 😊</h1>
+    <div id="greetingMoodSubtitle" class="section-sub">Humor do dia: 😊 Motivado(a)</div>
+  </div>
+
+  <div class="home-header-right">
+    <div class="digital-clock-box" aria-label="Relógio digital">
+      <div id="digitalClockTime" class="digital-clock-time">00:00:00</div>
+      <div id="digitalClockDate" class="digital-clock-date">--/--/----</div>
+    </div>
+
+    <div class="field-group" style="min-width:200px;">
+      <label for="moodSelect">Humor de hoje</label>
+      <select id="moodSelect">
+        <option value="😊 Motivado(a)">😊 Motivado(a)</option>
+        <option value="⚡ Focado(a)">⚡ Focado(a)</option>
+        <option value="🌿 Tranquilo(a)">🌿 Tranquilo(a)</option>
+        <option value="💪 Determinado(a)">💪 Determinado(a)</option>
+        <option value="😴 Cansado(a)">😴 Cansado(a)</option>
+      </select>
+    </div>
+  </div>
+</div>
 
           <div class="field-group" style="min-width:200px;">
             <label for="moodSelect">Humor de hoje</label>
@@ -3024,6 +3080,27 @@
       syncRegisterPrivacyGate();
     }
 
+function updateDigitalClock() {
+  const timeEl = document.getElementById("digitalClockTime");
+  const dateEl = document.getElementById("digitalClockDate");
+  if (!timeEl || !dateEl) return;
+
+  const now = new Date();
+  timeEl.textContent = now.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
+  });
+  dateEl.textContent = now.toLocaleDateString("pt-BR", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short"
+  });
+}
+
+updateDigitalClock();
+setInterval(updateDigitalClock, 1000);
+    
     function updateAuthVisibility() {
       applyThemeAndAccent();
       if (state.isAuthenticated) {
