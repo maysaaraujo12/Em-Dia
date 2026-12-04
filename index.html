@@ -2008,36 +2008,17 @@ Estes Termos são regidos pelas leis do Brasil.
             <div id="greetingMoodSubtitle" class="section-sub">Humor do dia: 😊 Motivado(a)</div>
           </div>
 
-          <!-- CONTROLE DE HUMOR / ENERGIA DO DIA -->
-<div id="moodEnergyBar" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px;">
-  <label for="todayMoodSelect" style="font-weight: 600; font-size: 0.9rem;">
-    Humor e energia de hoje:
-  </label>
-  <select id="todayMoodSelect" style="padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text);">
-    <option value="focado">⚡ Focado(a)</option>
-    <option value="baixa_energia">🔋 Pouca energia</option>
-    <option value="sobrecarregado">🌊 Sobrecarregado(a)</option>
-    <option value="tranquilo">🌿 Tranquilo(a)</option>
-  </select>
-</div>
-
-<!-- ORIENTAÇÃO ADAPTADA PARA A LISTA DE TAREFAS DO DIA -->
-<div id="moodTaskGuidance" style="padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-soft); background: var(--surface-2); font-size: 0.88rem; margin-bottom: 14px;">
-  <strong>Modo Foco Alto:</strong> Priorize blocos de execução mais densos e tarefas de maior impacto.
-</div>
-
-<!-- EXEMPLO DE ITENS DE TAREFA COM ATRIBUTO DE ENERGIA/ESFORÇO -->
-<ul id="dailyTasksList" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
-  <li data-essential="true" data-heavy="false" style="padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 8px;">
-    Revisar prioridades urgentes de hoje (passo rápido)
-  </li>
-  <li data-essential="false" data-heavy="true" style="padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 8px;">
-    Estruturar relatório completo e cronograma detalhado do projeto
-  </li>
-  <li data-essential="true" data-heavy="false" style="padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 8px;">
-    Responder mensagens pendentes essenciais
-  </li>
-</ul>
+          <div class="field-group" style="min-width:200px;">
+            <label for="moodSelect">Humor de hoje</label>
+            <select id="moodSelect">
+              <option value="😊 Motivado(a)">😊 Motivado(a)</option>
+              <option value="⚡ Focado(a)">⚡ Focado(a)</option>
+              <option value="🌿 Tranquilo(a)">🌿 Tranquilo(a)</option>
+              <option value="💪 Determinado(a)">💪 Determinado(a)</option>
+              <option value="😴 Cansado(a)">😴 Cansado(a)</option>
+            </select>
+          </div>
+        </div>
 
         <div class="home-widgets-grid">
           <!-- CALENDÁRIO -->
@@ -5231,29 +5212,6 @@ document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => 
     const solChatInputEl = document.getElementById("solChatInput");
     let solOpenedOnce = false;
 
-    const MOOD_PROFILES = {
-  focado: {
-    label: "Focado(a)",
-    guidance: "<strong>Modo Foco Alto:</strong> Priorize blocos de execução mais densos e tarefas de maior impacto.",
-    solInstruction: "O usuário está com foco alto hoje. Ajude a priorizar blocos de execução mais densos e avançar nas entregas principais sem perder o ritmo."
-  },
-  baixa_energia: {
-    label: "Pouca energia",
-    guidance: "<strong>Modo Pouca Energia:</strong> Destacando apenas o essencial do dia; considere dividir tarefas grandes em passos curtos.",
-    solInstruction: "O usuário está com pouca energia hoje. Destaque apenas o essencial do dia e sugira dividir tarefas grandes em passos curtos e leves."
-  },
-  sobrecarregado: {
-    label: "Sobrecarregado(a)",
-    guidance: "<strong>Modo Sobrecarga:</strong> Foco no mínimo necessário por agora; quebre pendências grandes em etapas pequenas e possíveis.",
-    solInstruction: "O usuário está sobrecarregado hoje. Reduza a pressão, ajude a escolher apenas o essencial do dia e sugira quebrar tarefas grandes em passos curtos."
-  },
-  tranquilo: {
-    label: "Tranquilo(a)",
-    guidance: "<strong>Modo Tranquilo:</strong> Ritmo equilibrado entre tarefas essenciais e avanços graduais nos seus quadros.",
-    solInstruction: "O usuário está tranquilo hoje. Mantenha um ritmo leve e equilibrado entre o essencial do dia e o progresso nos quadros."
-  }
-};
-
     function appendSolMessage(sender, text) {
       const div = document.createElement("div");
       div.className = `sol-msg ${sender}`;
@@ -5307,64 +5265,6 @@ document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => 
       };
     }
 
-function applyMoodEnergyAdaptation(moodKey) {
-  const profile = MOOD_PROFILES[moodKey] || MOOD_PROFILES.focado;
-  const guidanceEl = document.getElementById("moodTaskGuidance");
-  const taskItems = document.querySelectorAll("#dailyTasksList li");
-  const lowEnergyMode = moodKey === "baixa_energia" || moodKey === "sobrecarregado";
-
-  if (guidanceEl) {
-    guidanceEl.innerHTML = profile.guidance;
-  }
-
-  taskItems.forEach((item) => {
-    const isEssential = item.dataset.essential === "true";
-    const isHeavy = item.dataset.heavy === "true";
-
-    item.style.opacity = "1";
-    item.style.borderColor = "var(--border-soft)";
-    item.style.fontWeight = "400";
-
-    if (lowEnergyMode) {
-      if (isEssential) {
-        item.style.borderColor = "#111111";
-        item.style.fontWeight = "600";
-      } else {
-        item.style.opacity = "0.6";
-      }
-      if (isHeavy && !item.querySelector(".sol-split-tip")) {
-        const tip = document.createElement("span");
-        tip.className = "sol-split-tip";
-        tip.style.display = "block";
-        tip.style.marginTop = "4px";
-        tip.style.fontSize = "0.82rem";
-        tip.style.fontWeight = "500";
-        tip.textContent = "Dica da Sol IA: quebre esta tarefa em um passo de 10–15 minutos.";
-        item.appendChild(tip);
-      }
-    } else {
-      item.querySelector(".sol-split-tip")?.remove();
-      if (moodKey === "focado" && isHeavy) {
-        item.style.borderColor = "#111111";
-        item.style.fontWeight = "600";
-      }
-    }
-  });
-
-  window.currentSolMoodContext = {
-    mood: profile.label,
-    instruction: profile.solInstruction
-  };
-}
-
-const todayMoodSelectEl = document.getElementById("todayMoodSelect");
-if (todayMoodSelectEl) {
-  todayMoodSelectEl.addEventListener("change", (event) => {
-    applyMoodEnergyAdaptation(event.target.value);
-  });
-  applyMoodEnergyAdaptation(todayMoodSelectEl.value);
-}
-    
     function generateLocalSmartReply(rawQuestion) {
       const q = String(rawQuestion || "").trim();
       const lower = q.toLowerCase();
