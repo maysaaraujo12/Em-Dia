@@ -5473,8 +5473,8 @@ setInterval(updateDigitalClock, 1000);
       if (!isSettingsPage && !isBoardPage) {
         const firstName = String(state.user.name || "").trim().split(/\s+/)[0];
         document.getElementById("welcomeGreetingTitle").textContent = firstName
-          ? `Que bom vê-lo novamente, ${firstName} 😊`
-          : "Que bom vê-lo novamente 😊";
+          ? `Que bom vê-lo novamente, ${firstName} .`
+          : "Que bom vê-lo novamente .";
         document.getElementById("greetingMoodSubtitle").textContent =
           `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
         quickNotepadEl.value = state.notepadText || "";
