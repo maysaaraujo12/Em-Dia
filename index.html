@@ -547,6 +547,78 @@
       font-size: 0.82rem;
     }
 
+    /* HISTÓRICO DE ATIVIDADES (LOGO ABAIXO DO CABEÇALHO DA HOME) */
+    .activity-history-bar {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .activity-history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .activity-history-header h2 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    .activity-history-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .activity-chip-item {
+      flex: 0 0 auto;
+      min-width: 225px;
+      max-width: 280px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .activity-chip-item.is-clickable {
+      cursor: pointer;
+    }
+
+    .activity-chip-item.is-clickable:hover {
+      background: var(--surface-3);
+      border-color: var(--accent-color);
+      transform: translateY(-1px);
+    }
+
+    .activity-chip-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .activity-chip-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .home-widgets-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -595,32 +667,43 @@
       padding: 4px 2px;
       min-height: 36px;
       font-size: 0.78rem;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s ease;
     }
 
     .cal-day.empty-day {
       border-color: transparent;
+      background: transparent !important;
     }
 
     .cal-day.today-ring {
-      border-color: var(--accent-color);
+      outline: 2px solid var(--accent-color);
+      outline-offset: 1px;
       font-weight: 800;
     }
 
-    .cal-dots {
-      display: flex;
-      gap: 2px;
-      flex-wrap: wrap;
-      justify-content: center;
+    .cal-day.has-category {
+      border-color: rgba(0, 0, 0, 0.16);
+      font-weight: 800;
+    }
+
+    .cal-day-badge {
+      font-size: 0.62rem;
+      line-height: 1;
+      opacity: 0.92;
+      margin-top: 2px;
     }
 
     .cal-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
     }
 
     .reminder-item {
@@ -1038,6 +1121,17 @@
     .card-tags-row {
       display: flex;
       flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .card-category-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
       gap: 4px;
     }
 
@@ -1659,7 +1753,7 @@
           Organize suas tarefas, prazos e quadros com clareza.
         </h1>
         <p style="margin: 0 0 24px; color: var(--muted); font-size: 0.96rem; max-width: 760px;">
-          O <strong>Em Dia</strong> reúne quadros, calendário colorido por status, lembretes de prazo,
+          O <strong>Em Dia</strong> reúne quadros, calendário colorido por categoria, histórico de atividades, lembretes de prazo,
           bloco de notas rápido e visualizações em Kanban, Cronograma, Tabela e Gantt.
         </p>
         <button type="button" class="primary" id="heroStartBtn">Começar agora</button>
@@ -1670,7 +1764,7 @@
           <h2>O que é o aplicativo</h2>
           <p>
             O <strong>Em Dia</strong> é uma plataforma web de organização pessoal e em equipe que reúne quadros de
-            tarefas, calendário colorido por status, lembretes de prazo, bloco de notas e a assistente Sol em um só ambiente.
+            tarefas, calendário colorido por categoria, lembretes de prazo, bloco de notas e a assistente Sol em um só ambiente.
           </p>
         </div>
 
@@ -1944,7 +2038,7 @@
         <li>Salvar, sincronizar e exibir suas tarefas na interface do site;</li>
         <li>Enviar comunicações essenciais (como recuperação de senha ou avisos importantes sobre o sistema);</li>
         <li>Corrigir bugs e melhorar a estabilidade da plataforma;</li>
-        <li><strong>Compromisso:</strong> Eu não vendo, alugo ou comercializo seus dados pessoais ou o conteúdo das suas tarefas para terceiros, nem utilizo suas anotações para exibir anúncios direcionados.</li>
+        <li><strong>Compromisso:</strong> Eu não vendo, alugo ou comercializo seus dados pessoais ou o conteúdo das suas tarefas para terceiros, nem utilizo suas anotações para exibir anotações direcionadas.</li>
       </ul>
 
       <h3>3. Compartilhamento com Serviços Terceiros</h3>
@@ -2105,8 +2199,20 @@
           </div>
         </div>
 
+        <!-- HISTÓRICO DE ATIVIDADES (CLICÁVEL PARA ABRIR A TAREFA) -->
+        <section class="activity-history-bar" aria-label="Histórico de atividades">
+          <div class="activity-history-header">
+            <div>
+              <h2>Histórico de Atividades</h2>
+              <span class="section-sub">Clique em uma atividade para ir direto para a tarefa</span>
+            </div>
+            <button type="button" id="clearActivityHistoryBtn" style="font-size:0.76rem;padding:4px 9px;">Limpar histórico</button>
+          </div>
+          <div id="activityHistoryList" class="activity-history-list"></div>
+        </section>
+
         <div class="home-widgets-grid">
-          <!-- CALENDÁRIO -->
+          <!-- CALENDÁRIO COLORIDO POR CATEGORIA -->
           <div class="panel-card">
             <div class="calendar-header">
               <h2 style="margin:0;">Calendário</h2>
@@ -2117,12 +2223,7 @@
               </div>
             </div>
             <div id="miniCalendarGrid" class="mini-calendar-grid"></div>
-            <div class="section-sub" style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;">
-              <span><i class="cal-dot" style="background:#2563EB;display:inline-block;"></i> A fazer</span>
-              <span><i class="cal-dot" style="background:#EAB308;display:inline-block;"></i> Andamento</span>
-              <span><i class="cal-dot" style="background:#16A34A;display:inline-block;"></i> Concluída</span>
-              <span><i class="cal-dot" style="background:#DC2626;display:inline-block;"></i> Atrasada</span>
-            </div>
+            <div id="calendarCategoryLegend" class="section-sub" style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;"></div>
           </div>
 
           <!-- LEMBRETES -->
@@ -2144,7 +2245,7 @@
               <button type="button" id="toggleEssentialTipsBtn">🙈 Ocultar Dicas Essenciais</button>
             </div>
             <div id="essentialTipsContent" class="section-sub" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-soft);">
-              <strong>Dicas Essenciais:</strong> Defina datas nas tarefas para acompanhar prazos no calendário e alternar entre Kanban, Cronograma, Tabela e Gantt.
+              <strong>Dicas Essenciais:</strong> Defina data e categoria nas tarefas para colorir os dias no calendário e acompanhe seus passos no Histórico de Atividades.
             </div>
           </div>
         </div>
@@ -2537,6 +2638,23 @@
               </div>
             </div>
 
+            <!-- CATEGORIA (DEFINE A COR DO DIA NO CALENDÁRIO) -->
+            <div class="field-group">
+              <label for="taskCategorySelect">Categoria (colore o dia no calendário)</label>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="taskCategorySelect"></select>
+                <button type="button" id="toggleCategoryManagerBtn" style="white-space:nowrap;">🎨 Gerenciar</button>
+              </div>
+              <div id="categoryManagerPanel" class="label-dropdown-panel hidden">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <input type="text" id="newCategoryNameInput" placeholder="Nova categoria (ex.: Aula, Médico)" />
+                  <input type="color" id="newCategoryColorInput" value="#0EA5E9" style="width:42px;height:34px;padding:2px;" />
+                  <button type="button" class="primary" id="addCategoryItemBtn">Criar</button>
+                </div>
+                <div id="modalCategoriesList"></div>
+              </div>
+            </div>
+
             <div class="field-group">
               <label for="taskDesc">Descrição</label>
               <textarea id="taskDesc" rows="2" placeholder="Detalhes da tarefa..." data-spellcheck="true"></textarea>
@@ -2640,15 +2758,24 @@
   </div>
 
   <script>
-    const DB_KEY = "em_dia_workspace_v18";
+    const DB_KEY = "em_dia_workspace_v19";
     const CONTACT_EMAIL = "maysavieiradearaujo@gmail.com";
     const MAX_BOARDS = 10;
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const MAX_ACTIVITY_ITEMS = 15;
 
     const COLUMNS = [
       { id: "todo", title: "A fazer" },
       { id: "doing", title: "Em andamento" },
       { id: "done", title: "Concluída" }
+    ];
+
+    const DEFAULT_BOARD_CATEGORIES = [
+      { id: "cat_trabalho", name: "Trabalho", color: "#2563EB" },
+      { id: "cat_estudos", name: "Estudos", color: "#7C3AED" },
+      { id: "cat_reuniao", name: "Reunião", color: "#EA580C" },
+      { id: "cat_pessoal", name: "Pessoal", color: "#16A34A" },
+      { id: "cat_saude", name: "Saúde", color: "#DB2777" }
     ];
 
     const DEFAULT_BOARD_TAGS = [
@@ -2706,7 +2833,9 @@
       confie: "confie",
       processo: "processo",
       etiqueta: "etiqueta",
-      etiquetas: "etiquetas"
+      etiquetas: "etiquetas",
+      categoria: "categoria",
+      categorias: "categorias"
     };
 
     function buildUsernameFromName(fullName, email) {
@@ -2736,6 +2865,16 @@
       });
     }
 
+    function getContrastTextColor(hexColor) {
+      const clean = String(hexColor || "").replace("#", "");
+      if (clean.length !== 6) return "#ffffff";
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.62 ? "#111111" : "#ffffff";
+    }
+
     function createDefaultState() {
       return {
         isAuthenticated: false,
@@ -2763,6 +2902,7 @@
             { id: "dev1", name: "Navegador Web • Desktop", lastActive: "Ativo agora" }
           ]
         },
+        activityHistory: [],
         notepadText: "",
         essentialTipsVisible: true,
         insightsVisible: true,
@@ -2789,6 +2929,17 @@
       });
     }
 
+    function normalizeCategories(rawCategories) {
+      if (!Array.isArray(rawCategories) || !rawCategories.length) {
+        return DEFAULT_BOARD_CATEGORIES.map((c) => ({ ...c }));
+      }
+      return rawCategories.map((item, idx) => ({
+        id: item.id || ("cat_" + idx + "_" + Date.now()),
+        name: String(item.name || "Categoria"),
+        color: /^#[0-9A-Fa-f]{6}$/.test(item.color || "") ? item.color : "#2563EB"
+      }));
+    }
+
     function normalizeChecklist(rawList) {
       if (!Array.isArray(rawList)) return [];
       return rawList.map((item, idx) => ({
@@ -2809,12 +2960,14 @@
               ...b,
               color: /^#[0-9A-Fa-f]{6}$/.test(b.color || "") ? b.color : "#111111",
               coverImage: b.coverImage || "",
+              availableCategories: normalizeCategories(b.availableCategories),
               availableTags: Array.isArray(b.availableTags) && b.availableTags.length
                 ? normalizeTaskTags(b.availableTags)
                 : DEFAULT_BOARD_TAGS.map((t) => ({ ...t })),
               members: Array.isArray(b.members) ? b.members : [],
               tasks: (b.tasks || []).map((t) => ({
                 ...t,
+                categoryId: t.categoryId || "",
                 tags: normalizeTaskTags(t.tags),
                 checklist: normalizeChecklist(t.checklist),
                 comments: Array.isArray(t.comments)
@@ -2830,6 +2983,7 @@
         return {
           ...def,
           ...parsed,
+          activityHistory: Array.isArray(parsed.activityHistory) ? parsed.activityHistory.slice(0, MAX_ACTIVITY_ITEMS) : [],
           user: {
             ...def.user,
             ...(parsed.user || {}),
@@ -2866,6 +3020,22 @@
       } catch {}
     }
 
+    function recordActivity({ action, taskTitle, boardId = "", boardName = "", taskId = "" }) {
+      if (!Array.isArray(state.activityHistory)) state.activityHistory = [];
+      state.activityHistory.unshift({
+        id: "act_" + Date.now() + "_" + Math.floor(Math.random() * 100),
+        action: String(action || "Atividade"),
+        taskTitle: String(taskTitle || ""),
+        boardId: String(boardId || ""),
+        boardName: String(boardName || ""),
+        taskId: String(taskId || ""),
+        timestamp: getNowDateTimeLabel()
+      });
+      if (state.activityHistory.length > MAX_ACTIVITY_ITEMS) {
+        state.activityHistory = state.activityHistory.slice(0, MAX_ACTIVITY_ITEMS);
+      }
+    }
+
     function applyThemeAndAccent() {
       const theme = state.user.customization?.theme || "light";
       const accent = /^#[0-9A-Fa-f]{6}$/.test(state.user.customization?.accentColor || "")
@@ -2880,6 +3050,19 @@
     function getActiveBoard() {
       if (!Array.isArray(state.boards) || state.boards.length === 0) return null;
       return state.boards.find((b) => b.id === state.activeBoardId) || state.boards[0];
+    }
+
+    function getBoardCategories(board) {
+      if (!board) return DEFAULT_BOARD_CATEGORIES.map((c) => ({ ...c }));
+      if (!Array.isArray(board.availableCategories) || !board.availableCategories.length) {
+        board.availableCategories = DEFAULT_BOARD_CATEGORIES.map((c) => ({ ...c }));
+      }
+      return board.availableCategories;
+    }
+
+    function getTaskCategory(board, task) {
+      if (!board || !task || !task.categoryId) return null;
+      return getBoardCategories(board).find((c) => c.id === task.categoryId) || null;
     }
 
     function getCurrentUserRole(board) {
@@ -3207,6 +3390,7 @@
       state.user.avatarUrl = "";
       tempUserAvatar = "";
       state.boards = [];
+      state.activityHistory = [];
       state.activeBoardId = null;
       state.notepadText = "";
       state.isAuthenticated = true;
@@ -3249,6 +3433,7 @@
       tempUserAvatar = "";
 
       state.boards = [];
+      state.activityHistory = [];
       state.activeBoardId = null;
       state.selectedTableTaskId = null;
       state.highlightedTaskId = null;
@@ -3347,6 +3532,51 @@
       state.user.mood = moodSelectEl.value;
       saveState();
       renderAll();
+    });
+
+    /* HISTÓRICO DE ATIVIDADES */
+    function renderActivityHistory() {
+      const listEl = document.getElementById("activityHistoryList");
+      const items = state.activityHistory || [];
+      if (!items.length) {
+        listEl.innerHTML = `<div class="section-sub">Nenhuma atividade registrada ainda. Crie ou mova uma tarefa para acompanhar por aqui.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map((item) => {
+          const board = state.boards.find((b) => b.id === item.boardId);
+          const taskExists = Boolean(board && item.taskId && (board.tasks || []).some((t) => t.id === item.taskId));
+          const boardExists = Boolean(board);
+          const canNavigate = taskExists || boardExists;
+
+          return `
+            <button
+              type="button"
+              class="activity-chip-item ${canNavigate ? "is-clickable" : ""}"
+              ${taskExists ? `data-history-board="${escapeHtml(item.boardId)}" data-history-task="${escapeHtml(item.taskId)}"` : boardExists ? `data-history-board="${escapeHtml(item.boardId)}"` : "disabled"}
+              title="${taskExists ? "Clique para ir direto para esta tarefa" : boardExists ? "Clique para abrir o quadro" : "Item removido"}"
+            >
+              <span class="activity-chip-title">${escapeHtml(item.action)}: ${escapeHtml(item.taskTitle || item.boardName)}</span>
+              <span class="activity-chip-meta">${escapeHtml(item.boardName ? item.boardName + " • " : "")}${escapeHtml(item.timestamp)}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("activityHistoryList").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-history-board]");
+      if (!chip || chip.disabled) return;
+      const bId = chip.dataset.historyBoard;
+      const tId = chip.dataset.historyTask || null;
+      openBoardPage(bId, tId);
+    });
+
+    document.getElementById("clearActivityHistoryBtn").addEventListener("click", () => {
+      state.activityHistory = [];
+      saveState();
+      renderActivityHistory();
     });
 
     function renderConnectedDevices() {
@@ -3537,7 +3767,7 @@
       btnEl.textContent = state.essentialTipsVisible ? "🙈 Ocultar Dicas Essenciais" : "👁️ Mostrar Dicas Essenciais";
     }
 
-    /* CALENDÁRIO COLORIDO POR STATUS E LEMBRETES */
+    /* CALENDÁRIO COLORIDO POR CATEGORIA (ESTILO AGENDA) E LEMBRETES */
     document.getElementById("prevMonthBtn").addEventListener("click", () => {
       state.calendarOffsetMonths -= 1;
       saveState();
@@ -3549,13 +3779,6 @@
       saveState();
       renderMiniCalendar();
     });
-
-    function getStatusColorForTask(task) {
-      if (isTaskOverdue(task)) return "#DC2626";
-      if (task.col === "done") return "#16A34A";
-      if (task.col === "doing") return "#EAB308";
-      return "#2563EB";
-    }
 
     function renderMiniCalendar() {
       const base = new Date();
@@ -3572,12 +3795,20 @@
       document.getElementById("calendarMonthLabel").textContent =
         monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-      const colorsByDate = {};
+      const entriesByDate = {};
+      const usedCategoriesMap = new Map();
+
       state.boards.forEach((b) => {
         (b.tasks || []).forEach((t) => {
           if (!t.dueDate) return;
-          if (!colorsByDate[t.dueDate]) colorsByDate[t.dueDate] = [];
-          colorsByDate[t.dueDate].push(getStatusColorForTask(t));
+          const cat = getTaskCategory(b, t);
+          const color = cat ? cat.color : "#2563EB";
+          const label = cat ? cat.name : "Sem categoria";
+          if (!entriesByDate[t.dueDate]) entriesByDate[t.dueDate] = [];
+          entriesByDate[t.dueDate].push({ color, label, title: t.title });
+          if (!usedCategoriesMap.has(label)) {
+            usedCategoriesMap.set(label, color);
+          }
         });
       });
 
@@ -3592,20 +3823,54 @@
         const mm = String(month + 1).padStart(2, "0");
         const dd = String(day).padStart(2, "0");
         const iso = `${year}-${mm}-${dd}`;
-        const dateColors = colorsByDate[iso] || [];
+        const items = entriesByDate[iso] || [];
         const isToday = iso === todayIso;
 
+        let styleAttr = "";
+        let tooltipAttr = "";
+
+        if (items.length === 1) {
+          const bg = items[0].color;
+          const fg = getContrastTextColor(bg);
+          styleAttr = `style="background:${bg};color:${fg};"`;
+          tooltipAttr = `title="${escapeHtml(items[0].title)} (${escapeHtml(items[0].label)})"`;
+        } else if (items.length > 1) {
+          const uniqueColors = [...new Set(items.map((it) => it.color))];
+          const primaryBg = uniqueColors[0];
+          const fg = getContrastTextColor(primaryBg);
+          if (uniqueColors.length === 1) {
+            styleAttr = `style="background:${primaryBg};color:${fg};"`;
+          } else {
+            const step = 100 / uniqueColors.length;
+            const stops = uniqueColors
+              .map((col, idx) => `${col} ${(idx * step).toFixed(1)}% ${((idx + 1) * step).toFixed(1)}%`)
+              .join(", ");
+            styleAttr = `style="background:linear-gradient(135deg, ${stops});color:${fg};"`;
+          }
+          tooltipAttr = `title="${escapeHtml(items.map((it) => `${it.title} (${it.label})`).join(" • "))}"`;
+        }
+
         html += `
-          <div class="cal-day ${isToday ? "today-ring" : ""}">
+          <div class="cal-day ${isToday ? "today-ring" : ""} ${items.length ? "has-category" : ""}" ${styleAttr} ${tooltipAttr}>
             <span>${day}</span>
-            <div class="cal-dots">
-              ${dateColors.slice(0, 4).map((colHex) => `<span class="cal-dot" style="background:${colHex};"></span>`).join("")}
-            </div>
+            ${items.length > 1 ? `<span class="cal-day-badge">${items.length}</span>` : ""}
           </div>
         `;
       }
 
       document.getElementById("miniCalendarGrid").innerHTML = html;
+
+      const legendEl = document.getElementById("calendarCategoryLegend");
+      if (usedCategoriesMap.size === 0) {
+        const sampleCats = DEFAULT_BOARD_CATEGORIES.slice(0, 4);
+        legendEl.innerHTML = sampleCats
+          .map((c) => `<span><i class="cal-dot" style="background:${c.color};"></i> ${escapeHtml(c.name)}</span>`)
+          .join("");
+      } else {
+        legendEl.innerHTML = Array.from(usedCategoriesMap.entries())
+          .map(([name, color]) => `<span><i class="cal-dot" style="background:${color};"></i> ${escapeHtml(name)}</span>`)
+          .join("");
+      }
     }
 
     function renderDueSoonReminders() {
@@ -3693,6 +3958,7 @@
         desc,
         color: "#111111",
         coverImage: "",
+        availableCategories: DEFAULT_BOARD_CATEGORIES.map((c) => ({ ...c })),
         availableTags: DEFAULT_BOARD_TAGS.map((t) => ({ ...t })),
         members: [
           {
@@ -3708,6 +3974,12 @@
       };
       state.boards.push(newBoard);
       state.activeBoardId = newBoard.id;
+      recordActivity({
+        action: "Criou o quadro",
+        taskTitle: newBoard.name,
+        boardId: newBoard.id,
+        boardName: newBoard.name
+      });
       saveState();
       createBoardDialogEl.close();
       renderAll();
@@ -4255,6 +4527,7 @@
         } else {
           colTasks.forEach((task) => {
             const member = findMember(board, task.assigneeId);
+            const category = getTaskCategory(board, task);
             const deadline = getDeadlineInfo(task);
             const isHighlighted = state.highlightedTaskId === task.id;
             const tags = normalizeTaskTags(task.tags);
@@ -4270,6 +4543,10 @@
               e.dataTransfer.setData("text/plain", task.id);
             });
 
+            const categoryBadgeHtml = category
+              ? `<span class="card-category-badge" style="background:${escapeHtml(category.color)};color:${getContrastTextColor(category.color)};">● ${escapeHtml(category.name)}</span>`
+              : "";
+
             card.innerHTML = `
               ${renderCoverHtml(task)}
               <div class="card-body">
@@ -4277,8 +4554,9 @@
                   <h3 class="card-title">${escapeHtml(task.title)}</h3>
                   ${canEdit ? `<button type="button" class="danger" title="Excluir" data-delete="${task.id}">✕</button>` : ""}
                 </div>
-                ${tags.length ? `
+                ${(categoryBadgeHtml || tags.length) ? `
                   <div class="card-tags-row">
+                    ${categoryBadgeHtml}
                     ${tags.map((tag) => `<span class="card-tag-mini" style="background:${escapeHtml(tag.color)};">${escapeHtml(tag.name)}</span>`).join("")}
                   </div>
                 ` : ""}
@@ -4326,11 +4604,13 @@
         .map((task) => {
           const deadline = getDeadlineInfo(task);
           const member = findMember(board, task.assigneeId);
+          const category = getTaskCategory(board, task);
           return `
             <div class="schedule-item">
               <div class="schedule-main">
                 <span class="schedule-date">📅 ${formatDateBr(task.dueDate)}</span>
                 <strong>${escapeHtml(task.title)}</strong>
+                ${category ? `<span class="card-category-badge" style="background:${escapeHtml(category.color)};color:${getContrastTextColor(category.color)};">● ${escapeHtml(category.name)}</span>` : ""}
                 <span class="due-badge ${deadline.className}">${escapeHtml(deadline.text)}</span>
                 ${member ? `
                   <span class="assignee-chip">
@@ -4438,6 +4718,13 @@
       const task = board?.tasks.find((t) => t.id === datePopoverTaskId);
       if (task && canEditTasks(board)) {
         task.dueDate = btn.dataset.pickDate;
+        recordActivity({
+          action: "Alterou o prazo de",
+          taskTitle: task.title,
+          boardId: board.id,
+          boardName: board.name,
+          taskId: task.id
+        });
         saveState();
         hideDatePopover();
         renderAll();
@@ -4563,6 +4850,13 @@
         const nextTitle = e.target.value.trim();
         if (task && nextTitle) {
           task.title = nextTitle;
+          recordActivity({
+            action: "Editou a tarefa",
+            taskTitle: task.title,
+            boardId: board.id,
+            boardName: board.name,
+            taskId: task.id
+          });
           saveState();
           renderInsightsAndCharts();
           renderDueSoonReminders();
@@ -4705,6 +4999,8 @@
     const taskDescEl = document.getElementById("taskDesc");
     const taskDueDateEl = document.getElementById("taskDueDate");
     const taskAssigneeEl = document.getElementById("taskAssignee");
+    const taskCategorySelectEl = document.getElementById("taskCategorySelect");
+    const modalCategoriesListEl = document.getElementById("modalCategoriesList");
     const taskCoverTypeEl = document.getElementById("taskCoverType");
     const taskCoverPaletteInputEl = document.getElementById("taskCoverPaletteInput");
     const taskCoverPaletteHexEl = document.getElementById("taskCoverPaletteHex");
@@ -4721,6 +5017,96 @@
       taskDescEl.style.height = `${nextHeight}px`;
     }
     taskDescEl.addEventListener("input", autoResizeDescTextarea);
+
+    /* CATEGORIAS NO MODAL */
+    function renderCategorySelectAndManager(selectedCategoryId = "") {
+      const board = getActiveBoard();
+      const categories = getBoardCategories(board);
+      const currentVal = selectedCategoryId || taskCategorySelectEl.value || "";
+
+      taskCategorySelectEl.innerHTML =
+        `<option value="">Sem categoria</option>` +
+        categories
+          .map((cat) => `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.name)}</option>`)
+          .join("");
+
+      taskCategorySelectEl.value = categories.some((c) => c.id === currentVal) ? currentVal : "";
+
+      modalCategoriesListEl.innerHTML = categories
+        .map((cat) => `
+          <div class="label-item-row" data-category-row="${cat.id}">
+            <span style="width:14px;height:14px;border-radius:4px;background:${escapeHtml(cat.color)};flex-shrink:0;"></span>
+            <input type="text" data-edit-category-name="${cat.id}" value="${escapeHtml(cat.name)}" title="Editar nome da categoria" />
+            <input type="color" value="${escapeHtml(cat.color)}" data-change-category-color="${cat.id}" title="Alterar cor da categoria" style="width:34px;height:28px;padding:1px;" />
+            <button type="button" class="danger" data-delete-category="${cat.id}" title="Excluir categoria">✕</button>
+          </div>
+        `)
+        .join("");
+    }
+
+    document.getElementById("toggleCategoryManagerBtn").addEventListener("click", () => {
+      document.getElementById("categoryManagerPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("addCategoryItemBtn").addEventListener("click", () => {
+      const board = getActiveBoard();
+      const categories = getBoardCategories(board);
+      const nameInput = document.getElementById("newCategoryNameInput");
+      const colorInput = document.getElementById("newCategoryColorInput");
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const newCat = {
+        id: "cat_" + Date.now() + "_" + Math.floor(Math.random() * 100),
+        name,
+        color: colorInput.value || "#0EA5E9"
+      };
+      categories.push(newCat);
+      nameInput.value = "";
+      saveState();
+      renderCategorySelectAndManager(newCat.id);
+    });
+
+    modalCategoriesListEl.addEventListener("input", (e) => {
+      const board = getActiveBoard();
+      const categories = getBoardCategories(board);
+      const selectedId = taskCategorySelectEl.value;
+
+      const editNameId = e.target.dataset.editCategoryName;
+      if (editNameId) {
+        const cat = categories.find((c) => c.id === editNameId);
+        if (cat) {
+          cat.name = e.target.value;
+          const opt = taskCategorySelectEl.querySelector(`option[value="${editNameId}"]`);
+          if (opt) opt.textContent = e.target.value;
+        }
+        return;
+      }
+
+      const colorId = e.target.dataset.changeCategoryColor;
+      if (colorId) {
+        const cat = categories.find((c) => c.id === colorId);
+        if (cat) {
+          cat.color = e.target.value;
+          renderCategorySelectAndManager(selectedId);
+        }
+      }
+    });
+
+    modalCategoriesListEl.addEventListener("click", (e) => {
+      const delBtn = e.target.closest("[data-delete-category]");
+      if (!delBtn) return;
+      const board = getActiveBoard();
+      const catId = delBtn.dataset.deleteCategory;
+      if (board) {
+        board.availableCategories = getBoardCategories(board).filter((c) => c.id !== catId);
+        (board.tasks || []).forEach((t) => {
+          if (t.categoryId === catId) t.categoryId = "";
+        });
+      }
+      saveState();
+      renderCategorySelectAndManager(taskCategorySelectEl.value === catId ? "" : taskCategorySelectEl.value);
+    });
 
     /* CHECKLIST */
     function renderModalChecklist() {
@@ -5153,6 +5539,10 @@
       taskDescEl.value = task ? task.desc || "" : "";
       autoResizeDescTextarea();
 
+      document.getElementById("categoryManagerPanel").classList.add("hidden");
+      document.getElementById("newCategoryNameInput").value = "";
+      renderCategorySelectAndManager(task ? task.categoryId || "" : "");
+
       tempModalChecklist = task ? normalizeChecklist(task.checklist) : [];
       document.getElementById("newChecklistItemInput").value = "";
       renderModalChecklist();
@@ -5251,6 +5641,7 @@
       const payload = {
         title,
         desc: taskDescEl.value.trim(),
+        categoryId: taskCategorySelectEl.value || "",
         checklist: tempModalChecklist
           .filter((item) => item.text.trim() !== "")
           .map((item) => ({ ...item, text: item.text.trim() })),
@@ -5268,9 +5659,27 @@
 
       if (editingTaskId) {
         const existing = board.tasks.find((t) => t.id === editingTaskId);
-        if (existing) Object.assign(existing, payload);
+        if (existing) {
+          const wasDone = existing.col === "done";
+          Object.assign(existing, payload);
+          recordActivity({
+            action: !wasDone && payload.col === "done" ? "Concluiu a tarefa" : "Atualizou a tarefa",
+            taskTitle: existing.title,
+            boardId: board.id,
+            boardName: board.name,
+            taskId: existing.id
+          });
+        }
       } else {
-        board.tasks.unshift({ id: "t_" + Date.now(), durationDays: 3, ...payload });
+        const newId = "t_" + Date.now();
+        board.tasks.unshift({ id: newId, durationDays: 3, ...payload });
+        recordActivity({
+          action: "Criou a tarefa",
+          taskTitle: payload.title,
+          boardId: board.id,
+          boardName: board.name,
+          taskId: newId
+        });
       }
 
       saveState();
@@ -5284,6 +5693,14 @@
       const task = board.tasks.find((t) => t.id === taskId);
       if (!task || task.col === targetCol) return;
       task.col = targetCol;
+      const colLabel = COLUMNS.find((c) => c.id === targetCol)?.title || targetCol;
+      recordActivity({
+        action: targetCol === "done" ? "Concluiu a tarefa" : `Moveu para ${colLabel}`,
+        taskTitle: task.title,
+        boardId: board.id,
+        boardName: board.name,
+        taskId: task.id
+      });
       saveState();
       renderAll();
     }
@@ -5298,6 +5715,13 @@
       copy.id = "t_" + Date.now() + "_" + Math.floor(Math.random() * 100);
       copy.title = `${original.title} (Cópia)`;
       board.tasks.splice(idx + 1, 0, copy);
+      recordActivity({
+        action: "Duplicou a tarefa",
+        taskTitle: copy.title,
+        boardId: board.id,
+        boardName: board.name,
+        taskId: copy.id
+      });
       saveState();
       renderAll();
     }
@@ -5379,6 +5803,7 @@
           atrasadas: tasks.filter((t) => isTaskOverdue(t)).length,
           tarefas: tasks.map((t) => ({
             titulo: t.title,
+            categoria: getTaskCategory(b, t)?.name || "Sem categoria",
             status: t.col,
             prioridade: t.priority,
             prazo: t.dueDate || "Sem data",
@@ -5412,7 +5837,7 @@
       }
 
       if (lower.includes("o que é") || lower.includes("propósito") || lower.includes("público") || lower.includes("finalidade")) {
-        return "O Em Dia é um gestor de tarefas para organizar até 10 quadros, prazos, calendário colorido por status, lembretes, bloco de notas e visualizações em Kanban, Cronograma, Tabela e Gantt.";
+        return "O Em Dia é um gestor de tarefas para organizar até 10 quadros, prazos, calendário colorido por categoria, histórico de atividades, lembretes, bloco de notas e visualizações em Kanban, Cronograma, Tabela e Gantt.";
       }
 
       if (lower.includes("atrasad") || lower.includes("pendent") || lower.includes("tarefa") || lower.includes("resumo") || lower.includes("quadro")) {
@@ -5437,55 +5862,67 @@
           : "Seu Bloco de Notas está vazio no momento.";
       }
 
-      if (lower.includes("contato") || lower.includes("email") || lower.includes("e-mail")) {
-        return `O e-mail de contato do Em Dia é ${CONTACT_EMAIL}.`;
+      if (lower.includes("contato") || lower.includes("email") || lower.includes("e-mail") || lower.includes("suporte")) {
+        return `Você pode entrar em contato diretamente pelo e-mail ${CONTACT_EMAIL} ou pelo formulário na seção Contato da página inicial.`;
       }
 
-      return `Olá, ${snapshot.usuario.nome}! Você tem ${snapshot.totalQuadros} quadro(s) criado(s). Posso te informar sobre suas tarefas, prazos, atrasos, quadros, bloco de notas ou como usar qualquer recurso do Em Dia. O que você gostaria de saber?`;
+      if (snapshot.quadros.length > 0) {
+        const totalAll = snapshot.quadros.reduce((acc, b) => acc + b.totalTarefas, 0);
+        const totalLate = snapshot.quadros.reduce((acc, b) => acc + b.atrasadas, 0);
+        return `Estou aqui para ajudar! Você tem ${snapshot.totalQuadros} quadro(s) e ${totalAll} tarefa(s) no total (${totalLate} atrasada(s)). Pergunte sobre seus prazos, tarefas, quadros ou recursos do Em Dia.`;
+      }
+
+      return "Posso te ajudar a organizar seus quadros, acompanhar prazos, configurar categorias no calendário ou explicar qualquer recurso do Em Dia. O que você gostaria de saber?";
     }
 
-    async function generateSolReply(rawQuestion) {
-      const question = String(rawQuestion || "").trim();
-      const snapshot = buildSiteContextSnapshot();
+    async function askSolAssistant(userQuestion) {
+      const apiKey = (SOL_API_KEY || window.GEMINI_API_KEY || "").trim();
+      solConversationHistory.push({ role: "user", text: userQuestion });
 
-      if (!SOL_API_KEY) {
-        return generateLocalSmartReply(question);
+      if (!apiKey) {
+        const localReply = generateLocalSmartReply(userQuestion);
+        solConversationHistory.push({ role: "model", text: localReply });
+        return localReply;
       }
-
-      solConversationHistory.push({
-        role: "user",
-        parts: [{ text: question }]
-      });
-      if (solConversationHistory.length > 10) {
-        solConversationHistory.splice(0, solConversationHistory.length - 10);
-      }
-
-      const systemInstruction = [
-        "Você é a Sol, assistente de IA do aplicativo Em Dia. Responda em português de forma clara, prestativa e objetiva.",
-        "Você pode responder qualquer pergunta geral ou sobre o site e as tarefas do usuário usando os dados reais abaixo:",
-        JSON.stringify(snapshot)
-      ].join("\n");
 
       try {
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(SOL_API_KEY)}`,
+        const contextJson = JSON.stringify(buildSiteContextSnapshot());
+        const systemInstruction =
+          "Você é Sol, a assistente virtual inteligente do aplicativo de gestão de tarefas 'Em Dia', criado por Maysa Araújo. " +
+          "Responda sempre em português claro, acolhedor, objetivo e bem estruturado. " +
+          "Use os dados reais do workspace do usuário fornecidos abaixo para responder perguntas sobre tarefas, quadros, prazos, categorias e notas, " +
+          "além de responder perguntas gerais com naturalidade.\n\nContexto atual do aplicativo:\n" +
+          contextJson;
+
+        const contents = solConversationHistory.slice(-10).map((msg) => ({
+          role: msg.role,
+          parts: [{ text: msg.text }]
+        }));
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemInstruction }] },
-              contents: solConversationHistory
+              contents
             })
           }
         );
-        if (!response.ok) throw new Error("Erro HTTP");
-        const data = await response.json();
-        const answer = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
-        if (!answer) return generateLocalSmartReply(question);
-        solConversationHistory.push({ role: "model", parts: [{ text: answer }] });
-        return answer;
-      } catch {
-        return generateLocalSmartReply(question);
+
+        if (!res.ok) throw new Error("Falha na resposta da API");
+        const data = await res.json();
+        const aiText =
+          data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+          generateLocalSmartReply(userQuestion);
+
+        solConversationHistory.push({ role: "model", text: aiText });
+        return aiText;
+      } catch (err) {
+        const fallback = generateLocalSmartReply(userQuestion);
+        solConversationHistory.push({ role: "model", text: fallback });
+        return fallback;
       }
     }
 
@@ -5503,78 +5940,91 @@
 
     solChatFormEl.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const text = solChatInputEl.value.trim();
-      if (!text) return;
-      appendSolMessage("user", text);
+      const question = solChatInputEl.value.trim();
+      if (!question) return;
+
+      appendSolMessage("user", question);
       solChatInputEl.value = "";
 
-      const thinkingEl = document.createElement("div");
-      thinkingEl.className = "sol-msg bot";
-      thinkingEl.textContent = "Pensando...";
-      solChatMessagesEl.appendChild(thinkingEl);
+      const typingDiv = document.createElement("div");
+      typingDiv.className = "sol-msg bot";
+      typingDiv.textContent = "Sol está digitando...";
+      solChatMessagesEl.appendChild(typingDiv);
       solChatMessagesEl.scrollTop = solChatMessagesEl.scrollHeight;
 
-      const reply = await generateSolReply(text);
-      thinkingEl.remove();
-      appendSolMessage("bot", reply);
+      const answer = await askSolAssistant(question);
+      typingDiv.textContent = answer;
+      solChatMessagesEl.scrollTop = solChatMessagesEl.scrollHeight;
     });
 
-    /* RENDER PRINCIPAL */
+    /* RENDERIZAÇÃO GERAL */
     function renderAll() {
       applyThemeAndAccent();
-      const board = getActiveBoard();
-      if (state.screen === "board" && !board) {
-        state.screen = "home";
-      }
-
-      const myRole = getCurrentUserRole(board);
-      const isSettingsPage = state.screen === "settings";
-      const isBoardPage = state.screen === "board" && Boolean(board);
-
-      const handleLabel = state.user.username ? ` • @${state.user.username}` : "";
-      const visLabel = state.user.visibility ? ` • ${state.user.visibility}` : "";
-
-      document.getElementById("accountSummaryHeader").innerHTML = `
-        ${renderAvatarHtml(state.user.name, state.user.avatarUrl, "avatar-lg")}
-        <div style="min-width:0;">
-          <div style="font-weight:700;font-size:0.98rem;">${escapeHtml(state.user.name || "Usuário")}</div>
-          <div class="section-sub" style="word-break:break-word;">${escapeHtml(state.user.email)}${escapeHtml(handleLabel)}${escapeHtml(visLabel)}</div>
-          ${state.user.about ? `<div class="section-sub" style="margin-top:3px;">${escapeHtml(state.user.about)}</div>` : ""}
-        </div>
-      `;
-
       syncSettingsInputs();
 
-      document.getElementById("settingsPageView").classList.toggle("hidden", !isSettingsPage);
-      document.getElementById("homeDashboardView").classList.toggle("hidden", isSettingsPage || isBoardPage);
-      document.getElementById("boardDetailView").classList.toggle("hidden", isSettingsPage || !isBoardPage);
-      document.getElementById("openSettingsPageBtn").classList.toggle("active", isSettingsPage);
+      const homeView = document.getElementById("homeDashboardView");
+      const boardView = document.getElementById("boardDetailView");
+      const settingsView = document.getElementById("settingsPageView");
 
-      if (!isSettingsPage && !isBoardPage) {
-        const firstName = String(state.user.name || "").trim().split(/\s+/)[0];
-        document.getElementById("welcomeGreetingTitle").textContent = firstName
-          ? `Que bom vê-lo novamente, ${firstName} .`
-          : "Que bom vê-lo novamente .";
-        document.getElementById("greetingMoodSubtitle").textContent =
-          `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
+      const firstName = (state.user.name || "Usuário").trim().split(" ")[0];
+      document.getElementById("welcomeGreetingTitle").textContent = `Que bom vê-lo novamente, ${firstName}.`;
+      document.getElementById("greetingMoodSubtitle").textContent = `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
+
+      document.getElementById("openSettingsPageBtn").classList.toggle("active", state.screen === "settings");
+
+      if (state.screen === "settings") {
+        homeView.classList.add("hidden");
+        boardView.classList.add("hidden");
+        settingsView.classList.remove("hidden");
+
+        document.getElementById("accountSummaryHeader").innerHTML = `
+          ${renderAvatarHtml(state.user.name, state.user.avatarUrl, "avatar-lg")}
+          <div>
+            <strong>${escapeHtml(state.user.name || "Usuário")}</strong>
+            <div class="section-sub">
+              ${state.user.username ? `@${escapeHtml(state.user.username)} • ` : ""}
+              ${escapeHtml(state.user.email || "")}
+            </div>
+            ${state.user.about ? `<div class="section-sub" style="margin-top:2px;">${escapeHtml(state.user.about)}</div>` : ""}
+          </div>
+        `;
+        return;
+      }
+
+      if (state.screen === "home" || !getActiveBoard()) {
+        state.screen = "home";
+        homeView.classList.remove("hidden");
+        boardView.classList.add("hidden");
+        settingsView.classList.add("hidden");
+
         quickNotepadEl.value = state.notepadText || "";
         renderEssentialTipsVisibility();
+        renderActivityHistory();
         renderMiniCalendar();
         renderDueSoonReminders();
         renderBoardsList();
-      } else if (!isSettingsPage && isBoardPage && board) {
-        document.getElementById("openNewTaskBtn").disabled = !canEditTasks(board);
-        document.getElementById("activeBoardTitle").textContent = board.name;
-        document.getElementById("activeBoardDesc").textContent = board.desc || "";
-        document.getElementById("boardRoleIndicator").textContent = `Perfil: ${myRole}`;
-
-        renderTenhaEmMente(board);
-        renderInsightsAndCharts();
-        renderActiveView();
-        if (!permissionsPanelEl.classList.contains("hidden")) {
-          renderMembersPanel();
-        }
+        return;
       }
+
+      homeView.classList.add("hidden");
+      settingsView.classList.add("hidden");
+      boardView.classList.remove("hidden");
+
+      const board = getActiveBoard();
+      const role = getCurrentUserRole(board);
+      const canEdit = canEditTasks(board);
+      const canAdmin = canManageBoard(board);
+
+      document.getElementById("activeBoardTitle").textContent = board.name;
+      document.getElementById("activeBoardDesc").textContent = board.desc || "";
+      document.getElementById("boardRoleIndicator").textContent = `Perfil: ${role}`;
+      document.getElementById("openNewTaskBtn").disabled = !canEdit;
+      document.getElementById("toggleBoardEditBtn").disabled = !canAdmin;
+      document.getElementById("deleteBoardTopBtn").disabled = !canAdmin;
+
+      renderTenhaEmMente(board);
+      renderInsightsAndCharts();
+      renderActiveView();
     }
 
     updateAuthVisibility();
