@@ -2489,6 +2489,8 @@
 
   <form id="taskForm" style="display:flex;flex-direction:column;flex:1;min-height:0;">
     <div class="task-modal-body">
+
+      
       <!-- COLUNA ESQUERDA: CAMPOS DA TAREFA -->
       <div class="modal-grid" style="margin-top:0;">
         <div class="field-group">
@@ -2496,36 +2498,19 @@
           <input type="text" id="taskTitle" required placeholder="Ex.: Preparar apresentação" data-spellcheck="true" />
         </div>
 
-        <div class="field-group">
-          <label for="taskDesc">Descrição</label>
-          <textarea id="taskDesc" rows="2" placeholder="Detalhes da tarefa..." data-spellcheck="true"></textarea>
-        </div>
-
-        <div class="field-group">
-          <label>Checklist</label>
-          <div style="display:flex;gap:6px;">
-            <input type="text" id="newChecklistItemInput" placeholder="Novo item do checklist..." />
-            <button type="button" id="addChecklistItemBtn">Adicionar</button>
+        <div class="modal-row-2">
+          <div class="field-group">
+            <label for="taskDueDate">Data de entrega</label>
+            <input type="date" id="taskDueDate" />
+            <div id="taskDatePreviewHint" class="section-sub">Sem data definida</div>
           </div>
-          <div id="modalChecklistList"></div>
-        </div>
-
-        <div class="field-group">
-          <label>Etiquetas</label>
-          <button type="button" id="toggleLabelDropdownBtn" style="justify-content:space-between;display:flex;align-items:center;">
-            <span id="labelDropdownSummaryText">Selecionar ou criar etiquetas</span>
-            <span>▾</span>
-          </button>
-          <div id="labelDropdownPanel" class="label-dropdown-panel hidden">
-            <div style="display:flex;gap:6px;align-items:center;">
-              <input type="text" id="newLabelNameInput" placeholder="Nome da nova etiqueta" />
-              <input type="color" id="newLabelColorInput" value="#2563EB" style="width:42px;height:34px;padding:2px;" />
-              <button type="button" class="primary" id="addLabelItemBtn">Criar</button>
-            </div>
-            <div id="modalLabelsList"></div>
+          <div class="field-group">
+            <label for="taskAssignee">Responsável</label>
+            <select id="taskAssignee"></select>
+            <div id="taskAssigneePreview" style="display:flex;align-items:center;gap:8px;margin-top:4px;"></div>
           </div>
         </div>
-
+        
         <div class="modal-row-2">
           <div class="field-group">
             <label for="taskPriority">Prioridade</label>
@@ -2545,18 +2530,43 @@
           </div>
         </div>
 
-        <div class="modal-row-2">
-          <div class="field-group">
-            <label for="taskDueDate">Data de entrega</label>
-            <input type="date" id="taskDueDate" />
-            <div id="taskDatePreviewHint" class="section-sub">Sem data definida</div>
+        
+        <div class="field-group">
+          <label for="taskDesc">Descrição</label>
+          <textarea id="taskDesc" rows="2" placeholder="Detalhes da tarefa..." data-spellcheck="true"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Checklist</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="newChecklistItemInput" placeholder="Novo item do checklist..." />
+            <button type="button" id="addChecklistItemBtn">Adicionar</button>
           </div>
-          <div class="field-group">
-            <label for="taskAssignee">Responsável</label>
-            <select id="taskAssignee"></select>
-            <div id="taskAssigneePreview" style="display:flex;align-items:center;gap:8px;margin-top:4px;"></div>
+          <div id="modalChecklistList"></div>
+        </div>
+
+        
+
+        
+        <div class="field-group">
+          <label>Etiquetas</label>
+          <button type="button" id="toggleLabelDropdownBtn" style="justify-content:space-between;display:flex;align-items:center;">
+            <span id="labelDropdownSummaryText">Selecionar ou criar etiquetas</span>
+            <span>▾</span>
+          </button>
+          <div id="labelDropdownPanel" class="label-dropdown-panel hidden">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="text" id="newLabelNameInput" placeholder="Nome da nova etiqueta" />
+              <input type="color" id="newLabelColorInput" value="#2563EB" style="width:42px;height:34px;padding:2px;" />
+              <button type="button" class="primary" id="addLabelItemBtn">Criar</button>
+            </div>
+            <div id="modalLabelsList"></div>
           </div>
         </div>
+
+        
+
+        
 
         <div class="modal-row-2">
           <div class="field-group">
