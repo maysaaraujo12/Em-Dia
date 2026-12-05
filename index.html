@@ -2972,21 +2972,59 @@
     });
 
     /* FORMULÁRIO DE CONTATO NA PÁGINA INICIAL */
-    document.getElementById("contactMessageForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const senderName = document.getElementById("contactName").value.trim();
-      const senderEmail = document.getElementById("contactEmail").value.trim();
-      const messageText = document.getElementById("contactMessage").value.trim();
-      if (!senderName || !senderEmail || !messageText) return;
+document.getElementById("contactMessageForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const submitBtn = document.getElementById("contactSubmitBtn");
+  const feedbackEl = document.getElementById("contactFeedback");
+  const senderName = document.getElementById("contactName").value.trim();
+  const senderEmail = document.getElementById("contactEmail").value.trim();
+  const messageText = document.getElementById("contactMessage").value.trim();
+  if (!senderName || !senderEmail || !messageText) return;
 
-      const subject = encodeURIComponent(`Contato Em Dia - ${senderName}`);
-      const body = encodeURIComponent(`Nome: ${senderName}\nE-mail: ${senderEmail}\n\nMensagem:\n${messageText}`);
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando...";
+  }
+  if (feedbackEl) {
+    feedbackEl.textContent = "";
+  }
 
-      document.getElementById("contactFeedback").textContent =
-        `Mensagem preparada para ${CONTACT_EMAIL}.`;
-      e.target.reset();
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: `Nova mensagem no Em Dia — ${senderName}`,
+        _replyto: senderEmail,
+        _template: "table",
+        Nome: senderName,
+        Email: senderEmail,
+        Mensagem: messageText
+      })
     });
+
+    if (!response.ok) {
+      throw new Error("Falha no envio");
+    }
+
+    if (feedbackEl) {
+      feedbackEl.textContent = "Mensagem enviada com sucesso! Em breve entraremos em contato.";
+    }
+    e.target.reset();
+  } catch (err) {
+    if (feedbackEl) {
+      feedbackEl.textContent = `Não foi possível enviar automaticamente. Você pode escrever direto para ${CONTACT_EMAIL}.`;
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Enviar mensagem";
+    }
+  }
+});
 
     const privacyPolicyDialogEl = document.getElementById("privacyPolicyDialog");
     const termsConditionsDialogEl = document.getElementById("termsConditionsDialog");
