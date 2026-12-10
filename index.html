@@ -3692,15 +3692,7 @@ function openLightboxForSlide(slideEl) {
       state.notepadText = quickNotepadEl.value; saveState(); document.getElementById("notepadSavedStatus").textContent = "Salvo";
     });
 
-    document.getElementById("toggleEssentialTipsBtn").addEventListener("click", () => {
-      state.essentialTipsVisible = !state.essentialTipsVisible; saveState(); renderEssentialTipsVisibility();
-    });
-
-    function renderEssentialTipsVisibility() {
-      document.getElementById("essentialTipsContent").classList.toggle("hidden", !state.essentialTipsVisible);
-      document.getElementById("toggleEssentialTipsBtn").textContent = state.essentialTipsVisible ? "🙈 Ocultar Dicas Essenciais" : "👁️ Mostrar Dicas Essenciais";
-    }
-
+    
     document.getElementById("prevMonthBtn").addEventListener("click", () => { state.calendarOffsetMonths -= 1; saveState(); renderMiniCalendar(); });
     document.getElementById("nextMonthBtn").addEventListener("click", () => { state.calendarOffsetMonths += 1; saveState(); renderMiniCalendar(); });
 
@@ -4668,7 +4660,7 @@ function openLightboxForSlide(slideEl) {
       document.getElementById("welcomeGreetingTitle").textContent = `Que bom vê-lo novamente, ${displayName}.`;
       document.getElementById("greetingMoodSubtitle").textContent = `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
       quickNotepadEl.value = state.notepadText || "";
-      renderEssentialTipsVisibility(); renderActivityHistory(); renderMiniCalendar(); renderDueSoonReminders(); renderBoardsList();
+      renderActivityHistory(); renderMiniCalendar(); renderDueSoonReminders(); renderBoardsList();
 
       const homeView = document.getElementById("homeDashboardView");
       const boardView = document.getElementById("boardDetailView");
