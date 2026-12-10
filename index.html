@@ -234,16 +234,19 @@
       background: var(--surface-2);
     }
 
-    .public-nav-btn.active {
-      background: var(--accent-color);
-      color: #ffffff;
-      border-color: var(--accent-color);
-    }
+    .public-nav-btn.active,
+.public-nav-btn.active:hover {
+  background: var(--accent-color);
+  color: #ffffff;
+  border-color: var(--accent-color);
+}
 
-    body.dark-theme .public-nav-btn.active {
-      color: var(--bg);
-    }
-
+body.dark-theme .public-nav-btn.active,
+body.dark-theme .public-nav-btn.active:hover {
+  background: var(--accent-color);
+  color: var(--bg);
+  border-color: var(--accent-color);
+}
     /* LANDING PAGE */
     .landing-container {
       max-width: 1120px;
