@@ -250,6 +250,14 @@
       margin: 40px 0;
     }
 
+    .sobre-columns {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      margin: 28px 0 0;
+      align-items: start;
+    }
+
     .feature-col {
       padding-right: 20px;
       border-right: 1px solid var(--border-soft);
@@ -271,63 +279,27 @@
       font-size: 0.94rem;
     }
 
-    .about-grid {
-      display: flex;
-      align-items: flex-start;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-/* Contêiner da imagem ocupando toda a largura da área */
-.sobre-banner-box {
-  width: 100%;
-  max-width: 100%;
-  margin-bottom: 24px;
-  overflow: hidden;
-}
-
-/* Imagem no formato original, ocupando toda a largura disponível */
-.sobre-banner-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-  border-radius: 10px;
-}
-
-    
-    .about-col-text {
-      flex: 1 1 250px;
-      min-width: 240px;
-      line-height: 1.55;
-      font-size: 0.95rem;
-    }
-
-    .about-col-photo {
-      flex: 0 0 280px;
-      max-width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .dev-photo {
+    /* Contêiner da imagem ocupando toda a largura da área na seção Sobre Mim */
+    .sobre-banner-box {
       width: 100%;
-      max-width: 280px;
-      height: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
+      max-width: 100%;
+      margin-bottom: 28px;
+      overflow: hidden;
     }
 
-    .about-col-details {
-      flex: 1 1 250px;
-      min-width: 240px;
+    .sobre-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .sobre-details-stack {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      line-height: 1.5;
-      font-size: 0.95rem;
+      gap: 16px;
     }
 
     .contact-split {
@@ -1171,6 +1143,7 @@
 
     @media (max-width: 900px) {
       .features-columns,
+      .sobre-columns,
       .home-widgets-grid,
       .insights-grid,
       .charts-grid,
@@ -1303,51 +1276,49 @@
 
       <!-- PÁGINA 2: SOBRE MIM -->
       <section id="page-sobre" class="landing-page-section hidden">
-        <div class="sobre-foto-box">
+        <div class="sobre-banner-box">
           <img
-              src="Agende sua consulta com antecedência e garanta seu atendimento no melhor horário para você! Cuidar da sua saúde e bem-estar começa com planejamento. (1).png"
-              alt="Foto de Maysa Araújo na secção sobre mim"
-              style="max-width: 180px; max-height: 220px; width: auto; height: auto; object-fit: contain; display: block;"
-              />
+            src="Agende sua consulta com antecedência e garanta seu atendimento no melhor horário para você! Cuidar da sua saúde e bem-estar começa com planejamento. (1).png"
+            alt="Foto de Maysa Araújo na seção sobre mim"
+            class="sobre-banner-img"
+          />
         </div>
-        
-        <div class="features-columns">
-        
-          <div class="feature-col">
-          <p> <h1 style="margin: 0 0 22px; font-size: clamp(1.45rem, 2.5vw, 1.9rem); font-weight: 700;">
-          <strong>Olá, eu sou a Maysa Araújo, especialista em organização de fluxos de trabalho digitais.</strong>
-        </h1> </p>
 
-            <p style="margin: 0;">
-              Moro no Rio de Janeiro, tenho 32 anos, tenho bacharel em Administração Pública pela UFF, tenho experiência na área administrativa e gestão remoto
-              no terceiro setor, atuando como Coordenadora Geral, Vice-Coordenadora da Comissão ODS e na comunicação institucional no Istituto Cultural e Esportivo
+        <div class="sobre-columns">
+          <div class="feature-col">
+            <h1 style="margin: 0 0 16px; font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.25;">
+              Olá, eu sou a Maysa Araújo, especialista em organização de fluxos de trabalho digitais.
+            </h1>
+
+            <p style="margin: 0; line-height: 1.6;">
+              Moro no Rio de Janeiro, tenho 32 anos, sou bacharel em Administração Pública pela UFF e tenho experiência na área administrativa e gestão remota
+              no terceiro setor, atuando como Coordenadora Geral, Vice-Coordenadora da Comissão ODS e na comunicação institucional no Instituto Cultural e Esportivo
               Força Jovem Bushido. Especialista na organização de fluxos de trabalho digitais, articulação entre equipes, redação corporativa e consolidação de indicadores de impacto.
             </p>
           </div>
 
-                   
-          <div class="feature-col">            
-              <p style="margin: 0; font-weight: 700; font-size: 1rem;">
+          <div class="feature-col sobre-details-stack">
+            <p style="margin: 0; font-weight: 700; font-size: 1.05rem;">
               O que me motiva
             </p>
 
             <div>
               <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Fé</h3>
-              <p style="margin: 0; font-size: 0.95rem;">
+              <p style="margin: 0; font-size: 0.94rem;">
                 Meu relacionamento com Deus é o fundamento de tudo que eu faço.
               </p>
             </div>
 
             <div>
               <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Hobbies</h3>
-              <p style="margin: 0; font-size: 0.95rem;">
+              <p style="margin: 0; font-size: 0.94rem;">
                 Gosto de escrever sobre assuntos religiosos e desenhar à lápis.
               </p>
             </div>
 
             <div>
               <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Gostos Pessoais</h3>
-              <p style="margin: 0; font-size: 0.95rem;">
+              <p style="margin: 0; font-size: 0.94rem;">
                 Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.
               </p>
             </div>
@@ -1546,7 +1517,7 @@
         <li>Salvar, sincronizar e exibir suas tarefas na interface do site;</li>
         <li>Enviar comunicações essenciais (como recuperação de senha ou avisos importantes sobre o sistema);</li>
         <li>Corrigir bugs e melhorar a estabilidade da plataforma;</li>
-        <li><strong>Compromisso:</strong> Eu não vendo, alugo ou comercializo seus dados pessoais ou o conteúdo das suas tarefas para terceiros, nem utilizo suas anotações para exibir anotações direcionadas.</li>
+        <li><strong>Compromisso:</strong> Eu não vendo, alugo ou comercializo seus dados pessoais ou o conteúdo das suas tarefas para terceiros, nem utilizo suas anotações para exibir anúncios direcionados.</li>
       </ul>
 
       <h3>3. Compartilhamento com Serviços Terceiros</h3>
