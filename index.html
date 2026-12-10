@@ -520,68 +520,63 @@
     }
 
     dialog#previewLightboxDialog {
-      max-width: min(1120px, calc(100vw - 24px));
-      width: auto;
-      max-height: calc(100vh - 24px);
-      padding: 16px;
-      margin: auto;
-      overflow: hidden;
-    }
+  width: min(1100px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  padding: 18px;
+  margin: auto;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
 
-    dialog#previewLightboxDialog:not([open]) {
-      display: none !important;
-    }
+dialog#previewLightboxDialog:not([open]) {
+  display: none !important;
+}
 
-    dialog#previewLightboxDialog[open] {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+dialog#previewLightboxDialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-    dialog#previewLightboxDialog::backdrop {
-      background: rgba(0, 0, 0, 0.78);
-    }
+dialog#previewLightboxDialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
 
-    .lightbox-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
+.lightbox-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
 
-    .lightbox-title {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
+.lightbox-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  max-height: 76vh;
+  width: 100%;
+  overflow: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 12px;
+}
 
-    .lightbox-desc {
-      margin: 3px 0 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .lightbox-img-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: auto;
-      max-height: calc(100vh - 150px);
-      background: var(--surface-2);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 8px;
-    }
-
-    .lightbox-img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(100vh - 172px);
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      border-radius: 6px;
-    }
+.lightbox-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 72vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
 
     /* MODAL DE TAREFA (2 COLUNAS) */
     dialog#taskDialog {
@@ -3010,18 +3005,39 @@
     }
 
     function syncLightboxWithActiveSlide() {
-      const lightboxDialog = document.getElementById("previewLightboxDialog");
-      if (!lightboxDialog || !lightboxDialog.open || activeLightboxSlideIndex === null) return;
-      const slide = document.querySelector(`#previewCarouselTrack .preview-slide[data-slide-index="${activeLightboxSlideIndex}"]`);
-      const img = slide?.querySelector("img");
-      const titleEl = slide?.querySelector(".preview-slide-caption strong");
-      const descEl = slide?.querySelector(".preview-slide-caption span");
-      if (!img) return;
-      document.getElementById("previewLightboxImg").src = img.getAttribute("src") || "";
-      document.getElementById("previewLightboxImg").alt = img.getAttribute("alt") || "";
-      document.getElementById("previewLightboxTitle").textContent = titleEl?.textContent || "";
-      document.getElementById("previewLightboxDesc").textContent = descEl?.textContent || "";
-    }
+  const lightboxDialog = document.getElementById("previewLightboxDialog");
+  if (!lightboxDialog || activeLightboxSlideIndex === null) return;
+
+  const slide = document.querySelector(
+    `#previewCarouselTrack .preview-slide[data-slide-index="${activeLightboxSlideIndex}"]`
+  );
+  const img = slide?.querySelector("img.preview-slide-img");
+  const titleEl = slide?.querySelector(".preview-slide-caption strong");
+  const descEl = slide?.querySelector(".preview-slide-caption span");
+
+  const lightboxImg = document.getElementById("previewLightboxImg");
+  const lightboxTitle = document.getElementById("previewLightboxTitle");
+  const lightboxDesc = document.getElementById("previewLightboxDesc");
+
+  if (lightboxTitle) {
+    lightboxTitle.textContent = titleEl?.textContent?.trim() || "Prévia da tela";
+  }
+  if (lightboxDesc) {
+    lightboxDesc.textContent = descEl?.textContent?.trim() || "";
+  }
+  if (lightboxImg && img) {
+    lightboxImg.src = img.currentSrc || img.getAttribute("src") || "";
+    lightboxImg.alt = img.getAttribute("alt") || titleEl?.textContent?.trim() || "Imagem ampliada";
+  }
+}
+
+function openLightboxForSlide(slideEl) {
+  const img = slideEl?.querySelector("img.preview-slide-img");
+  if (!img) return;
+  activeLightboxSlideIndex = Number(slideEl.dataset.slideIndex);
+  syncLightboxWithActiveSlide();
+  openLegalModal(previewLightboxDialogEl);
+}
 
     function applyLanguage(langCode) {
       const lang = ["pt", "en", "es"].includes(langCode) ? langCode : "pt";
