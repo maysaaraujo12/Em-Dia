@@ -394,7 +394,7 @@
       cursor: pointer;
     }
 
-    /* CARROSSEL DE PRÉVIA CORRIGIDO */
+    /* CARROSSEL DE PRÉVIA E LIGHTBOX */
     .preview-carousel-section {
       margin: 36px 0 48px;
       background: var(--surface);
@@ -468,6 +468,12 @@
       max-height: 540px;
       object-fit: contain;
       background: var(--surface-2);
+      cursor: zoom-in;
+      transition: opacity 0.15s ease;
+    }
+
+    .preview-slide-img:hover {
+      opacity: 0.95;
     }
 
     .preview-slide-caption {
@@ -511,6 +517,70 @@
       width: 24px;
       background: var(--accent-color);
       border-color: var(--accent-color);
+    }
+
+    dialog#previewLightboxDialog {
+      max-width: min(1120px, calc(100vw - 24px));
+      width: auto;
+      max-height: calc(100vh - 24px);
+      padding: 16px;
+      margin: auto;
+      overflow: hidden;
+    }
+
+    dialog#previewLightboxDialog:not([open]) {
+      display: none !important;
+    }
+
+    dialog#previewLightboxDialog[open] {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    dialog#previewLightboxDialog::backdrop {
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .lightbox-desc {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .lightbox-img-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      max-height: calc(100vh - 150px);
+      background: var(--surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 172px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     /* MODAL DE TAREFA (2 COLUNAS) */
@@ -1412,7 +1482,7 @@
           <div class="preview-carousel-header">
             <div>
               <h2 data-i18n="previewTitle">Prévia do aplicativo por dentro</h2>
-              <p data-i18n="previewSubtitle">Navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.</p>
+              <p data-i18n="previewSubtitle">Clique na imagem para ampliar ou navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.</p>
             </div>
             <div class="preview-carousel-controls">
               <button type="button" id="prevPreviewSlideBtn" aria-label="Tela anterior">‹</button>
@@ -1423,7 +1493,7 @@
 
           <div class="preview-carousel-viewport" id="previewCarouselViewport" tabindex="0">
             <div class="preview-carousel-track" id="previewCarouselTrack">
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="0">
                 <img src="PRIMEIRA TELA.png" alt="Primeira tela: painel inicial com humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e meus quadros" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide1Title">1. Tela Inicial</strong>
@@ -1431,7 +1501,7 @@
                 </div>
               </article>
 
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="1">
                 <img src="SEGUNDA TELA.png" alt="Segunda tela: visão do quadro com mensagem Tenha em mente, resumo com gráficos de pizza e barras e colunas Kanban" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide2Title">2. Quadro e Resumo</strong>
@@ -1439,7 +1509,7 @@
                 </div>
               </article>
 
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="2">
                 <img src="TERCEIRA TELA.png" alt="Terceira tela: janela de detalhes da tarefa com campos de edição e área de comentários ao lado" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide3Title">3. Detalhes da Tarefa</strong>
@@ -1447,7 +1517,7 @@
                 </div>
               </article>
 
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="3">
                 <img src="QUARTA TELA.png" alt="Quarta tela: configurações da conta na aba Perfil com nome, nome de usuário, visibilidade, e-mail, sobre e foto de perfil" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide4Title">4. Configurações — Perfil</strong>
@@ -1455,7 +1525,7 @@
                 </div>
               </article>
 
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="4">
                 <img src="QUINTA TELA.png" alt="Quinta tela: configurações da conta na aba Segurança com nova senha, PIN de segurança e dispositivos conectados" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide5Title">5. Configurações — Segurança</strong>
@@ -1463,7 +1533,7 @@
                 </div>
               </article>
 
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="5">
                 <img src="SEXTA TELA.png" alt="Sexta tela: configurações da conta na aba Notificações com opções de alertas no navegador, resumo por e-mail e menções" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide6Title">6. Configurações — Notificações</strong>
@@ -1471,7 +1541,7 @@
                 </div>
               </article>
 
-              <article class="preview-slide">
+              <article class="preview-slide" data-slide-index="6">
                 <img src="SETIMA TELA.png" alt="Sétima tela: configurações da conta na aba Personalização com seletor de tema, cor de destaque e papel de parede" class="preview-slide-img" />
                 <div class="preview-slide-caption">
                   <strong data-i18n="slide7Title">7. Configurações — Personalização</strong>
@@ -1712,6 +1782,20 @@
     </section>
   </div>
 
+  <!-- MODAL: IMAGEM AMPLIADA DO CARROSSEL -->
+  <dialog id="previewLightboxDialog" aria-label="Imagem ampliada da prévia">
+    <div class="lightbox-header">
+      <div>
+        <h3 id="previewLightboxTitle" class="lightbox-title"></h3>
+        <p id="previewLightboxDesc" class="lightbox-desc"></p>
+      </div>
+      <button type="button" id="closePreviewLightboxBtn" aria-label="Fechar imagem ampliada">✕</button>
+    </div>
+    <div class="lightbox-img-wrap" id="previewLightboxImgWrap">
+      <img id="previewLightboxImg" src="" alt="" class="lightbox-img" />
+    </div>
+  </dialog>
+
   <!-- MODAL: POLÍTICA DE PRIVACIDADE -->
   <dialog id="privacyPolicyDialog" style="max-width: 680px; width: calc(100% - 24px);">
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
@@ -1813,7 +1897,7 @@
       <h3>4. Uso Aceitável</h3>
       <p>Você concorda em utilizar a Plataforma de boa-fé e não deve:</p>
       <ul>
-        <li>Usar o site para atividades ilegais ou armazenar conteúdo ilícito;</li>
+        <li>Usar o site para atividades ilegais ou armazenar contenido ilícito;</li>
         <li>Tentar invadir, sobrecarregar, fazer engenharia reversa ou explorar falhas de segurança do sistema;</li>
         <li>Usar robôs ou scripts automatizados para extrair dados da Plataforma.</li>
       </ul>
@@ -2466,7 +2550,7 @@
         feat3Title: "Por que usá-lo",
         feat3Desc: "Porque une clareza visual, flexibilidade para adaptar o fluxo de trabalho e praticidade no dia a dia, eliminando a necessidade de alternar entre várias ferramentas diferentes.",
         previewTitle: "Prévia do aplicativo por dentro",
-        previewSubtitle: "Navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.",
+        previewSubtitle: "Clique na imagem para ampliar ou navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.",
         slide1Title: "1. Tela Inicial",
         slide1Desc: "Acompanhe seu humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e seus quadros.",
         slide2Title: "2. Quadro e Resumo",
@@ -2560,7 +2644,7 @@
         feat3Title: "Why use it",
         feat3Desc: "It combines visual clarity, workflow flexibility, and everyday practicality—eliminating the need to switch between multiple tools.",
         previewTitle: "Inside preview of the app",
-        previewSubtitle: "Browse through the screens of Em Dia to explore the dashboard, boards, tasks, and settings.",
+        previewSubtitle: "Click an image to enlarge or browse through the screens of Em Dia to explore the dashboard, boards, tasks, and settings.",
         slide1Title: "1. Home Dashboard",
         slide1Desc: "Track your daily mood, clock, activity history, calendar, deadline reminders, quick notepad, and your boards.",
         slide2Title: "2. Board & Summary",
@@ -2654,7 +2738,7 @@
         feat3Title: "Por qué usarla",
         feat3Desc: "Porque une claridad visual, flexibilidad para adaptar el flujo de trabajo y practicidad diaria, evitando alternar entre múltiples herramientas.",
         previewTitle: "Vista previa de la aplicación por dentro",
-        previewSubtitle: "Navega por las pantallas de Em Dia para conocer la organización del panel, tableros, tareas y configuración.",
+        previewSubtitle: "Haz clic en la imagen para ampliar o navega por las pantallas de Em Dia para conocer la organización del panel, tableros, tareas y configuración.",
         slide1Title: "1. Pantalla Inicial",
         slide1Desc: "Sigue tu estado de ánimo del día, reloj, historial de actividades, calendario, recordatorios de plazo, bloc de notas y tus tableros.",
         slide2Title: "2. Tablero y Resumen",
@@ -2673,7 +2757,7 @@
         sobreSkillsTitle: "Habilidades Técnicas",
         skill1: "Gestión de Procesos",
         skill2: "Organización de Flujos Remotos",
-        skill3: "Metodologías Ágiles",
+        skill3: "Metodologías Ágeis",
         skill4: "Redacción Institucional",
         sobreMotivaTitle: "Lo que me motiva",
         feTitle: "Fe",
@@ -2693,7 +2777,7 @@
         footerCopy: "© 2026 <strong>Em Dia</strong> — Todos los derechos reservados.",
         privacyBtn: "Política de Privacidad",
         termsBtn: "Términos y Condiciones",
-        backHomeBtn: "← Voltar a la página inicial",
+        backHomeBtn: "← Volver a la página inicial",
         tabRegister: "Crear cuenta",
         googleBtn: "Continuar con Google",
         emailLabel: "Correo electrónico",
@@ -2919,9 +3003,24 @@
     let editingTaskId = null, tempCoverImageData = "", tempCoverColor = "#111111", tempBoardCoverImage = "";
     let tempModalTags = [], tempModalChecklist = [], tempModalComments = [], editingCommentId = null;
     let tempAttachmentObj = null, tempUserAvatar = "", tempWallpaperData = "";
+    let activeLightboxSlideIndex = null;
 
     function saveState() {
       try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function syncLightboxWithActiveSlide() {
+      const lightboxDialog = document.getElementById("previewLightboxDialog");
+      if (!lightboxDialog || !lightboxDialog.open || activeLightboxSlideIndex === null) return;
+      const slide = document.querySelector(`#previewCarouselTrack .preview-slide[data-slide-index="${activeLightboxSlideIndex}"]`);
+      const img = slide?.querySelector("img");
+      const titleEl = slide?.querySelector(".preview-slide-caption strong");
+      const descEl = slide?.querySelector(".preview-slide-caption span");
+      if (!img) return;
+      document.getElementById("previewLightboxImg").src = img.getAttribute("src") || "";
+      document.getElementById("previewLightboxImg").alt = img.getAttribute("alt") || "";
+      document.getElementById("previewLightboxTitle").textContent = titleEl?.textContent || "";
+      document.getElementById("previewLightboxDesc").textContent = descEl?.textContent || "";
     }
 
     function applyLanguage(langCode) {
@@ -2942,6 +3041,7 @@
         }
       });
 
+      syncLightboxWithActiveSlide();
       saveState();
     }
 
@@ -3115,6 +3215,8 @@
 
     const privacyPolicyDialogEl = document.getElementById("privacyPolicyDialog");
     const termsConditionsDialogEl = document.getElementById("termsConditionsDialog");
+    const previewLightboxDialogEl = document.getElementById("previewLightboxDialog");
+
     const openLegalModal = (d) => d && (typeof d.showModal === "function" ? (!d.open && d.showModal()) : d.setAttribute("open", ""));
     const closeLegalModal = (d) => d && (typeof d.close === "function" ? d.close() : d.removeAttribute("open"));
 
@@ -3124,6 +3226,21 @@
     document.getElementById("closePrivacyBottomBtn")?.addEventListener("click", () => closeLegalModal(privacyPolicyDialogEl));
     document.getElementById("closeTermsTopBtn")?.addEventListener("click", () => closeLegalModal(termsConditionsDialogEl));
     document.getElementById("closeTermsBottomBtn")?.addEventListener("click", () => closeLegalModal(termsConditionsDialogEl));
+    document.getElementById("closePreviewLightboxBtn")?.addEventListener("click", () => {
+      activeLightboxSlideIndex = null;
+      closeLegalModal(previewLightboxDialogEl);
+    });
+
+    previewLightboxDialogEl?.addEventListener("click", (e) => {
+      if (e.target === previewLightboxDialogEl || e.target.id === "previewLightboxImgWrap") {
+        activeLightboxSlideIndex = null;
+        closeLegalModal(previewLightboxDialogEl);
+      }
+    });
+
+    previewLightboxDialogEl?.addEventListener("close", () => {
+      activeLightboxSlideIndex = null;
+    });
 
     const publicAreaEl = document.getElementById("publicArea");
     const landingPageViewEl = document.getElementById("landingPageView");
@@ -3263,7 +3380,7 @@
       saveState(); showLandingView(); updateAuthVisibility();
     });
 
-    /* CARROSSEL DE PRÉVIA (CORRIGIDO) */
+    /* CARROSSEL DE PRÉVIA + AMPLIAÇÃO AO CLICAR */
     (function initPreviewCarousel() {
       const track = document.getElementById("previewCarouselTrack");
       const viewport = document.getElementById("previewCarouselViewport");
@@ -3271,12 +3388,14 @@
       const nextBtn = document.getElementById("nextPreviewSlideBtn");
       const counterEl = document.getElementById("previewSlideCounter");
       const dots = Array.from(document.querySelectorAll("#previewCarouselDots .preview-dot"));
+      const slides = Array.from(document.querySelectorAll("#previewCarouselTrack .preview-slide"));
 
       if (!track || !dots.length) return;
 
       const totalSlides = dots.length;
       let currentIndex = 0;
       let touchStartX = 0;
+      let touchMoved = false;
 
       function goToSlide(index) {
         currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
@@ -3286,6 +3405,25 @@
           dot.classList.toggle("active", idx === currentIndex);
         });
       }
+
+      function openLightboxForSlide(slideEl) {
+        const img = slideEl?.querySelector("img.preview-slide-img");
+        if (!img) return;
+        activeLightboxSlideIndex = Number(slideEl.dataset.slideIndex);
+        syncLightboxWithActiveSlide();
+        openLegalModal(previewLightboxDialogEl);
+      }
+
+      slides.forEach((slide) => {
+        const img = slide.querySelector("img.preview-slide-img");
+        img?.addEventListener("click", () => {
+          if (touchMoved) {
+            touchMoved = false;
+            return;
+          }
+          openLightboxForSlide(slide);
+        });
+      });
 
       prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
       nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
@@ -3304,17 +3442,25 @@
         } else if (e.key === "ArrowRight") {
           e.preventDefault();
           goToSlide(currentIndex + 1);
+        } else if (e.key === "Enter" || e.key === " ") {
+          const activeSlide = slides[currentIndex];
+          if (activeSlide) {
+            e.preventDefault();
+            openLightboxForSlide(activeSlide);
+          }
         }
       });
 
       viewport?.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0]?.clientX || 0;
+        touchMoved = false;
       }, { passive: true });
 
       viewport?.addEventListener("touchend", (e) => {
         const touchEndX = e.changedTouches[0]?.clientX || 0;
         const deltaX = touchEndX - touchStartX;
         if (Math.abs(deltaX) > 40) {
+          touchMoved = true;
           if (deltaX < 0) goToSlide(currentIndex + 1);
           else goToSlide(currentIndex - 1);
         }
@@ -4390,131 +4536,138 @@
       };
       if (editingTaskId) {
         const existing = board.tasks.find((t) => t.id === editingTaskId);
-        if (existing) {
-          const wasDone = existing.col === "done";
-          Object.assign(existing, payload);
-          recordActivity({ action: !wasDone && payload.col === "done" ? "Concluiu a tarefa" : "Atualizou a tarefa", taskTitle: existing.title, boardId: board.id, boardName: board.name, taskId: existing.id });
-        }
+        if (existing) { Object.assign(existing, payload); recordActivity({ action: "Editou a tarefa", taskTitle: existing.title, boardId: board.id, boardName: board.name, taskId: existing.id }); }
       } else {
-        const newTaskId = "t_" + Date.now();
-        board.tasks.unshift({ id: newTaskId, durationDays: 3, ...payload });
-        recordActivity({ action: "Criou a tarefa", taskTitle: payload.title, boardId: board.id, boardName: board.name, taskId: newTaskId });
+        const newTask = { id: "t_" + Date.now(), durationDays: 3, ...payload };
+        board.tasks.push(newTask);
+        recordActivity({ action: "Criou a tarefa", taskTitle: newTask.title, boardId: board.id, boardName: board.name, taskId: newTask.id });
       }
       saveState(); taskDialogEl.close(); renderAll();
     });
 
-    function moveTask(taskId, newCol) {
-      const board = getActiveBoard();
-      if (!board || !canEditTasks(board)) return;
-      const task = board.tasks.find((t) => t.id === taskId);
-      if (task && task.col !== newCol) {
-        task.col = newCol;
-        const colName = COLUMNS.find((c) => c.id === newCol)?.title || newCol;
-        recordActivity({ action: newCol === "done" ? "Concluiu a tarefa" : `Moveu para ${colName}`, taskTitle: task.title, boardId: board.id, boardName: board.name, taskId: task.id });
-        saveState(); renderAll();
-      }
+    function moveTask(taskId, targetCol) {
+      const board = getActiveBoard(), task = board?.tasks.find((t) => t.id === taskId);
+      if (!board || !canEditTasks(board) || !task || task.col === targetCol) return;
+      task.col = targetCol;
+      const colName = COLUMNS.find((c) => c.id === targetCol)?.title || targetCol;
+      recordActivity({ action: `Moveu para ${colName}`, taskTitle: task.title, boardId: board.id, boardName: board.name, taskId: task.id });
+      saveState(); renderAll();
     }
 
     function duplicateTask(taskId) {
-      const board = getActiveBoard();
-      if (!board || !canEditTasks(board)) return;
-      const original = board.tasks.find((t) => t.id === taskId);
-      if (!original) return;
-      const copyId = "t_" + Date.now();
-      board.tasks.unshift({ ...JSON.parse(JSON.stringify(original)), id: copyId, title: `${original.title} (cópia)` });
-      recordActivity({ action: "Duplicou a tarefa", taskTitle: `${original.title} (cópia)`, boardId: board.id, boardName: board.name, taskId: copyId });
+      const board = getActiveBoard(), task = board?.tasks.find((t) => t.id === taskId);
+      if (!board || !canEditTasks(board) || !task) return;
+      const copy = JSON.parse(JSON.stringify(task));
+      copy.id = "t_" + Date.now(); copy.title = `${task.title} (cópia)`;
+      board.tasks.push(copy);
+      recordActivity({ action: "Duplicou a tarefa", taskTitle: copy.title, boardId: board.id, boardName: board.name, taskId: copy.id });
       saveState(); renderAll();
     }
 
-    function deleteTask(taskId) {
+    document.getElementById("tasksWorkspaceSection").addEventListener("click", (e) => {
       const board = getActiveBoard();
-      if (!board || !canEditTasks(board)) return;
-      const target = board.tasks.find((t) => t.id === taskId);
-      board.tasks = board.tasks.filter((t) => t.id !== taskId);
-      if (state.selectedTableTaskId === taskId) state.selectedTableTaskId = null;
-      if (state.highlightedTaskId === taskId) state.highlightedTaskId = null;
-      if (target) recordActivity({ action: "Excluiu a tarefa", taskTitle: target.title, boardId: board.id, boardName: board.name });
-      saveState(); renderAll();
-    }
-
-    document.getElementById("boardDetailView").addEventListener("click", (e) => {
-      if (e.target.dataset.edit) { const found = getActiveBoard()?.tasks.find((t) => t.id === e.target.dataset.edit); if (found) openTaskModal(found); }
-      else if (e.target.dataset.duplicate) duplicateTask(e.target.dataset.duplicate);
-      else if (e.target.dataset.delete) deleteTask(e.target.dataset.delete);
+      if (!board) return;
+      const editBtn = e.target.closest("[data-edit]");
+      if (editBtn) { const found = board.tasks.find((t) => t.id === editBtn.dataset.edit); if (found) openTaskModal(found); return; }
+      const dupBtn = e.target.closest("[data-duplicate]");
+      if (dupBtn && canEditTasks(board)) { duplicateTask(dupBtn.dataset.duplicate); return; }
+      const delBtn = e.target.closest("[data-delete]");
+      if (delBtn && canEditTasks(board)) {
+        const targetTask = board.tasks.find((t) => t.id === delBtn.dataset.delete);
+        board.tasks = board.tasks.filter((t) => t.id !== delBtn.dataset.delete);
+        if (state.selectedTableTaskId === delBtn.dataset.delete) state.selectedTableTaskId = null;
+        if (targetTask) recordActivity({ action: "Excluiu a tarefa", taskTitle: targetTask.title, boardId: board.id, boardName: board.name });
+        saveState(); renderAll();
+      }
     });
 
     ["searchInput", "priorityFilter", "assigneeFilter", "statusFilter"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", () => { renderInsightsAndCharts(); renderActiveView(); });
-      document.getElementById(id).addEventListener("change", () => { renderInsightsAndCharts(); renderActiveView(); });
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => { hideDatePopover(); renderInsightsAndCharts(); renderActiveView(); });
+      el.addEventListener("change", () => { hideDatePopover(); renderInsightsAndCharts(); renderActiveView(); });
     });
 
-    const solPanelEl = document.getElementById("solChatPanel"), solMessagesEl = document.getElementById("solChatMessages");
-    const solHistory = [{ role: "bot", text: "Olá! Sou a Sol. Posso resumir seus quadros, listar tarefas atrasadas ou informar quantas entregas vencem hoje." }];
-
-    function renderSolMessages() {
-      solMessagesEl.innerHTML = solHistory.map((m) => `<div class="sol-msg ${m.role}">${escapeHtml(m.text)}</div>`).join("");
-      solMessagesEl.scrollTop = solMessagesEl.scrollHeight;
+    const solChatPanelEl = document.getElementById("solChatPanel"), solChatMessagesEl = document.getElementById("solChatMessages"), solChatInputEl = document.getElementById("solChatInput");
+    function appendSolMessage(sender, text) {
+      const div = document.createElement("div");
+      div.className = `sol-msg ${sender}`; div.textContent = text;
+      solChatMessagesEl.appendChild(div); solChatMessagesEl.scrollTop = solChatMessagesEl.scrollHeight;
     }
 
-    function generateSolReply(question) {
-      const q = question.toLowerCase(), board = getActiveBoard();
-      const allTasks = state.boards.flatMap((b) => (b.tasks || []).map((t) => ({ ...t, boardName: b.name })));
-      if (q.includes("atrasad") || q.includes("vencid")) {
-        const overdue = allTasks.filter((t) => isTaskOverdue(t));
-        return overdue.length ? `Você tem ${overdue.length} tarefa(s) atrasada(s):\n` + overdue.slice(0, 6).map((t) => `• ${t.title} (${t.boardName} — ${formatDateBr(t.dueDate)})`).join("\n") : "Você não possui nenhuma tarefa atrasada no momento!";
+    function buildSolReply(promptText) {
+      const q = promptText.toLowerCase(), allTasks = [], overdue = [], dueSoon = [];
+      state.boards.forEach((b) => (b.tasks || []).forEach((t) => {
+        allTasks.push({ board: b, task: t });
+        if (t.col !== "done" && t.dueDate) {
+          const diff = diffDaysFromToday(t.dueDate);
+          if (diff < 0) overdue.push({ board: b, task: t, diff });
+          else if (diff <= 3) dueSoon.push({ board: b, task: t, diff });
+        }
+      }));
+      if (q.includes("atras") || q.includes("praz") || q.includes("venc")) {
+        if (!overdue.length && !dueSoon.length) return "Ótima notícia: você não tem tarefas atrasadas nem vencendo nos próximos 3 dias.";
+        const lines = ["Resumo de prazos:"];
+        overdue.forEach((x) => lines.push(`• ATRASADA: "${x.task.title}" (${x.board.name}, ${formatDateBr(x.task.dueDate)})`));
+        dueSoon.forEach((x) => lines.push(`• Próxima (${x.diff === 0 ? "hoje" : `em ${x.diff}d`}): "${x.task.title}" (${x.board.name})`));
+        return lines.join("\n");
       }
-      if (q.includes("hoje") || q.includes("prazo") || q.includes("lembrete")) {
-        const todayIso = getTodayIso(), dueToday = allTasks.filter((t) => t.dueDate === todayIso && t.col !== "done");
-        return dueToday.length ? `Tarefas com entrega para hoje (${formatDateBr(todayIso)}):\n` + dueToday.map((t) => `• ${t.title} (${t.boardName})`).join("\n") : "Nenhuma tarefa vence hoje.";
+      if (q.includes("quadro") || q.includes("resumo") || q.includes("quant")) {
+        const doneCount = allTasks.filter((x) => x.task.col === "done").length;
+        return `Você tem ${state.boards.length} quadro(s) e ${allTasks.length} tarefa(s) no total (${doneCount} concluída(s), ${overdue.length} atrasada(s)).`;
       }
-      if (q.includes("resumo") || q.includes("quadro") || q.includes("status")) {
-        return board ? `Resumo de "${board.name}": ${board.tasks.length} tarefa(s) no total — ${board.tasks.filter((t) => t.col === "todo").length} a fazer, ${board.tasks.filter((t) => t.col === "doing").length} em andamento e ${board.tasks.filter((t) => t.col === "done").length} concluída(s).` : "Você ainda não criou nenhum quadro. Clique em '+ Novo quadro' na Home para começar.";
-      }
-      return `Você possui ${state.boards.length} quadro(s) e ${allTasks.length} tarefa(s) cadastrada(s). Pergunte sobre "tarefas atrasadas", "entregas de hoje" ou "resumo do quadro".`;
+      return `Olá, ${state.user.name || "você"}! Sou a Sol. Posso ajudar a verificar seus prazos, resumir seus quadros ou dar dicas de organização. Como posso te ajudar hoje?`;
     }
 
-    document.getElementById("toggleSolChatBtn").addEventListener("click", () => { solPanelEl.classList.toggle("hidden"); renderSolMessages(); if (!solPanelEl.classList.contains("hidden")) document.getElementById("solChatInput").focus(); });
-    document.getElementById("closeSolChatBtn").addEventListener("click", () => solPanelEl.classList.add("hidden"));
+    document.getElementById("toggleSolChatBtn").addEventListener("click", () => {
+      solChatPanelEl.classList.toggle("hidden");
+      if (!solChatPanelEl.classList.contains("hidden") && !solChatMessagesEl.children.length) {
+        appendSolMessage("bot", `Olá! Eu sou a Sol, sua assistente no Em Dia. Pergunte sobre "prazos", "atrasadas" ou "resumo dos quadros".`);
+      }
+    });
+    document.getElementById("closeSolChatBtn").addEventListener("click", () => solChatPanelEl.classList.add("hidden"));
     document.getElementById("solChatForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const input = document.getElementById("solChatInput"), text = input.value.trim();
+      const text = solChatInputEl.value.trim();
       if (!text) return;
-      solHistory.push({ role: "user", text }, { role: "bot", text: generateSolReply(text) });
-      input.value = ""; renderSolMessages();
+      appendSolMessage("user", text); solChatInputEl.value = "";
+      setTimeout(() => appendSolMessage("bot", buildSolReply(text)), 180);
     });
 
     function renderAll() {
       if (!state.isAuthenticated) return;
-      if (state.screen === "board" && !getActiveBoard()) state.screen = "home";
-      document.getElementById("homeDashboardView").classList.toggle("hidden", state.screen !== "home");
-      document.getElementById("boardDetailView").classList.toggle("hidden", state.screen !== "board");
-      document.getElementById("settingsPageView").classList.toggle("hidden", state.screen !== "settings");
-      document.getElementById("openSettingsPageBtn").classList.toggle("active", state.screen === "settings");
-
-      const firstName = (state.user.name || "").trim().split(" ")[0];
-      document.getElementById("welcomeGreetingTitle").textContent = firstName ? `Que bom vê-lo novamente, ${firstName}.` : "Que bom vê-lo novamente.";
+      applyThemeAndAccent(); applyLanguage(state.lang); syncSettingsInputs();
+      const displayName = state.user.name || "você";
+      document.getElementById("welcomeGreetingTitle").textContent = `Que bom vê-lo novamente, ${displayName}.`;
       document.getElementById("greetingMoodSubtitle").textContent = `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
-
-      const handleText = state.user.username ? `@${state.user.username}` : "";
-      const emailText = state.user.email || "";
-      const metaLine = [handleText, emailText].filter(Boolean).join(" • ") || "Conta configurada";
-      document.getElementById("accountSummaryHeader").innerHTML = `${renderAvatarHtml(state.user.name || "Usuário", state.user.avatarUrl, "avatar-lg")}<div><strong>${escapeHtml(state.user.name || "Meu Perfil")}</strong><div class="section-sub">${escapeHtml(metaLine)} • Visibilidade: ${escapeHtml(state.user.visibility || "Público")}</div>${state.user.about ? `<div class="section-sub" style="margin-top:4px;">${escapeHtml(state.user.about)}</div>` : ""}</div>`;
-
       quickNotepadEl.value = state.notepadText || "";
-      renderEssentialTipsVisibility(); syncSettingsInputs(); renderActivityHistory(); renderMiniCalendar(); renderDueSoonReminders(); renderBoardsList();
+      renderEssentialTipsVisibility(); renderActivityHistory(); renderMiniCalendar(); renderDueSoonReminders(); renderBoardsList();
 
-      const board = getActiveBoard();
-      if (board && state.screen === "board") {
-        const role = getCurrentUserRole(board), allowEdit = canEditTasks(board), allowAdmin = canManageBoard(board);
-        document.getElementById("activeBoardTitle").textContent = board.name;
-        document.getElementById("activeBoardDesc").textContent = board.desc || "";
+      const homeView = document.getElementById("homeDashboardView");
+      const boardView = document.getElementById("boardDetailView");
+      const settingsView = document.getElementById("settingsPageView");
+
+      if (state.screen === "settings") {
+        homeView.classList.add("hidden"); boardView.classList.add("hidden"); settingsView.classList.remove("hidden");
+        document.getElementById("accountSummaryHeader").innerHTML = `${renderAvatarHtml(state.user.name, state.user.avatarUrl, "avatar-lg")}<div><div style="font-weight:800;font-size:1.05rem;">${escapeHtml(state.user.name || "Usuário")}</div><div class="section-sub">${state.user.username ? `@${escapeHtml(state.user.username)} • ` : ""}${escapeHtml(state.user.visibility || "Público")} • ${escapeHtml(state.user.email || "")}</div>${state.user.about ? `<div class="section-sub" style="margin-top:4px;">${escapeHtml(state.user.about)}</div>` : ""}</div>`;
+        return;
+      }
+
+      document.getElementById("openSettingsPageBtn").classList.remove("active");
+      const activeBoard = getActiveBoard();
+
+      if (state.screen === "board" && activeBoard) {
+        homeView.classList.add("hidden"); boardView.classList.remove("hidden"); settingsView.classList.add("hidden");
+        const role = getCurrentUserRole(activeBoard), allowEdit = canEditTasks(activeBoard), allowManage = canManageBoard(activeBoard);
         document.getElementById("boardRoleIndicator").textContent = `Perfil: ${role}`;
+        document.getElementById("activeBoardTitle").textContent = activeBoard.name;
+        document.getElementById("activeBoardDesc").textContent = activeBoard.desc || "";
         document.getElementById("openNewTaskBtn").disabled = !allowEdit;
-        document.getElementById("toggleBoardEditBtn").disabled = !allowAdmin;
-        document.getElementById("deleteBoardTopBtn").disabled = !allowAdmin;
-        document.getElementById("addMemberBtn").disabled = !allowAdmin;
-        renderTenhaEmMente(board); renderInsightsAndCharts(); renderActiveView();
+        document.getElementById("toggleBoardEditBtn").disabled = !allowManage;
+        document.getElementById("deleteBoardTopBtn").classList.toggle("hidden", !allowManage);
+        renderTenhaEmMente(activeBoard); renderInsightsAndCharts(); renderActiveView();
         if (!permissionsPanelEl.classList.contains("hidden")) renderMembersPanel();
+      } else {
+        state.screen = "home"; homeView.classList.remove("hidden"); boardView.classList.add("hidden"); settingsView.classList.add("hidden");
       }
     }
 
