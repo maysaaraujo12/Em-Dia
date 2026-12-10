@@ -69,37 +69,48 @@
     }
 
     button {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 8px 12px;
-      min-height: 36px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background 0.15s ease, transform 0.08s ease;
-    }
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
 
-    button:hover:not(:disabled) {
-      background: var(--surface-2);
-    }
+button:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
 
-    button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-   button.primary {
+button.primary {
   background: var(--accent-color);
-  color: var(--accent-contrast, #ffffff);
+  color: var(--accent-contrast);
   border-color: var(--accent-color);
 }
 
+button.primary:hover:not(:disabled) {
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  opacity: 0.92;
+}
+
+button.active {
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  border-color: var(--accent-color);
+}
+
+button.active:hover:not(:disabled) {
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  opacity: 0.92;
+}
+
+
+    
 .public-nav-btn.active,
 .public-nav-btn.active:hover {
   background: var(--accent-color);
