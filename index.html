@@ -140,6 +140,18 @@
       outline-offset: 1px;
     }
 
+    .lang-switcher {
+      width: auto !important;
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+
     .home-header-right {
       display: flex;
       align-items: flex-end;
@@ -279,7 +291,6 @@
       font-size: 0.94rem;
     }
 
-    /* Contêiner da imagem ocupando toda a largura da área na seção Sobre Mim */
     .sobre-banner-box {
       width: 100%;
       max-width: 100%;
@@ -383,121 +394,125 @@
       cursor: pointer;
     }
 
-.preview-carousel-section {
-  margin: 36px 0 48px;
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
+    /* CARROSSEL DE PRÉVIA CORRIGIDO */
+    .preview-carousel-section {
+      margin: 36px 0 48px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
 
-.preview-carousel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
+    .preview-carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
 
-.preview-carousel-header h2 {
-  margin: 0 0 4px;
-  font-size: 1.2rem;
-}
+    .preview-carousel-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+    }
 
-.preview-carousel-header p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+    .preview-carousel-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-.preview-carousel-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+    .preview-carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-.preview-carousel-controls span {
-  font-size: 0.85rem;
-  font-weight: 700;
-  min-width: 44px;
-  text-align: center;
-  color: var(--muted);
-}
+    .preview-carousel-controls span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-width: 44px;
+      text-align: center;
+      color: var(--muted);
+    }
 
-.preview-carousel-viewport {
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid var(--border-soft);
-  background: var(--surface-2);
-}
+    .preview-carousel-viewport {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+    }
 
-.preview-carousel-track {
-  display: flex;
-  transition: transform 0.35s ease;
-  will-change: transform;
-}
+    .preview-carousel-track {
+      display: flex;
+      align-items: flex-start;
+      transition: transform 0.35s ease;
+      will-change: transform;
+    }
 
-.preview-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
+    .preview-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+    }
 
-.preview-slide-img {
-  display: block;
-  width: 100%;
-  max-height: 520px;
-  object-fit: contain;
-  background: var(--surface-2);
-}
+    .preview-slide-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      background: var(--surface-2);
+    }
 
-.preview-slide-caption {
-  padding: 14px 16px;
-  background: var(--surface);
-  border-top: 1px solid var(--border-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+    .preview-slide-caption {
+      padding: 14px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-.preview-slide-caption strong {
-  font-size: 0.98rem;
-}
+    .preview-slide-caption strong {
+      font-size: 0.98rem;
+    }
 
-.preview-slide-caption span {
-  font-size: 0.88rem;
-  color: var(--muted);
-}
+    .preview-slide-caption span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
-.preview-carousel-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-}
+    .preview-carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
 
-.preview-dot {
-  width: 10px;
-  height: 10px;
-  min-height: 10px;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid var(--border-soft);
-  background: var(--surface-3);
-}
+    .preview-dot {
+      width: 10px;
+      height: 10px;
+      min-height: 10px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-3);
+    }
 
-.preview-dot.active {
-  width: 24px;
-  background: var(--accent-color);
-  border-color: var(--accent-color);
-}
+    .preview-dot.active {
+      width: 24px;
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+    }
 
-    
     /* MODAL DE TAREFA (2 COLUNAS) */
     dialog#taskDialog {
       max-width: 980px;
@@ -1338,13 +1353,18 @@
       </button>
 
       <nav class="public-nav-links" aria-label="Navegação principal">
-        <button type="button" class="public-nav-btn active" id="menuInicio" data-public-page="inicio">Início</button>
-        <button type="button" class="public-nav-btn" id="menuSobre" data-public-page="sobre">Sobre Mim</button>
-        <button type="button" class="public-nav-btn" id="menuContato" data-public-page="contato">Contato</button>
+        <button type="button" class="public-nav-btn active" id="menuInicio" data-public-page="inicio" data-i18n="navInicio">Início</button>
+        <button type="button" class="public-nav-btn" id="menuSobre" data-public-page="sobre" data-i18n="navSobre">Sobre Mim</button>
+        <button type="button" class="public-nav-btn" id="menuContato" data-public-page="contato" data-i18n="navContato">Contato</button>
       </nav>
 
-      <div>
-        <button type="button" class="primary" id="openLoginBtn">Entrar</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <select id="publicLangSelect" class="lang-switcher" aria-label="Idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+        <button type="button" class="primary" id="openLoginBtn" data-i18n="btnEntrar">Entrar</button>
       </div>
     </header>
 
@@ -1352,36 +1372,36 @@
       <!-- PÁGINA 1: INÍCIO -->
       <section id="page-inicio" class="landing-page-section">
         <div style="margin-bottom: 48px;">
-          <h1 style="margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15;">
+          <h1 style="margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15;" data-i18n="heroTitle">
             Organize suas tarefas, prazos e quadros com clareza.
           </h1>
-          <p style="margin: 0 0 24px; color: var(--muted); font-size: 0.96rem; max-width: 760px;">
+          <p style="margin: 0 0 24px; color: var(--muted); font-size: 0.96rem; max-width: 760px;" data-i18n="heroSubtitle">
             O <strong>Em Dia</strong> reúne quadros, calendário colorido por categoria, histórico de atividades, lembretes de prazo,
             bloco de notas rápido e visualizações em Kanban, Cronograma, Tabela e Gantt.
           </p>
-          <button type="button" class="primary" id="heroStartBtn">Começar agora</button>
+          <button type="button" class="primary" id="heroStartBtn" data-i18n="heroCta">Começar agora</button>
         </div>
 
         <div class="features-columns">
           <div class="feature-col">
-            <h2>O que é o aplicativo</h2>
-            <p>
+            <h2 data-i18n="feat1Title">O que é o aplicativo</h2>
+            <p data-i18n="feat1Desc">
               O <strong>Em Dia</strong> é uma plataforma web de organização pessoal e em equipe que reúne quadros de
               tarefas, calendário colorido por categoria, lembretes de prazo, bloco de notas e a assistente Sol em um só ambiente.
             </p>
           </div>
 
           <div class="feature-col">
-            <h2>Para qual público</h2>
-            <p>
+            <h2 data-i18n="feat2Title">Para qual público</h2>
+            <p data-i18n="feat2Desc">
               Foi criado para estudantes, profissionais autônomos, gestores, assessores, equipes de projetos e qualquer
               pessoa que queira manter a rotina e os prazos sob controle.
             </p>
           </div>
 
           <div class="feature-col">
-            <h2>Por que usá-lo</h2>
-            <p>
+            <h2 data-i18n="feat3Title">Por que usá-lo</h2>
+            <p data-i18n="feat3Desc">
               Porque une clareza visual, flexibilidade para adaptar o fluxo de trabalho e praticidade no dia a dia,
               eliminando a necessidade de alternar entre várias ferramentas diferentes.
             </p>
@@ -1389,89 +1409,88 @@
         </div>
 
         <section class="preview-carousel-section" aria-label="Prévia das telas do aplicativo Em Dia">
-  <div class="preview-carousel-header">
-    <div>
-      <h2>Prévia do aplicativo por dentro</h2>
-      <p>Navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.</p>
-    </div>
-    <div class="preview-carousel-controls">
-      <button type="button" id="prevPreviewSlideBtn" aria-label="Tela anterior">‹</button>
-      <span id="previewSlideCounter" aria-live="polite">1 / 7</span>
-      <button type="button" id="nextPreviewSlideBtn" aria-label="Próxima tela">›</button>
-    </div>
-  </div>
+          <div class="preview-carousel-header">
+            <div>
+              <h2 data-i18n="previewTitle">Prévia do aplicativo por dentro</h2>
+              <p data-i18n="previewSubtitle">Navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.</p>
+            </div>
+            <div class="preview-carousel-controls">
+              <button type="button" id="prevPreviewSlideBtn" aria-label="Tela anterior">‹</button>
+              <span id="previewSlideCounter" aria-live="polite">1 / 7</span>
+              <button type="button" id="nextPreviewSlideBtn" aria-label="Próxima tela">›</button>
+            </div>
+          </div>
 
-  <div class="preview-carousel-viewport" id="previewCarouselViewport" tabindex="0">
-    <div class="preview-carousel-track" id="previewCarouselTrack">
-      <article class="preview-slide">
-        <img src="PRIMEIRA TELA.png" alt="Primeira tela: painel inicial com humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e meus quadros" class="preview-slide-img" />
-        <div class="preview-slide-caption">
-          <strong>1. Tela Inicial</strong>
-          <span>Acompanhe seu humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e seus quadros.</span>
-        </div>
-      </article>
+          <div class="preview-carousel-viewport" id="previewCarouselViewport" tabindex="0">
+            <div class="preview-carousel-track" id="previewCarouselTrack">
+              <article class="preview-slide">
+                <img src="PRIMEIRA TELA.png" alt="Primeira tela: painel inicial com humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e meus quadros" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide1Title">1. Tela Inicial</strong>
+                  <span data-i18n="slide1Desc">Acompanhe seu humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e seus quadros.</span>
+                </div>
+              </article>
 
-      <article class="preview-slide">
-        <img src="SEGUNDA TELA.png" alt="Segunda tela: visão do quadro com mensagem Tenha em mente, resumo com gráficos de pizza e barras e colunas Kanban" class="preview-slide-img" />
-        <div class="preview-slide-caption">
-          <strong>2. Quadro e Resumo</strong>
-          <span>Veja a mensagem Tenha em mente, o resumo com gráficos de prioridade e status e organize os cartões nas colunas A fazer, Em andamento e Concluída.</span>
-        </div>
-      </article>
+              <article class="preview-slide">
+                <img src="SEGUNDA TELA.png" alt="Segunda tela: visão do quadro com mensagem Tenha em mente, resumo com gráficos de pizza e barras e colunas Kanban" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide2Title">2. Quadro e Resumo</strong>
+                  <span data-i18n="slide2Desc">Veja a mensagem Tenha em mente, o resumo com gráficos de prioridade e status e organize os cartões nas colunas A fazer, Em andamento e Concluída.</span>
+                </div>
+              </article>
 
-      <article class="preview-slide">
-        <img src="TERCEIRA TELA.png" alt="Terceira tela: janela de detalhes da tarefa com campos de edição e área de comentários ao lado" class="preview-slide-img" />
-        <div class="preview-slide-caption">
-          <strong>3. Detalhes da Tarefa</strong>
-          <span>Edite título, data de entrega, responsável, prioridade, status, categoria, descrição, checklist, etiquetas, capa e anexo, com comentários ao lado.</span>
-        </div>
-      </article>
+              <article class="preview-slide">
+                <img src="TERCEIRA TELA.png" alt="Terceira tela: janela de detalhes da tarefa com campos de edição e área de comentários ao lado" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide3Title">3. Detalhes da Tarefa</strong>
+                  <span data-i18n="slide3Desc">Edite título, data de entrega, responsável, prioridade, status, categoria, descrição, checklist, etiquetas, capa e anexo, com comentários ao lado.</span>
+                </div>
+              </article>
 
-      <article class="preview-slide">
-        <img src="QUARTA TELA.png" alt="Quarta tela: configurações da conta na aba Perfil com nome, nome de usuário, visibilidade, e-mail, sobre e foto de perfil" class="preview-slide-img" />
-        <div class="preview-slide-caption">
-          <strong>4. Configurações — Perfil</strong>
-          <span>Atualize seu nome, nome de usuário, visibilidade, e-mail, apresentação na seção Sobre e foto de perfil.</span>
-        </div>
-      </article>
+              <article class="preview-slide">
+                <img src="QUARTA TELA.png" alt="Quarta tela: configurações da conta na aba Perfil com nome, nome de usuário, visibilidade, e-mail, sobre e foto de perfil" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide4Title">4. Configurações — Perfil</strong>
+                  <span data-i18n="slide4Desc">Atualize seu nome, nome de usuário, visibilidade, e-mail, apresentação na seção Sobre e foto de perfil.</span>
+                </div>
+              </article>
 
-      <article class="preview-slide">
-        <img src="QUINTA TELA.png" alt="Quinta tela: configurações da conta na aba Segurança com nova senha, PIN de segurança e dispositivos conectados" class="preview-slide-img" />
-        <div class="preview-slide-caption">
-          <strong>5. Configurações — Segurança</strong>
-          <span>Defina nova senha, configure seu PIN de segurança opcional e gerencie os dispositivos conectados à conta.</span>
-        </div>
-      </article>
+              <article class="preview-slide">
+                <img src="QUINTA TELA.png" alt="Quinta tela: configurações da conta na aba Segurança com nova senha, PIN de segurança e dispositivos conectados" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide5Title">5. Configurações — Segurança</strong>
+                  <span data-i18n="slide5Desc">Defina nova senha, configure seu PIN de segurança opcional e gerencie os dispositivos conectados à conta.</span>
+                </div>
+              </article>
 
-      <article class="preview-slide">
-        <img src="SEXTA TELA.png" alt="Sexta tela: configurações da conta na aba Notificações com opções de alertas no navegador, resumo por e-mail e menções" class="preview-slide-caption">
-        <div class="preview-slide-caption">
-          <strong>6. Configurações — Notificações</strong>
-          <span>Escolha como deseja receber alertas no navegador para prazos próximos, resumo diário por e-mail e avisos de menções e alterações.</span>
-        </div>
-      </article>
+              <article class="preview-slide">
+                <img src="SEXTA TELA.png" alt="Sexta tela: configurações da conta na aba Notificações com opções de alertas no navegador, resumo por e-mail e menções" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide6Title">6. Configurações — Notificações</strong>
+                  <span data-i18n="slide6Desc">Escolha como deseja receber alertas no navegador para prazos próximos, resumo diário por e-mail e avisos de menções e alterações.</span>
+                </div>
+              </article>
 
-      <article class="preview-slide">
-        <img src="SETIMA TELA.png" alt="Sétima tela: configurações da conta na aba Personalização com seletor de tema, cor de destaque e papel de parede" class="preview-slide-img" />
-        <div class="preview-slide-caption">
-          <strong>7. Configurações — Personalização</strong>
-          <span>Ajuste o tema, a cor de destaque e o papel de parede para deixar o aplicativo com a sua identidade.</span>
-        </div>
-      </article>
-    </div>
-  </div>
+              <article class="preview-slide">
+                <img src="SETIMA TELA.png" alt="Sétima tela: configurações da conta na aba Personalização com seletor de tema, cor de destaque e papel de parede" class="preview-slide-img" />
+                <div class="preview-slide-caption">
+                  <strong data-i18n="slide7Title">7. Configurações — Personalização</strong>
+                  <span data-i18n="slide7Desc">Ajuste o tema, a cor de destaque e o papel de parede para deixar o aplicativo com a sua identidade.</span>
+                </div>
+              </article>
+            </div>
+          </div>
 
-  <div class="preview-carousel-dots" id="previewCarouselDots" role="tablist" aria-label="Selecionar tela de prévia">
-    <button type="button" class="preview-dot active" data-slide-index="0" aria-label="Tela 1"></button>
-    <button type="button" class="preview-dot" data-slide-index="1" aria-label="Tela 2"></button>
-    <button type="button" class="preview-dot" data-slide-index="2" aria-label="Tela 3"></button>
-    <button type="button" class="preview-dot" data-slide-index="3" aria-label="Tela 4"></button>
-    <button type="button" class="preview-dot" data-slide-index="4" aria-label="Tela 5"></button>
-    <button type="button" class="preview-dot" data-slide-index="5" aria-label="Tela 6"></button>
-    <button type="button" class="preview-dot" data-slide-index="6" aria-label="Tela 7"></button>
-  </div>
-</section>
-        
+          <div class="preview-carousel-dots" id="previewCarouselDots" role="tablist" aria-label="Selecionar tela de prévia">
+            <button type="button" class="preview-dot active" data-slide-index="0" aria-label="Tela 1"></button>
+            <button type="button" class="preview-dot" data-slide-index="1" aria-label="Tela 2"></button>
+            <button type="button" class="preview-dot" data-slide-index="2" aria-label="Tela 3"></button>
+            <button type="button" class="preview-dot" data-slide-index="3" aria-label="Tela 4"></button>
+            <button type="button" class="preview-dot" data-slide-index="4" aria-label="Tela 5"></button>
+            <button type="button" class="preview-dot" data-slide-index="5" aria-label="Tela 6"></button>
+            <button type="button" class="preview-dot" data-slide-index="6" aria-label="Tela 7"></button>
+          </div>
+        </section>
       </section>
 
       <!-- PÁGINA 2: SOBRE MIM -->
@@ -1486,22 +1505,21 @@
 
         <div class="sobre-columns">
           <div class="feature-col">
-           
-            <p style="margin: 0; line-height: 1.6;">
+            <p style="margin: 0; line-height: 1.6;" data-i18n="sobreBio">
               Moro no Rio de Janeiro, tenho 32 anos, sou bacharel em Administração Pública pela UFF e tenho experiência na área administrativa e gestão remota
               no terceiro setor, atuando como Coordenadora Geral, Vice-Coordenadora da Comissão ODS e na comunicação institucional no Instituto Cultural e Esportivo
               Força Jovem Bushido. Especialista na organização de fluxos de trabalho digitais, articulação entre equipes, redação corporativa e consolidação de indicadores de impacto.
             </p>
 
-           <h3>Habilidades Técnicas</h3>
-           <ul>
-        <li>Gestão de Processos</li>
-        <li>Organização de Fluxos Remotos</li>
-        <li>Metodologias Ágeis</li>
-        <li>Redação Institucional</li>
-      </ul>
+            <h3 data-i18n="sobreSkillsTitle">Habilidades Técnicas</h3>
+            <ul>
+              <li data-i18n="skill1">Gestão de Processos</li>
+              <li data-i18n="skill2">Organização de Fluxos Remotos</li>
+              <li data-i18n="skill3">Metodologias Ágeis</li>
+              <li data-i18n="skill4">Redação Institucional</li>
+            </ul>
 
-        <div class="social-links-row">
+            <div class="social-links-row">
               <a
                 href="https://wa.me/5521974341995?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20o%20Em%20Dia."
                 target="_blank"
@@ -1546,31 +1564,30 @@
                 </svg>
               </a>
             </div>
-            
-     </div>
-           
+          </div>
+
           <div class="feature-col sobre-details-stack">
-            <p style="margin: 0; font-weight: 700; font-size: 1.05rem;">
+            <p style="margin: 0; font-weight: 700; font-size: 1.05rem;" data-i18n="sobreMotivaTitle">
               O que me motiva
             </p>
 
             <div class="panel-card">
-              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Fé</h3>
-              <p style="margin: 0; font-size: 0.94rem;">
+              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;" data-i18n="feTitle">Fé</h3>
+              <p style="margin: 0; font-size: 0.94rem;" data-i18n="feDesc">
                 Meu relacionamento com Deus é o fundamento de tudo que eu faço.
               </p>
             </div>
 
             <div class="panel-card">
-              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Hobbies</h3>
-              <p style="margin: 0; font-size: 0.94rem;">
+              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;" data-i18n="hobbiesTitle">Hobbies</h3>
+              <p style="margin: 0; font-size: 0.94rem;" data-i18n="hobbiesDesc">
                 Gosto de escrever sobre assuntos religiosos e desenhar à lápis.
               </p>
             </div>
 
             <div class="panel-card">
-              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;">Gostos Pessoais</h3>
-              <p style="margin: 0; font-size: 0.94rem;">
+              <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;" data-i18n="gostosTitle">Gostos Pessoais</h3>
+              <p style="margin: 0; font-size: 0.94rem;" data-i18n="gostosDesc">
                 Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.
               </p>
             </div>
@@ -1582,34 +1599,33 @@
       <section id="page-contato" class="landing-page-section hidden">
         <div class="contact-split">
           <div style="max-width: 480px; flex: 1 1 300px;">
-            <h1 style="margin: 0 0 12px; font-size: clamp(1.45rem, 2.5vw, 1.9rem);">Traga sua ideia ou dúvida.</h1>
-            <p style="color: var(--muted);">
+            <h1 style="margin: 0 0 12px; font-size: clamp(1.45rem, 2.5vw, 1.9rem);" data-i18n="contactHeading">Traga sua ideia ou dúvida.</h1>
+            <p style="color: var(--muted);" data-i18n="contactText1">
               Estamos abertos a conversas com usuários, estudantes, equipes e parceiros que desejam
               sugerir melhorias, tirar dúvidas ou compartilhar experiências com o <strong>Em Dia</strong>.
             </p>
-            <p>
+            <p data-i18n="contactText2">
               Fale diretamente pelo e-mail <strong>maysavieiradearaujo@gmail.com</strong>
             </p>
-
-                   </div>
+          </div>
 
           <div class="panel-card" style="width: 100%; max-width: 420px; flex: 1 1 320px;">
-            <h2>Contato</h2>
+            <h2 data-i18n="contactCardTitle">Contato</h2>
             <form id="contactMessageForm" class="contact-form">
               <div class="field-group">
-                <label for="contactName">Seu nome</label>
+                <label for="contactName" data-i18n="contactNameLabel">Seu nome</label>
                 <input type="text" id="contactName" name="nome" required placeholder="Digite seu nome" data-spellcheck="true" />
               </div>
               <div class="field-group">
-                <label for="contactEmail">Seu e-mail</label>
+                <label for="contactEmail" data-i18n="contactEmailLabel">Seu e-mail</label>
                 <input type="email" id="contactEmail" name="email" required placeholder="voce@exemplo.com" />
               </div>
               <div class="field-group">
-                <label for="contactMessage">Mensagem</label>
+                <label for="contactMessage" data-i18n="contactMsgLabel">Mensagem</label>
                 <textarea id="contactMessage" name="mensagem" rows="3" required placeholder="Escreva sua mensagem..." data-spellcheck="true"></textarea>
               </div>
               <div>
-                <button type="submit" id="contactSubmitBtn" class="primary">Enviar mensagem</button>
+                <button type="submit" id="contactSubmitBtn" class="primary" data-i18n="contactSendBtn">Enviar mensagem</button>
               </div>
               <div id="contactFeedback" class="section-sub"></div>
             </form>
@@ -1618,16 +1634,16 @@
       </section>
 
       <footer class="landing-footer">
-        <div>
+        <div data-i18n="footerCopy">
           © 2026 <strong>Em Dia</strong> — Todos os direitos reservados.
         </div>
 
         <div class="footer-legal-links">
-          <button type="button" id="openPrivacyModalBtn" class="footer-link-btn">
+          <button type="button" id="openPrivacyModalBtn" class="footer-link-btn" data-i18n="privacyBtn">
             Política de Privacidade
           </button>
 
-          <button type="button" id="openTermsModalBtn" class="footer-link-btn">
+          <button type="button" id="openTermsModalBtn" class="footer-link-btn" data-i18n="termsBtn">
             Termos e Condições
           </button>
         </div>
@@ -1638,59 +1654,59 @@
     <section id="authScreen" class="auth-wrapper hidden">
       <div class="auth-card">
         <div style="margin-bottom:12px;">
-          <button type="button" id="backToLandingFromAuthBtn">← Voltar à página inicial</button>
+          <button type="button" id="backToLandingFromAuthBtn" data-i18n="backHomeBtn">← Voltar à página inicial</button>
         </div>
 
         <div class="auth-tabs">
-          <button type="button" id="tabLoginBtn" class="active">Entrar</button>
-          <button type="button" id="tabRegisterBtn">Criar conta</button>
+          <button type="button" id="tabLoginBtn" class="active" data-i18n="btnEntrar">Entrar</button>
+          <button type="button" id="tabRegisterBtn" data-i18n="tabRegister">Criar conta</button>
         </div>
 
         <div style="margin-bottom:12px;">
-          <button type="button" id="googleLoginBtn" style="width:100%;">Continuar com Google</button>
+          <button type="button" id="googleLoginBtn" style="width:100%;" data-i18n="googleBtn">Continuar com Google</button>
         </div>
 
         <form id="loginForm" class="auth-form">
           <div class="field-group">
-            <label for="loginEmail">E-mail</label>
+            <label for="loginEmail" data-i18n="emailLabel">E-mail</label>
             <input type="email" id="loginEmail" required placeholder="seu@email.com" />
           </div>
           <div class="field-group">
-            <label for="loginPassword">Senha</label>
+            <label for="loginPassword" data-i18n="passLabel">Senha</label>
             <input type="password" id="loginPassword" required placeholder="••••••••" />
           </div>
           <div id="loginSecurityRow" class="field-group hidden">
             <label for="loginSecurityCode">PIN de segurança</label>
             <input type="password" id="loginSecurityCode" placeholder="Digite seu PIN" />
           </div>
-          <button type="submit" class="primary">Entrar na conta</button>
+          <button type="submit" class="primary" data-i18n="loginSubmitBtn">Entrar na conta</button>
         </form>
 
         <form id="registerForm" class="auth-form hidden">
           <div class="field-group">
-            <label for="regName">Nome completo</label>
+            <label for="regName" data-i18n="fullNameLabel">Nome completo</label>
             <input type="text" id="regName" required placeholder="Seu nome" data-spellcheck="true" />
           </div>
           <div class="field-group">
-            <label for="regEmail">E-mail</label>
+            <label for="regEmail" data-i18n="emailLabel">E-mail</label>
             <input type="email" id="regEmail" required placeholder="seu@email.com" />
           </div>
           <div class="field-group">
-            <label for="regPassword">Senha</label>
+            <label for="regPassword" data-i18n="passLabel">Senha</label>
             <input type="password" id="regPassword" required minlength="4" placeholder="Crie uma senha" />
           </div>
 
           <label class="checkbox-label">
             <input type="checkbox" id="regUpdatesConsent" />
-            <span>Desejo receber novidades e atualizações do Em Dia.</span>
+            <span data-i18n="consentUpdates">Desejo receber novidades e atualizações do Em Dia.</span>
           </label>
 
           <label class="checkbox-label">
             <input type="checkbox" id="regPrivacyConsent" required />
-            <span>Li e aceito os termos de uso e a política de privacidade (obrigatório).</span>
+            <span data-i18n="consentPrivacy">Li e aceito os termos de uso e a política de privacidade (obrigatório).</span>
           </label>
 
-          <button type="submit" id="registerSubmitBtn" class="primary" disabled>Criar conta e entrar</button>
+          <button type="submit" id="registerSubmitBtn" class="primary" disabled data-i18n="registerSubmitBtn">Criar conta e entrar</button>
         </form>
       </div>
     </section>
@@ -1838,8 +1854,13 @@
       </div>
 
       <div class="app-topbar-right">
-        <button type="button" class="nav-pill" id="openSettingsPageBtn">⚙️ Configurações</button>
-        <button type="button" class="danger" id="logoutBtn">Sair</button>
+        <select id="appLangSelect" class="lang-switcher" aria-label="Idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+        <button type="button" class="nav-pill" id="openSettingsPageBtn" data-i18n="settingsBtn">⚙️ Configurações</button>
+        <button type="button" class="danger" id="logoutBtn" data-i18n="logoutBtn">Sair</button>
       </div>
     </header>
 
@@ -1859,7 +1880,7 @@
             </div>
 
             <div class="field-group" style="min-width:200px;margin:0;">
-              <label for="moodSelect">Humor de hoje</label>
+              <label for="moodSelect" data-i18n="moodTodayLabel">Humor de hoje</label>
               <select id="moodSelect">
                 <option value="😊 Motivado(a)">😊 Motivado(a)</option>
                 <option value="⚡ Focado(a)">⚡ Focado(a)</option>
@@ -1875,10 +1896,10 @@
         <section class="activity-history-bar" aria-label="Histórico de atividades">
           <div class="activity-history-header">
             <div>
-              <h2>Histórico de Atividades</h2>
-              <span class="section-sub">Clique em uma atividade para ir direto para a tarefa</span>
+              <h2 data-i18n="activityTitle">Histórico de Atividades</h2>
+              <span class="section-sub" data-i18n="activitySub">Clique em uma atividade para ir direto para a tarefa</span>
             </div>
-            <button type="button" id="clearActivityHistoryBtn" style="font-size:0.76rem;padding:4px 9px;min-height:30px;">Limpar histórico</button>
+            <button type="button" id="clearActivityHistoryBtn" style="font-size:0.76rem;padding:4px 9px;min-height:30px;" data-i18n="clearHistoryBtn">Limpar histórico</button>
           </div>
           <div id="activityHistoryList" class="activity-history-list"></div>
         </section>
@@ -1887,7 +1908,7 @@
           <!-- CALENDÁRIO -->
           <div class="panel-card">
             <div class="calendar-header">
-              <h2 style="margin:0;">Calendário</h2>
+              <h2 style="margin:0;" data-i18n="calendarTitle">Calendário</h2>
               <div style="display:flex;gap:6px;align-items:center;">
                 <button type="button" id="prevMonthBtn" title="Mês anterior">‹</button>
                 <span id="calendarMonthLabel" style="font-size:0.84rem;font-weight:700;min-width:86px;text-align:center;"></span>
@@ -1900,23 +1921,23 @@
 
           <!-- LEMBRETES -->
           <div class="panel-card">
-            <h2>Lembretes de Prazo</h2>
-            <div class="section-sub">Tarefas vencendo em até 3 dias ou atrasadas:</div>
+            <h2 data-i18n="remindersTitle">Lembretes de Prazo</h2>
+            <div class="section-sub" data-i18n="remindersSub">Tarefas vencendo em até 3 dias ou atrasadas:</div>
             <div id="dueSoonRemindersList"></div>
           </div>
 
           <!-- BLOCO DE NOTAS E DICAS -->
           <div class="panel-card">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <h2 style="margin:0;">Bloco de Notas</h2>
-              <span id="notepadSavedStatus" class="section-sub">Salvo</span>
+              <h2 style="margin:0;" data-i18n="notepadTitle">Bloco de Notas</h2>
+              <span id="notepadSavedStatus" class="section-sub" data-i18n="notepadSaved">Salvo</span>
             </div>
             <textarea id="quickNotepadTextarea" rows="4" placeholder="Anote ideias rápidas, lembretes ou rascunhos..." data-spellcheck="true"></textarea>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;">
-              <button type="button" id="saveNotepadBtn">Salvar nota</button>
+              <button type="button" id="saveNotepadBtn" data-i18n="saveNoteBtn">Salvar nota</button>
               <button type="button" id="toggleEssentialTipsBtn">🙈 Ocultar Dicas Essenciais</button>
             </div>
-            <div id="essentialTipsContent" class="section-sub" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-soft);">
+            <div id="essentialTipsContent" class="section-sub" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border-soft);" data-i18n="essentialTipsHtml">
               <strong>Dicas Essenciais:</strong> Defina data e categoria nas tarefas para colorir os dias no calendário e acompanhe seus passos no Histórico de Atividades.
             </div>
           </div>
@@ -1926,10 +1947,10 @@
         <section class="boards-section">
           <div class="boards-header">
             <div>
-              <h2 style="margin:0;">Meus Quadros</h2>
+              <h2 style="margin:0;" data-i18n="myBoardsTitle">Meus Quadros</h2>
               <span id="boardsLimitText" class="section-sub">0 / 10 quadros</span>
             </div>
-            <button type="button" class="primary" id="createBoardBtn">+ Novo quadro</button>
+            <button type="button" class="primary" id="createBoardBtn" data-i18n="newBoardBtn">+ Novo quadro</button>
           </div>
           <div id="boardsList" class="boards-grid"></div>
         </section>
@@ -1938,8 +1959,8 @@
       <!-- TELA DO QUADRO -->
       <section id="boardDetailView" class="hidden">
         <div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="backFromBoardBtn">← Voltar para a Home</button>
-          <button type="button" class="danger" id="deleteBoardTopBtn">Excluir quadro</button>
+          <button type="button" id="backFromBoardBtn" data-i18n="backToHomeBtn">← Voltar para a Home</button>
+          <button type="button" class="danger" id="deleteBoardTopBtn" data-i18n="deleteBoardBtn">Excluir quadro</button>
         </div>
 
         <div class="board-banner">
@@ -1950,8 +1971,8 @@
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="toggleBoardEditBtn">✏️ Editar quadro</button>
-            <button type="button" id="togglePermissionsBtn">👥 Membros e permissões</button>
+            <button type="button" id="toggleBoardEditBtn" data-i18n="editBoardBtn">✏️ Editar quadro</button>
+            <button type="button" id="togglePermissionsBtn" data-i18n="membersPermBtn">👥 Membros e permissões</button>
           </div>
         </div>
 
@@ -2014,7 +2035,7 @@
 
         <div class="tenha-em-mente-box">
           <div class="tenha-em-mente-header">
-            <strong>Tenha em mente</strong>
+            <strong data-i18n="keepInMindTitle">Tenha em mente</strong>
             <span id="tenhaEmMenteContext" class="section-sub"></span>
           </div>
           <p id="tenhaEmMenteMessage" style="margin:0;font-size:0.92rem;">Confie no processo.</p>
@@ -2023,7 +2044,7 @@
         <section class="insights-section">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <div>
-              <h2 style="margin:0;font-size:1.05rem;">Resumo do Quadro</h2>
+              <h2 style="margin:0;font-size:1.05rem;" data-i18n="boardSummaryTitle">Resumo do Quadro</h2>
               <span id="insightsSummaryText" class="section-sub">0 tarefa(s)</span>
             </div>
             <button type="button" id="toggleInsightsBtn">🙈 Ocultar Dashboard</button>
@@ -2064,7 +2085,7 @@
                 <option value="tabela">Visão: Tabela</option>
                 <option value="gantt">Visão: Gantt</option>
               </select>
-              <button type="button" class="primary" id="openNewTaskBtn">+ Nova tarefa</button>
+              <button type="button" class="primary" id="openNewTaskBtn" data-i18n="newTaskBtn">+ Nova tarefa</button>
             </div>
           </div>
 
@@ -2101,23 +2122,23 @@
       <!-- PÁGINA DE CONFIGURAÇÕES -->
       <section id="settingsPageView" class="hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <h1 style="margin:0;font-size:1.35rem;">Configurações da Conta</h1>
-          <button type="button" id="backFromSettingsPageBtn">← Voltar</button>
+          <h1 style="margin:0;font-size:1.35rem;" data-i18n="accountSettingsTitle">Configurações da Conta</h1>
+          <button type="button" id="backFromSettingsPageBtn" data-i18n="backBtn">← Voltar</button>
         </div>
 
         <div id="accountSummaryHeader" class="panel-card" style="margin-top:12px;display:flex;align-items:center;gap:14px;"></div>
 
         <div class="settings-layout">
           <div class="settings-nav" role="tablist">
-            <button type="button" class="active" data-account-menu="profile">Perfil</button>
-            <button type="button" data-account-menu="security">Segurança</button>
-            <button type="button" data-account-menu="notifications">Notificações</button>
-            <button type="button" data-account-menu="customization">Personalização</button>
+            <button type="button" class="active" data-account-menu="profile" data-i18n="tabProfile">Perfil</button>
+            <button type="button" data-account-menu="security" data-i18n="tabSecurity">Segurança</button>
+            <button type="button" data-account-menu="notifications" data-i18n="tabNotifications">Notificações</button>
+            <button type="button" data-account-menu="customization" data-i18n="tabCustomization">Personalização</button>
           </div>
 
           <div class="panel-card">
             <div id="subsec-profile" class="modal-grid">
-              <h2 style="margin:0;">Perfil</h2>
+              <h2 style="margin:0;" data-i18n="tabProfile">Perfil</h2>
               <div class="field-group">
                 <label for="profName">Nome</label>
                 <input type="text" id="profName" data-spellcheck="true" />
@@ -2156,7 +2177,7 @@
             </div>
 
             <div id="subsec-security" class="modal-grid hidden">
-              <h2 style="margin:0;">Segurança</h2>
+              <h2 style="margin:0;" data-i18n="tabSecurity">Segurança</h2>
               <div class="field-group">
                 <label for="secPassword">Nova senha</label>
                 <input type="password" id="secPassword" placeholder="Deixe em branco para manter a atual" />
@@ -2175,7 +2196,7 @@
             </div>
 
             <div id="subsec-notifications" class="modal-grid hidden">
-              <h2 style="margin:0;">Notificações</h2>
+              <h2 style="margin:0;" data-i18n="tabNotifications">Notificações</h2>
               <label class="checkbox-label">
                 <input type="checkbox" id="notifPush" />
                 <span>Alertas no navegador para prazos próximos</span>
@@ -2194,7 +2215,7 @@
             </div>
 
             <div id="subsec-customization" class="modal-grid hidden">
-              <h2 style="margin:0;">Personalização</h2>
+              <h2 style="margin:0;" data-i18n="tabCustomization">Personalização</h2>
               <div class="modal-row-2">
                 <div class="field-group">
                   <label for="customTheme">Tema</label>
@@ -2428,6 +2449,291 @@
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
     const MAX_ACTIVITY_ITEMS = 15;
 
+    const I18N = {
+      pt: {
+        htmlLang: "pt-BR",
+        navInicio: "Início",
+        navSobre: "Sobre Mim",
+        navContato: "Contato",
+        btnEntrar: "Entrar",
+        heroTitle: "Organize suas tarefas, prazos e quadros com clareza.",
+        heroSubtitle: "O <strong>Em Dia</strong> reúne quadros, calendário colorido por categoria, histórico de atividades, lembretes de prazo, bloco de notas rápido e visualizações em Kanban, Cronograma, Tabela e Gantt.",
+        heroCta: "Começar agora",
+        feat1Title: "O que é o aplicativo",
+        feat1Desc: "O <strong>Em Dia</strong> é uma plataforma web de organização pessoal e em equipe que reúne quadros de tarefas, calendário colorido por categoria, lembretes de prazo, bloco de notas e a assistente Sol em um só ambiente.",
+        feat2Title: "Para qual público",
+        feat2Desc: "Foi criado para estudantes, profissionais autônomos, gestores, assessores, equipes de projetos e qualquer pessoa que queira manter a rotina e os prazos sob controle.",
+        feat3Title: "Por que usá-lo",
+        feat3Desc: "Porque une clareza visual, flexibilidade para adaptar o fluxo de trabalho e praticidade no dia a dia, eliminando a necessidade de alternar entre várias ferramentas diferentes.",
+        previewTitle: "Prévia do aplicativo por dentro",
+        previewSubtitle: "Navegue pelas telas do Em Dia para conhecer a organização do painel, quadros, tarefas e configurações.",
+        slide1Title: "1. Tela Inicial",
+        slide1Desc: "Acompanhe seu humor do dia, relógio, histórico de atividades, calendário, lembretes de prazo, bloco de notas e seus quadros.",
+        slide2Title: "2. Quadro e Resumo",
+        slide2Desc: "Veja a mensagem Tenha em mente, o resumo com gráficos de prioridade e status e organize os cartões nas colunas A fazer, Em andamento e Concluída.",
+        slide3Title: "3. Detalhes da Tarefa",
+        slide3Desc: "Edite título, data de entrega, responsável, prioridade, status, categoria, descrição, checklist, etiquetas, capa e anexo, com comentários ao lado.",
+        slide4Title: "4. Configurações — Perfil",
+        slide4Desc: "Atualize seu nome, nome de usuário, visibilidade, e-mail, apresentação na seção Sobre e foto de perfil.",
+        slide5Title: "5. Configurações — Segurança",
+        slide5Desc: "Defina nova senha, configure seu PIN de segurança opcional e gerencie os dispositivos conectados à conta.",
+        slide6Title: "6. Configurações — Notificações",
+        slide6Desc: "Escolha como deseja receber alertas no navegador para prazos próximos, resumo diário por e-mail e avisos de menções e alterações.",
+        slide7Title: "7. Configurações — Personalização",
+        slide7Desc: "Ajuste o tema, a cor de destaque e o papel de parede para deixar o aplicativo com a sua identidade.",
+        sobreBio: "Moro no Rio de Janeiro, tenho 32 anos, sou bacharel em Administração Pública pela UFF e tenho experiência na área administrativa e gestão remota no terceiro setor, atuando como Coordenadora Geral, Vice-Coordenadora da Comissão ODS e na comunicação institucional no Instituto Cultural e Esportivo Força Jovem Bushido. Especialista na organização de fluxos de trabalho digitais, articulação entre equipes, redação corporativa e consolidação de indicadores de impacto.",
+        sobreSkillsTitle: "Habilidades Técnicas",
+        skill1: "Gestão de Processos",
+        skill2: "Organização de Fluxos Remotos",
+        skill3: "Metodologias Ágeis",
+        skill4: "Redação Institucional",
+        sobreMotivaTitle: "O que me motiva",
+        feTitle: "Fé",
+        feDesc: "Meu relacionamento com Deus é o fundamento de tudo que eu faço.",
+        hobbiesTitle: "Hobbies",
+        hobbiesDesc: "Gosto de escrever sobre assuntos religiosos e desenhar à lápis.",
+        gostosTitle: "Gostos Pessoais",
+        gostosDesc: "Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.",
+        contactHeading: "Traga sua ideia ou dúvida.",
+        contactText1: "Estamos abertos a conversas com usuários, estudantes, equipes e parceiros que desejam sugerir melhorias, tirar dúvidas ou compartilhar experiências com o <strong>Em Dia</strong>.",
+        contactText2: "Fale diretamente pelo e-mail <strong>maysavieiradearaujo@gmail.com</strong>",
+        contactCardTitle: "Contato",
+        contactNameLabel: "Seu nome",
+        contactEmailLabel: "Seu e-mail",
+        contactMsgLabel: "Mensagem",
+        contactSendBtn: "Enviar mensagem",
+        footerCopy: "© 2026 <strong>Em Dia</strong> — Todos os direitos reservados.",
+        privacyBtn: "Política de Privacidade",
+        termsBtn: "Termos e Condições",
+        backHomeBtn: "← Voltar à página inicial",
+        tabRegister: "Criar conta",
+        googleBtn: "Continuar com Google",
+        emailLabel: "E-mail",
+        passLabel: "Senha",
+        loginSubmitBtn: "Entrar na conta",
+        fullNameLabel: "Nome completo",
+        consentUpdates: "Desejo receber novidades e atualizações do Em Dia.",
+        consentPrivacy: "Li e aceito os termos de uso e a política de privacidade (obrigatório).",
+        registerSubmitBtn: "Criar conta e entrar",
+        settingsBtn: "⚙️ Configurações",
+        logoutBtn: "Sair",
+        moodTodayLabel: "Humor de hoje",
+        activityTitle: "Histórico de Atividades",
+        activitySub: "Clique em uma atividade para ir direto para a tarefa",
+        clearHistoryBtn: "Limpar histórico",
+        calendarTitle: "Calendário",
+        remindersTitle: "Lembretes de Prazo",
+        remindersSub: "Tarefas vencendo em até 3 dias ou atrasadas:",
+        notepadTitle: "Bloco de Notas",
+        notepadSaved: "Salvo",
+        saveNoteBtn: "Salvar nota",
+        essentialTipsHtml: "<strong>Dicas Essenciais:</strong> Defina data e categoria nas tarefas para colorir os dias no calendário e acompanhe seus passos no Histórico de Atividades.",
+        myBoardsTitle: "Meus Quadros",
+        newBoardBtn: "+ Novo quadro",
+        backToHomeBtn: "← Voltar para a Home",
+        deleteBoardBtn: "Excluir quadro",
+        editBoardBtn: "✏️ Editar quadro",
+        membersPermBtn: "👥 Membros e permissões",
+        keepInMindTitle: "Tenha em mente",
+        boardSummaryTitle: "Resumo do Quadro",
+        newTaskBtn: "+ Nova tarefa",
+        accountSettingsTitle: "Configurações da Conta",
+        backBtn: "← Voltar",
+        tabProfile: "Perfil",
+        tabSecurity: "Segurança",
+        tabNotifications: "Notificações",
+        tabCustomization: "Personalização"
+      },
+      en: {
+        htmlLang: "en",
+        navInicio: "Home",
+        navSobre: "About Me",
+        navContato: "Contact",
+        btnEntrar: "Sign In",
+        heroTitle: "Organize your tasks, deadlines, and boards with clarity.",
+        heroSubtitle: "<strong>Em Dia</strong> brings together boards, a color-coded calendar by category, activity history, deadline reminders, a quick notepad, and Kanban, Timeline, Table, and Gantt views.",
+        heroCta: "Get started",
+        feat1Title: "What is the app",
+        feat1Desc: "<strong>Em Dia</strong> is a personal and team organization web platform combining task boards, category-colored calendars, deadline reminders, a notepad, and the Sol assistant in one workspace.",
+        feat2Title: "Who it is for",
+        feat2Desc: "Built for students, freelancers, managers, advisors, project teams, and anyone who wants to keep routines and deadlines under control.",
+        feat3Title: "Why use it",
+        feat3Desc: "It combines visual clarity, workflow flexibility, and everyday practicality—eliminating the need to switch between multiple tools.",
+        previewTitle: "Inside preview of the app",
+        previewSubtitle: "Browse through the screens of Em Dia to explore the dashboard, boards, tasks, and settings.",
+        slide1Title: "1. Home Dashboard",
+        slide1Desc: "Track your daily mood, clock, activity history, calendar, deadline reminders, quick notepad, and your boards.",
+        slide2Title: "2. Board & Summary",
+        slide2Desc: "Check the Keep in Mind message, priority and status charts, and organize cards across To Do, In Progress, and Done columns.",
+        slide3Title: "3. Task Details",
+        slide3Desc: "Edit title, due date, assignee, priority, status, category, description, checklist, labels, cover, and attachments alongside comments.",
+        slide4Title: "4. Settings — Profile",
+        slide4Desc: "Update your name, username, visibility, email, About bio, and profile picture.",
+        slide5Title: "5. Settings — Security",
+        slide5Desc: "Set a new password, configure an optional security PIN, and manage connected devices.",
+        slide6Title: "6. Settings — Notifications",
+        slide6Desc: "Choose how to receive browser alerts for upcoming deadlines, daily email digests, and mention/change alerts.",
+        slide7Title: "7. Settings — Customization",
+        slide7Desc: "Adjust theme, accent color, and wallpaper to make the app match your style.",
+        sobreBio: "I live in Rio de Janeiro, I am 32 years old, hold a Bachelor's degree in Public Administration from UFF, and have experience in administration and remote management in the third sector, serving as General Coordinator, Vice-Coordinator of the SDG Committee, and in institutional communication at Instituto Cultural e Esportivo Força Jovem Bushido. Specialist in digital workflow organization, team coordination, corporate writing, and impact indicators.",
+        sobreSkillsTitle: "Technical Skills",
+        skill1: "Process Management",
+        skill2: "Remote Workflow Organization",
+        skill3: "Agile Methodologies",
+        skill4: "Institutional Writing",
+        sobreMotivaTitle: "What motivates me",
+        feTitle: "Faith",
+        feDesc: "My relationship with God is the foundation of everything I do.",
+        hobbiesTitle: "Hobbies",
+        hobbiesDesc: "I enjoy writing about religious topics and pencil drawing.",
+        gostosTitle: "Personal Interests",
+        gostosDesc: "I enjoy listening to South Korean music, watching anime, and playing video games.",
+        contactHeading: "Share your idea or question.",
+        contactText1: "We are open to conversations with users, students, teams, and partners who want to suggest improvements, ask questions, or share experiences with <strong>Em Dia</strong>.",
+        contactText2: "Reach out directly via email at <strong>maysavieiradearaujo@gmail.com</strong>",
+        contactCardTitle: "Contact",
+        contactNameLabel: "Your name",
+        contactEmailLabel: "Your email",
+        contactMsgLabel: "Message",
+        contactSendBtn: "Send message",
+        footerCopy: "© 2026 <strong>Em Dia</strong> — All rights reserved.",
+        privacyBtn: "Privacy Policy",
+        termsBtn: "Terms & Conditions",
+        backHomeBtn: "← Back to home page",
+        tabRegister: "Sign up",
+        googleBtn: "Continue with Google",
+        emailLabel: "Email",
+        passLabel: "Password",
+        loginSubmitBtn: "Sign in to account",
+        fullNameLabel: "Full name",
+        consentUpdates: "I want to receive news and updates from Em Dia.",
+        consentPrivacy: "I have read and accept the terms of use and privacy policy (required).",
+        registerSubmitBtn: "Create account & sign in",
+        settingsBtn: "⚙️ Settings",
+        logoutBtn: "Log out",
+        moodTodayLabel: "Today's mood",
+        activityTitle: "Activity History",
+        activitySub: "Click an activity to go straight to the task",
+        clearHistoryBtn: "Clear history",
+        calendarTitle: "Calendar",
+        remindersTitle: "Deadline Reminders",
+        remindersSub: "Tasks due within 3 days or overdue:",
+        notepadTitle: "Notepad",
+        notepadSaved: "Saved",
+        saveNoteBtn: "Save note",
+        essentialTipsHtml: "<strong>Essential Tips:</strong> Set due dates and categories on tasks to color days on the calendar and track your actions in Activity History.",
+        myBoardsTitle: "My Boards",
+        newBoardBtn: "+ New board",
+        backToHomeBtn: "← Back to Home",
+        deleteBoardBtn: "Delete board",
+        editBoardBtn: "✏️ Edit board",
+        membersPermBtn: "👥 Members & permissions",
+        keepInMindTitle: "Keep in mind",
+        boardSummaryTitle: "Board Summary",
+        newTaskBtn: "+ New task",
+        accountSettingsTitle: "Account Settings",
+        backBtn: "← Back",
+        tabProfile: "Profile",
+        tabSecurity: "Security",
+        tabNotifications: "Notifications",
+        tabCustomization: "Customization"
+      },
+      es: {
+        htmlLang: "es",
+        navInicio: "Inicio",
+        navSobre: "Sobre Mí",
+        navContato: "Contacto",
+        btnEntrar: "Iniciar sesión",
+        heroTitle: "Organiza tus tareas, plazos y tableros con claridad.",
+        heroSubtitle: "<strong>Em Dia</strong> reúne tableros, calendario con colores por categoría, historial de actividades, recordatorios de vencimiento, bloc de notas rápido y vistas en Kanban, Cronograma, Tabla y Gantt.",
+        heroCta: "Comenzar ahora",
+        feat1Title: "Qué es la aplicación",
+        feat1Desc: "<strong>Em Dia</strong> es una plataforma web de organización personal y en equipo que reúne tableros de tareas, calendario por categoría, recordatorios, bloc de notas y la asistente Sol en un solo entorno.",
+        feat2Title: "Para qué público",
+        feat2Desc: "Creada para estudiantes, profesionales independientes, gestores, asesores, equipos de proyectos y cualquier persona que desee mantener su rutina y plazos bajo control.",
+        feat3Title: "Por qué usarla",
+        feat3Desc: "Porque une claridad visual, flexibilidad para adaptar el flujo de trabajo y practicidad diaria, evitando alternar entre múltiples herramientas.",
+        previewTitle: "Vista previa de la aplicación por dentro",
+        previewSubtitle: "Navega por las pantallas de Em Dia para conocer la organización del panel, tableros, tareas y configuración.",
+        slide1Title: "1. Pantalla Inicial",
+        slide1Desc: "Sigue tu estado de ánimo del día, reloj, historial de actividades, calendario, recordatorios de plazo, bloc de notas y tus tableros.",
+        slide2Title: "2. Tablero y Resumen",
+        slide2Desc: "Consulta el mensaje Ten en mente, el resumen con gráficos de prioridad y estado y organiza las tarjetas en Por hacer, En curso y Completada.",
+        slide3Title: "3. Detalles de la Tarea",
+        slide3Desc: "Edita título, fecha de entrega, responsable, prioridad, estado, categoría, descripción, checklist, etiquetas, portada y adjuntos junto a los comentarios.",
+        slide4Title: "4. Configuración — Perfil",
+        slide4Desc: "Actualiza tu nombre, nombre de usuario, visibilidad, correo electrónico, presentación en Sobre mí y foto de perfil.",
+        slide5Title: "5. Configuración — Seguridad",
+        slide5Desc: "Define una nueva contraseña, configura tu PIN de seguridad opcional y gestiona los dispositivos conectados.",
+        slide6Title: "6. Configuración — Notificaciones",
+        slide6Desc: "Elige cómo recibir alertas en el navegador para plazos próximos, resumen diario por correo y avisos de menciones y cambios.",
+        slide7Title: "7. Configuración — Personalización",
+        slide7Desc: "Ajusta el tema, el color de acento y el fondo de pantalla para darle tu identidad a la aplicación.",
+        sobreBio: "Vivo en Río de Janeiro, tengo 32 años, soy licenciada en Administración Pública por la UFF y tengo experiencia en el área administrativa y gestión remota en el tercer sector, actuando como Coordinadora General, Vicecoordinadora de la Comisión ODS y en comunicación institucional en el Instituto Cultural y Deportivo Força Jovem Bushido. Especialista en organización de flujos digitales, articulación de equipos, redacción corporativa e indicadores de impacto.",
+        sobreSkillsTitle: "Habilidades Técnicas",
+        skill1: "Gestión de Procesos",
+        skill2: "Organización de Flujos Remotos",
+        skill3: "Metodologías Ágiles",
+        skill4: "Redacción Institucional",
+        sobreMotivaTitle: "Lo que me motiva",
+        feTitle: "Fe",
+        feDesc: "Mi relación con Dios es el fundamento de todo lo que hago.",
+        hobbiesTitle: "Pasatiempos",
+        hobbiesDesc: "Me gusta escribir sobre temas religiosos y dibujar a lápiz.",
+        gostosTitle: "Gustos Personales",
+        gostosDesc: "Me gusta escuchar música surcoreana, ver anime y jugar videojuegos.",
+        contactHeading: "Trae tu idea o consulta.",
+        contactText1: "Estamos abiertos a conversar con usuarios, estudiantes, equipos y aliados que deseen sugerir mejoras, resolver dudas o compartir experiencias con <strong>Em Dia</strong>.",
+        contactText2: "Escribe directamente al correo <strong>maysavieiradearaujo@gmail.com</strong>",
+        contactCardTitle: "Contacto",
+        contactNameLabel: "Tu nombre",
+        contactEmailLabel: "Tu correo electrónico",
+        contactMsgLabel: "Mensaje",
+        contactSendBtn: "Enviar mensaje",
+        footerCopy: "© 2026 <strong>Em Dia</strong> — Todos los derechos reservados.",
+        privacyBtn: "Política de Privacidad",
+        termsBtn: "Términos y Condiciones",
+        backHomeBtn: "← Voltar a la página inicial",
+        tabRegister: "Crear cuenta",
+        googleBtn: "Continuar con Google",
+        emailLabel: "Correo electrónico",
+        passLabel: "Contraseña",
+        loginSubmitBtn: "Ingresar a la cuenta",
+        fullNameLabel: "Nombre completo",
+        consentUpdates: "Deseo recibir novedades y actualizaciones de Em Dia.",
+        consentPrivacy: "He leído y acepto los términos de uso y la política de privacidad (obligatorio).",
+        registerSubmitBtn: "Crear cuenta e ingresar",
+        settingsBtn: "⚙️ Configuración",
+        logoutBtn: "Salir",
+        moodTodayLabel: "Ánimo de hoy",
+        activityTitle: "Historial de Actividades",
+        activitySub: "Haz clic en una actividad para ir directo a la tarea",
+        clearHistoryBtn: "Limpiar historial",
+        calendarTitle: "Calendario",
+        remindersTitle: "Recordatorios de Plazo",
+        remindersSub: "Tareas que vencen en hasta 3 días o atrasadas:",
+        notepadTitle: "Bloc de Notas",
+        notepadSaved: "Guardado",
+        saveNoteBtn: "Guardar nota",
+        essentialTipsHtml: "<strong>Consejos Esenciales:</strong> Define fecha y categoría en las tareas para colorear los días en el calendario y sigue tus pasos en el Historial de Actividades.",
+        myBoardsTitle: "Mis Tableros",
+        newBoardBtn: "+ Nuevo tablero",
+        backToHomeBtn: "← Volver al Inicio",
+        deleteBoardBtn: "Eliminar tablero",
+        editBoardBtn: "✏️ Editar tablero",
+        membersPermBtn: "👥 Miembros y permisos",
+        keepInMindTitle: "Ten en mente",
+        boardSummaryTitle: "Resumen del Tablero",
+        newTaskBtn: "+ Nueva tarea",
+        accountSettingsTitle: "Configuración de la Cuenta",
+        backBtn: "← Volver",
+        tabProfile: "Perfil",
+        tabSecurity: "Seguridad",
+        tabNotifications: "Notificaciones",
+        tabCustomization: "Personalización"
+      }
+    };
+
     const COLUMNS = [
       { id: "todo", title: "A fazer" },
       { id: "doing", title: "Em andamento" },
@@ -2507,6 +2813,7 @@
     function createDefaultState() {
       const isMobileDevice = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       return {
+        lang: "pt",
         isAuthenticated: false,
         authTab: "login",
         publicPage: "inicio",
@@ -2588,6 +2895,7 @@
         return {
           ...def,
           ...parsed,
+          lang: ["pt", "en", "es"].includes(parsed.lang) ? parsed.lang : "pt",
           publicPage: ["inicio", "sobre", "contato"].includes(parsed.publicPage) ? parsed.publicPage : "inicio",
           activityHistory: Array.isArray(parsed.activityHistory) ? parsed.activityHistory.slice(0, MAX_ACTIVITY_ITEMS) : [],
           user: {
@@ -2615,6 +2923,30 @@
     function saveState() {
       try { localStorage.setItem(DB_KEY, JSON.stringify(state)); } catch {}
     }
+
+    function applyLanguage(langCode) {
+      const lang = ["pt", "en", "es"].includes(langCode) ? langCode : "pt";
+      state.lang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = dict.htmlLang;
+
+      const pubSel = document.getElementById("publicLangSelect");
+      const appSel = document.getElementById("appLangSelect");
+      if (pubSel) pubSel.value = lang;
+      if (appSel) appSel.value = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      saveState();
+    }
+
+    document.getElementById("publicLangSelect")?.addEventListener("change", (e) => applyLanguage(e.target.value));
+    document.getElementById("appLangSelect")?.addEventListener("change", (e) => applyLanguage(e.target.value));
 
     function recordActivity({ action, taskTitle, boardId = "", boardName = "", taskId = "" }) {
       if (!Array.isArray(state.activityHistory)) state.activityHistory = [];
@@ -2777,7 +3109,7 @@
         feedbackEl.textContent = `Não foi possível enviar automaticamente. Você pode escrever direto para ${CONTACT_EMAIL}.`;
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Enviar mensagem";
+        submitBtn.textContent = I18N[state.lang]?.contactSendBtn || "Enviar mensagem";
       }
     });
 
@@ -2851,14 +3183,16 @@
       const dateEl = document.getElementById("digitalClockDate");
       if (!timeEl || !dateEl) return;
       const now = new Date();
-      timeEl.textContent = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      dateEl.textContent = now.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" });
+      const locale = I18N[state.lang]?.htmlLang || "pt-BR";
+      timeEl.textContent = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      dateEl.textContent = now.toLocaleDateString(locale, { weekday: "short", day: "2-digit", month: "short" });
     }
     updateDigitalClock();
     setInterval(updateDigitalClock, 1000);
 
     function updateAuthVisibility() {
       applyThemeAndAccent();
+      applyLanguage(state.lang);
       if (state.isAuthenticated) {
         publicAreaEl.classList.add("hidden");
         appShellEl.classList.remove("hidden");
@@ -2929,6 +3263,66 @@
       saveState(); showLandingView(); updateAuthVisibility();
     });
 
+    /* CARROSSEL DE PRÉVIA (CORRIGIDO) */
+    (function initPreviewCarousel() {
+      const track = document.getElementById("previewCarouselTrack");
+      const viewport = document.getElementById("previewCarouselViewport");
+      const prevBtn = document.getElementById("prevPreviewSlideBtn");
+      const nextBtn = document.getElementById("nextPreviewSlideBtn");
+      const counterEl = document.getElementById("previewSlideCounter");
+      const dots = Array.from(document.querySelectorAll("#previewCarouselDots .preview-dot"));
+
+      if (!track || !dots.length) return;
+
+      const totalSlides = dots.length;
+      let currentIndex = 0;
+      let touchStartX = 0;
+
+      function goToSlide(index) {
+        currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === currentIndex);
+        });
+      }
+
+      prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
+      nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = Number(dot.dataset.slideIndex);
+          if (!Number.isNaN(idx)) goToSlide(idx);
+        });
+      });
+
+      viewport?.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        }
+      });
+
+      viewport?.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      }, { passive: true });
+
+      viewport?.addEventListener("touchend", (e) => {
+        const touchEndX = e.changedTouches[0]?.clientX || 0;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX < 0) goToSlide(currentIndex + 1);
+          else goToSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      goToSlide(0);
+    })();
+
     let returnScreenFromSettings = "home";
     const accountSections = ["profile", "security", "notifications", "customization"];
     let activeAccountSection = "profile";
@@ -2944,91 +3338,6 @@
       saveState(); renderAll();
     }
 
-(function initPreviewCarousel() {
-  const track = document.getElementById("previewCarouselTrack");
-  const viewport = document.getElementById("previewCarouselViewport");
-  const prevBtn = document.getElementById("prevPreviewSlideBtn");
-  const nextBtn = document.getElementById("nextPreviewSlideBtn");
-  const counterEl = document.getElementById("previewSlideCounter");
-  const dots = Array.from(document.querySelectorAll("#previewCarouselDots .preview-dot"));
-
-  if (!track || !dots.length) return;
-
-  const totalSlides = dots.length;
-  let currentIndex = 0;
-  let touchStartX = 0;
-
-  function goToSlide(index) {
-    currentIndex = ((index % totalSlides) + totalSlides) % totalSlides;
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${totalSlides}`;
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle("active", idx === currentIndex);
-    });
-  }
-
-  prevBtn?.addEventListener("click", () => goToSlide(currentIndex - 1));
-  nextBtn?.addEventListener("click", () => goToSlide(currentIndex + 1));
-
-  dots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      const idx = Number(dot.dataset.slideIndex);
-      if (!Number.isNaN(idx)) goToSlide(idx);
-    });
-  });
-
-  viewport?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      goToSlide(currentIndex - 1);
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      goToSlide(currentIndex + 1);
-    }
-  });
-
-  viewport?.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0]?.clientX || 0;
-  }, { passive: true });
-
-  viewport?.addEventListener("touchend", (e) => {
-    const touchEndX = e.changedTouches[0]?.clientX || 0;
-    const deltaX = touchEndX - touchStartX;
-    if (Math.abs(deltaX) > 40) {
-      if (deltaX < 0) goToSlide(currentIndex + 1);
-      else goToSlide(currentIndex - 1);
-    }
-  }, { passive: true });
-
-  goToSlide(0);
-})();
-
-  viewport?.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      goToSlide(currentIndex - 1);
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      goToSlide(currentIndex + 1);
-    }
-  });
-
-  viewport?.addEventListener("touchstart", (e) => {
-    touchStartX = e.changedTouches[0]?.clientX || 0;
-  }, { passive: true });
-
-  viewport?.addEventListener("touchend", (e) => {
-    const touchEndX = e.changedTouches[0]?.clientX || 0;
-    const deltaX = touchEndX - touchStartX;
-    if (Math.abs(deltaX) > 40) {
-      if (deltaX < 0) goToSlide(currentIndex + 1);
-      else goToSlide(currentIndex - 1);
-    }
-  }, { passive: true });
-
-  goToSlide(0);
-})();
-    
     function openBoardPage(boardId, focusTaskId = null) {
       state.activeBoardId = boardId; state.screen = "board";
       state.selectedTableTaskId = focusTaskId || null; state.highlightedTaskId = focusTaskId || null;
@@ -4156,18 +4465,15 @@
       }
       if (q.includes("hoje") || q.includes("prazo") || q.includes("lembrete")) {
         const todayIso = getTodayIso(), dueToday = allTasks.filter((t) => t.dueDate === todayIso && t.col !== "done");
-        const soon = allTasks.filter((t) => { if (!t.dueDate || t.col === "done") return false; const d = diffDaysFromToday(t.dueDate); return d >= 0 && d <= 3; });
-        return soon.length ? `Hoje vencem ${dueToday.length} tarefa(s). Nos próximos 3 dias são ${soon.length}:\n` + soon.slice(0, 6).map((t) => `• ${t.title} (${formatDateBr(t.dueDate)})`).join("\n") : "Nenhuma tarefa vence hoje ou nos próximos 3 dias.";
+        return dueToday.length ? `Tarefas com entrega para hoje (${formatDateBr(todayIso)}):\n` + dueToday.map((t) => `• ${t.title} (${t.boardName})`).join("\n") : "Nenhuma tarefa vence hoje.";
       }
-      if (q.includes("quadro") || q.includes("resumo") || q.includes("status")) {
-        if (!board) return `Você possui ${state.boards.length} quadro(s) no total. Crie ou abra um quadro para acompanhar o progresso.`;
-        const done = board.tasks.filter((t) => t.col === "done").length;
-        return `No quadro "${board.name}", você tem ${board.tasks.length} tarefa(s): ${done} concluída(s) e ${board.tasks.length - done} pendente(s).`;
+      if (q.includes("resumo") || q.includes("quadro") || q.includes("status")) {
+        return board ? `Resumo de "${board.name}": ${board.tasks.length} tarefa(s) no total — ${board.tasks.filter((t) => t.col === "todo").length} a fazer, ${board.tasks.filter((t) => t.col === "doing").length} em andamento e ${board.tasks.filter((t) => t.col === "done").length} concluída(s).` : "Você ainda não criou nenhum quadro. Clique em '+ Novo quadro' na Home para começar.";
       }
-      return `Olá, ${state.user.name || "por aí"}! Você tem ${state.boards.length} quadro(s) e ${allTasks.length} tarefa(s) registradas. Pergunte sobre "atrasadas", "prazos de hoje" ou "resumo do quadro".`;
+      return `Você possui ${state.boards.length} quadro(s) e ${allTasks.length} tarefa(s) cadastrada(s). Pergunte sobre "tarefas atrasadas", "entregas de hoje" ou "resumo do quadro".`;
     }
 
-    document.getElementById("toggleSolChatBtn").addEventListener("click", () => { solPanelEl.classList.toggle("hidden"); renderSolMessages(); });
+    document.getElementById("toggleSolChatBtn").addEventListener("click", () => { solPanelEl.classList.toggle("hidden"); renderSolMessages(); if (!solPanelEl.classList.contains("hidden")) document.getElementById("solChatInput").focus(); });
     document.getElementById("closeSolChatBtn").addEventListener("click", () => solPanelEl.classList.add("hidden"));
     document.getElementById("solChatForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -4178,37 +4484,38 @@
     });
 
     function renderAll() {
-      applyThemeAndAccent();
-      const homeView = document.getElementById("homeDashboardView"), boardView = document.getElementById("boardDetailView"), settingsView = document.getElementById("settingsPageView");
+      if (!state.isAuthenticated) return;
       if (state.screen === "board" && !getActiveBoard()) state.screen = "home";
-      homeView.classList.toggle("hidden", state.screen !== "home");
-      boardView.classList.toggle("hidden", state.screen !== "board");
-      settingsView.classList.toggle("hidden", state.screen !== "settings");
+      document.getElementById("homeDashboardView").classList.toggle("hidden", state.screen !== "home");
+      document.getElementById("boardDetailView").classList.toggle("hidden", state.screen !== "board");
+      document.getElementById("settingsPageView").classList.toggle("hidden", state.screen !== "settings");
       document.getElementById("openSettingsPageBtn").classList.toggle("active", state.screen === "settings");
 
-      const firstName = String(state.user.name || "").trim().split(" ")[0] || "";
+      const firstName = (state.user.name || "").trim().split(" ")[0];
       document.getElementById("welcomeGreetingTitle").textContent = firstName ? `Que bom vê-lo novamente, ${firstName}.` : "Que bom vê-lo novamente.";
       document.getElementById("greetingMoodSubtitle").textContent = `Humor do dia: ${state.user.mood || "😊 Motivado(a)"}`;
-      document.getElementById("accountSummaryHeader").innerHTML = `${renderAvatarHtml(state.user.name, state.user.avatarUrl, "avatar-lg")}<div><strong>${escapeHtml(state.user.name || "Usuário")}</strong><div class="section-sub">${state.user.username ? `@${escapeHtml(state.user.username)} • ` : ""}${escapeHtml(state.user.email || "")}</div>${state.user.about ? `<div class="section-sub" style="margin-top:4px;">${escapeHtml(state.user.about)}</div>` : ""}</div>`;
 
-      syncSettingsInputs(); quickNotepadEl.value = state.notepadText || "";
-      renderEssentialTipsVisibility(); renderActivityHistory(); renderMiniCalendar(); renderDueSoonReminders(); renderBoardsList();
+      const handleText = state.user.username ? `@${state.user.username}` : "";
+      const emailText = state.user.email || "";
+      const metaLine = [handleText, emailText].filter(Boolean).join(" • ") || "Conta configurada";
+      document.getElementById("accountSummaryHeader").innerHTML = `${renderAvatarHtml(state.user.name || "Usuário", state.user.avatarUrl, "avatar-lg")}<div><strong>${escapeHtml(state.user.name || "Meu Perfil")}</strong><div class="section-sub">${escapeHtml(metaLine)} • Visibilidade: ${escapeHtml(state.user.visibility || "Público")}</div>${state.user.about ? `<div class="section-sub" style="margin-top:4px;">${escapeHtml(state.user.about)}</div>` : ""}</div>`;
+
+      quickNotepadEl.value = state.notepadText || "";
+      renderEssentialTipsVisibility(); syncSettingsInputs(); renderActivityHistory(); renderMiniCalendar(); renderDueSoonReminders(); renderBoardsList();
 
       const board = getActiveBoard();
-      if (board) {
+      if (board && state.screen === "board") {
         const role = getCurrentUserRole(board), allowEdit = canEditTasks(board), allowAdmin = canManageBoard(board);
         document.getElementById("activeBoardTitle").textContent = board.name;
         document.getElementById("activeBoardDesc").textContent = board.desc || "";
         document.getElementById("boardRoleIndicator").textContent = `Perfil: ${role}`;
         document.getElementById("openNewTaskBtn").disabled = !allowEdit;
-        document.getElementById("deleteBoardTopBtn").classList.toggle("hidden", !allowAdmin);
-        document.getElementById("excludeBoardInfoBtn").classList.toggle("hidden", !allowAdmin);
-        renderTenhaEmMente(board); renderInsightsAndCharts(); renderActiveView(); renderMembersPanel();
+        document.getElementById("toggleBoardEditBtn").disabled = !allowAdmin;
+        document.getElementById("deleteBoardTopBtn").disabled = !allowAdmin;
+        document.getElementById("addMemberBtn").disabled = !allowAdmin;
+        renderTenhaEmMente(board); renderInsightsAndCharts(); renderActiveView();
+        if (!permissionsPanelEl.classList.contains("hidden")) renderMembersPanel();
       }
-    }
-
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     }
 
     updateAuthVisibility();
