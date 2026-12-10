@@ -271,11 +271,9 @@ body.dark-theme button.primary:hover:not(:disabled) {
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 32px 24px;
+  padding: 28px 16px;
   margin: 20px 0 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 0;
   text-align: center;
 }
 
@@ -1738,7 +1736,7 @@ dialog#previewLightboxDialog::backdrop {
           <section class="motiva-section">
   <h2 class="motiva-heading" data-i18n="sobreMotivaTitle">O que me motiva</h2>
 
-  
+  <div class="motiva-grid">
     <div class="motiva-item">
       <div class="motiva-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
@@ -1774,6 +1772,7 @@ dialog#previewLightboxDialog::backdrop {
       <p data-i18n="gostosDesc">
         Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.
       </p>
+    </div>
     </div>
  
 </section>
