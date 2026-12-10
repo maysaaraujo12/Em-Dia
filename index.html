@@ -108,8 +108,6 @@ button.active:hover:not(:disabled) {
   color: var(--accent-contrast);
   opacity: 0.92;
 }
-
-
     
 .public-nav-btn.active,
 .public-nav-btn.active:hover {
@@ -268,6 +266,86 @@ body.dark-theme button.primary:hover:not(:disabled) {
   border-color: #f3f4f6;
 }
 
+    .motiva-section {
+  width: 100%;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.motiva-heading {
+  margin: 0 0 28px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.motiva-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.motiva-item {
+  padding: 8px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.motiva-item + .motiva-item {
+  border-left: 1px solid var(--border);
+}
+
+.motiva-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.motiva-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motiva-item h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.motiva-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 26ch;
+}
+
+@media (max-width: 768px) {
+  .motiva-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .motiva-item + .motiva-item {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+}
     
     /* LANDING PAGE */
     .landing-container {
@@ -1655,42 +1733,48 @@ dialog#previewLightboxDialog::backdrop {
             </div>
         
       
-          <div class="features-columns">
-  <div class="feature-col" style="width: 100%;">
-    <p style="margin: 0 0 12px; font-weight: 700; font-size: 1.05rem;" data-i18n="sobreMotivaTitle">
-      O que me motiva
-    </p>
+          <section class="motiva-section">
+  <h2 class="motiva-heading" data-i18n="sobreMotivaTitle">O que me motiva</h2>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; width: 100%;">
-      <div class="panel-card">
-        <div class="feature-col">
-          <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;" data-i18n="feTitle">Fé</h3>
-          <p style="margin: 0; font-size: 0.94rem;" data-i18n="feDesc">
-            Meu relacionamento com Deus é o fundamento de tudo que eu faço.
-          </p>
-        </div>
+  <div class="motiva-grid">
+    <div class="motiva-item">
+      <div class="motiva-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v18M7 8h10" />
+        </svg>
       </div>
+      <h3 data-i18n="feTitle">Fé</h3>
+      <p data-i18n="feDesc">
+        Meu relacionamento com Deus é o fundamento de tudo que eu faço.
+      </p>
+    </div>
 
-      <div class="panel-card">
-        <div class="feature-col">
-          <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;" data-i18n="hobbiesTitle">Hobbies</h3>
-          <p style="margin: 0; font-size: 0.94rem;" data-i18n="hobbiesDesc">
-            Gosto de escrever sobre assuntos religiosos e desenhar à lápis.
-          </p>
-        </div>
+    <div class="motiva-item">
+      <div class="motiva-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+        </svg>
       </div>
+      <h3 data-i18n="hobbiesTitle">Hobbies</h3>
+      <p data-i18n="hobbiesDesc">
+        Gosto de escrever sobre assuntos religiosos e desenhar à lápis.
+      </p>
+    </div>
 
-      <div class="panel-card">
-        <div class="feature-col">
-          <h3 style="margin: 0 0 4px; font-size: 0.95rem; font-weight: 700;" data-i18n="gostosTitle">Gostos Pessoais</h3>
-          <p style="margin: 0; font-size: 0.94rem;" data-i18n="gostosDesc">
-            Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.
-          </p>
-        </div>
+    <div class="motiva-item">
+      <div class="motiva-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="6" width="20" height="12" rx="4" />
+          <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
+        </svg>
       </div>
+      <h3 data-i18n="gostosTitle">Gostos Pessoais</h3>
+      <p data-i18n="gostosDesc">
+        Gosto de ouvir música sul-coreana, assistir animes e jogar videogame.
+      </p>
     </div>
   </div>
-</div>       
+</section>
       </section>
 
       <!-- PÁGINA 3: CONTATO -->
