@@ -191,6 +191,93 @@
       cursor: pointer;
     }
 
+    .theme-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 58px;
+      height: 32px;
+      min-height: 32px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--surface-3);
+    }
+
+    /* Bolinha deslizante (sem sombra) */
+    .theme-toggle-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: #f59e0b; /* Cor do sol no modo claro */
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      /* No modo claro (padrão), fica na direita */
+      transform: translateX(26px);
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .theme-toggle-knob svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    .theme-toggle-knob .icon-sun {
+      display: block;
+    }
+
+    .theme-toggle-knob .icon-moon {
+      display: none;
+    }
+
+    /* No modo escuro, a bolinha vai para a esquerda com a lua */
+    #appShell.dark-theme .theme-toggle-btn,
+    body.dark-theme .theme-toggle-btn {
+      background: #232834;
+      border-color: #384152;
+    }
+
+    #appShell.dark-theme .theme-toggle-btn:hover,
+    body.dark-theme .theme-toggle-btn:hover {
+      background: #2d3444;
+    }
+
+    #appShell.dark-theme .theme-toggle-knob,
+    body.dark-theme .theme-toggle-knob {
+      transform: translateX(0);
+      background: #171a21;
+      border-color: #384152;
+      color: #93c5fd; /* Cor da lua no modo escuro */
+    }
+
+    #appShell.dark-theme .theme-toggle-knob .icon-sun,
+    body.dark-theme .theme-toggle-knob .icon-sun {
+      display: none;
+    }
+
+    #appShell.dark-theme .theme-toggle-knob .icon-moon,
+    body.dark-theme .theme-toggle-knob .icon-moon {
+      display: block;
+    }
+    
     .home-header-right {
       display: flex;
       align-items: flex-end;
@@ -1740,20 +1827,22 @@
           aria-label="Alternar tema claro ou escuro"
           title="Alternar tema claro ou escuro"
         >
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
+          <span class="theme-toggle-knob">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
         </button>
       </div>
       
