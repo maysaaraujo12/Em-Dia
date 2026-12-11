@@ -3287,6 +3287,8 @@
       { id: "cat_saude", name: "Saúde", color: "#DB2777" }
     ];
 
+
+    
     const DEFAULT_BOARD_TAGS = [
       { id: "tag_foco", name: "Foco", color: "#2563EB" },
       { id: "tag_revisao", name: "Revisão", color: "#16A34A" }
@@ -3811,11 +3813,143 @@
       updateWhatsappVisibility();
     }
 
+function buildHashFromAppState() {
+  if (!state.isAuthenticated) {
+    const authScreenVisible =
+      typeof authScreenEl !== "undefined" &&
+      authScreenEl &&
+      !authScreenEl.classList.contains("hidden");
+
+    if (authScreenVisible) {
+      const tab = state.authTab === "register" ? "register" : "login";
+      return `#/auth/${tab}`;
+    }
+
+    const pubPage = ["inicio", "sobre", "contato"].includes(state.publicPage)
+      ? state.publicPage
+      : "inicio";
+    return pubPage === "inicio" ? "#/" : `#/${pubPage}`;
+  }
+
+  if (state.screen === "settings") {
+    const sec = ["profile", "security", "notifications", "customization"].includes(
+      activeAccountSection
+    )
+      ? activeAccountSection
+      : "profile";
+    return `#/app/settings/${sec}`;
+  }
+
+  if (state.screen === "board") {
+    const board = getActiveBoard();
+    if (board) {
+      const taskPart = state.highlightedTaskId
+        ? `/${encodeURIComponent(state.highlightedTaskId)}`
+        : "";
+      return `#/app/board/${encodeURIComponent(board.id)}${taskPart}`;
+    }
+  }
+
+  return "#/app/home";
+}
+
+function syncUrlWithAppState(replace = false) {
+  const nextHash = buildHashFromAppState();
+  if (window.location.hash === nextHash) return;
+
+  if (replace) {
+    const cleanUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
+    window.history.replaceState(null, "", cleanUrl);
+  } else {
+    window.location.hash = nextHash;
+  }
+}
+
+let isApplyingHashNavigation = false;
+
+function applyRouteFromHash() {
+  if (isApplyingHashNavigation) return;
+  isApplyingHashNavigation = true;
+
+  try {
+    const rawHash = (window.location.hash || "#/").replace(/^#/, "");
+    const parts = rawHash.split("/").filter(Boolean);
+
+    if (!parts.length || (parts.length === 1 && parts[0] === "inicio")) {
+      if (state.isAuthenticated) {
+        state.isAuthenticated = false;
+        saveState();
+      }
+      state.publicPage = "inicio";
+      updateAuthVisibility();
+      navigateToPublicPage("inicio");
+      return;
+    }
+
+    if (parts[0] === "sobre" || parts[0] === "contato") {
+      if (state.isAuthenticated) {
+        state.isAuthenticated = false;
+        saveState();
+      }
+      state.publicPage = parts[0];
+      updateAuthVisibility();
+      navigateToPublicPage(parts[0]);
+      return;
+    }
+
+    if (parts[0] === "auth") {
+      if (state.isAuthenticated) {
+        state.isAuthenticated = false;
+        saveState();
+      }
+      const tab = parts[1] === "register" ? "register" : "login";
+      state.authTab = tab;
+      updateAuthVisibility();
+      showAuthView(tab);
+      return;
+    }
+
+    if (parts[0] === "app") {
+      if (!state.isAuthenticated) {
+        showAuthView("login");
+        return;
+      }
+
+      const section = parts[1] || "home";
+
+      if (section === "settings") {
+        const subsec = ["profile", "security", "notifications", "customization"].includes(
+          parts[2]
+        )
+          ? parts[2]
+          : "profile";
+        openSettingsPage(subsec);
+        return;
+      }
+
+      if (section === "board" && parts[2]) {
+        const boardId = decodeURIComponent(parts[2]);
+        const taskId = parts[3] ? decodeURIComponent(parts[3]) : null;
+        const boardExists = state.boards.some((b) => b.id === boardId);
+        if (boardExists) {
+          openBoardPage(boardId, taskId);
+          return;
+        }
+      }
+
+      goHome();
+    }
+  } finally {
+    isApplyingHashNavigation = false;
+  }
+}
+    
     function navigateToPublicPage(pageName) {
       renderPublicPage(pageName);
       landingPageViewEl.classList.remove("hidden");
       authScreenEl.classList.add("hidden");
       updateWhatsappVisibility();
+      syncUrlWithAppState();
       saveState();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3824,12 +3958,14 @@
       navigateToPublicPage(state.publicPage || "inicio");
     }
 
+    
     function showAuthView(tab = "login") {
       landingPageViewEl.classList.add("hidden");
       authScreenEl.classList.remove("hidden");
       setAuthTab(tab);
       syncRegisterPrivacyGate();
       updateWhatsappVisibility();
+      syncUrlWithAppState();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -3841,6 +3977,7 @@
       document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
       document.getElementById("registerForm").classList.toggle("hidden", isLogin);
       syncRegisterPrivacyGate();
+      syncUrlWithAppState();
     }
 
     function updateDigitalClock() {
@@ -5182,6 +5319,18 @@
     }
 
     updateAuthVisibility();
+
+window.addEventListener("hashchange", () => {
+  applyRouteFromHash();
+});
+
+if (window.location.hash && window.location.hash !== "#") {
+  applyRouteFromHash();
+} else {
+  updateAuthVisibility();
+  syncUrlWithAppState(true);
+}
+    
   </script>
 </body>
 </html>
