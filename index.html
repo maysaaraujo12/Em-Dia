@@ -47,19 +47,73 @@
       --danger: #f87171;
       --danger-bg: rgba(185, 28, 28, 0.18);
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      
     }
 
-    #appShell.dark-theme button.primary {
-      color: var(--bg);
+    .theme-toggle-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 58px;
+      height: 32px;
+      min-height: 32px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: background 0.22s ease, border-color 0.22s ease;
     }
 
-    #appShell.dark-theme button.primary,
-    #appShell.dark-theme button.primary:hover:not(:disabled) {
-      background: #f3f4f6;
-      color: #0f1115;
-      border-color: #f3f4f6;
+    .theme-toggle-btn:hover {
+      background: var(--surface-3);
     }
+
+    .theme-toggle-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: #f59e0b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      pointer-events: none;
+      transform: translateX(26px);
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .theme-toggle-knob svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    .theme-toggle-knob .icon-sun { display: block; }
+    .theme-toggle-knob .icon-moon { display: none; }
+
+    #appShell.dark-theme .theme-toggle-btn {
+      background: #232834;
+      border-color: #384152;
+    }
+
+    #appShell.dark-theme .theme-toggle-knob {
+      transform: translateX(0);
+      background: #171a21;
+      border-color: #384152;
+      color: #93c5fd;
+    }
+
+    #appShell.dark-theme .theme-toggle-knob .icon-sun { display: none; }
+    #appShell.dark-theme .theme-toggle-knob .icon-moon { display: block; }
 
     *, *::before, *::after {
       box-sizing: border-box;
@@ -3535,6 +3589,25 @@
 
       if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0f1115" : accent);
     }
+
+    document.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("#appThemeToggleBtn");
+      if (!toggleBtn) return;
+
+      if (!state.user.customization) {
+        state.user.customization = { theme: "light", accentColor: "#111111", wallpaper: "" };
+      }
+
+      const currentTheme = state.user.customization.theme || "light";
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      state.user.customization.theme = nextTheme;
+
+      const customThemeSelect = document.getElementById("customTheme");
+      if (customThemeSelect) customThemeSelect.value = nextTheme;
+
+      applyThemeAndAccent();
+      saveState();
+    });
 
     function getActiveBoard() {
       if (!Array.isArray(state.boards) || state.boards.length === 0) return null;
