@@ -356,6 +356,123 @@
       }
     }
 
+    .sobre-banner-box {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 28px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .sobre-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .sobre-social-overlay-card {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      width: 268px;
+      max-width: calc(100% - 32px);
+      background: rgba(244, 241, 234, 0.94);
+      color: #16241d;
+      border: 1px solid rgba(22, 36, 29, 0.14);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    body.dark-theme .sobre-social-overlay-card {
+      background: rgba(23, 26, 33, 0.92);
+      color: #f3f4f6;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .sobre-social-link-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      padding: 4px 6px;
+      margin: -4px -6px;
+      border-radius: 12px;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .sobre-social-link-row:hover {
+      background: rgba(0, 0, 0, 0.06);
+      transform: translateX(2px);
+    }
+
+    body.dark-theme .sobre-social-link-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sobre-social-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #172b22;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    body.dark-theme .sobre-social-badge {
+      background: #f3f4f6;
+      color: #0f1115;
+    }
+
+    .sobre-social-badge svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .sobre-social-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .sobre-social-network {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .sobre-social-handle {
+      font-size: 0.78rem;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 680px) {
+      .sobre-social-overlay-card {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 12px;
+        border-radius: 14px;
+      }
+    }
+    
     /* BOTÃO FLUTUANTE WHATSAPP */
     .whatsapp-float {
       position: fixed;
@@ -1736,6 +1853,44 @@
             alt="Foto de Maysa Araújo na seção sobre mim"
             class="sobre-banner-img"
           />
+
+          <div class="sobre-social-overlay-card" aria-label="Redes sociais de Maysa Araújo">
+            <a
+              href="https://www.instagram.com/maysaaraujo___/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sobre-social-link-row"
+            >
+              <span class="sobre-social-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                  <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <span class="sobre-social-text">
+                <span class="sobre-social-network">Instagram</span>
+                <span class="sobre-social-handle">@maysaaraujo___</span>
+              </span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/maysavieiradearaujo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sobre-social-link-row"
+            >
+              <span class="sobre-social-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" fill="currentColor"></path>
+                </svg>
+              </span>
+              <span class="sobre-social-text">
+                <span class="sobre-social-network">LinkedIn</span>
+                <span class="sobre-social-handle">in/maysavieiradearaujo</span>
+              </span>
+            </a>
+          </div>
         </div>
 
         <div class="sobre-columns">
@@ -1744,41 +1899,8 @@
             no terceiro setor, atuando como Coordenadora Geral, Vice-Coordenadora da Comissão ODS e na comunicação institucional no Instituto Cultural e Esportivo
             Força Jovem Bushido. Especialista na organização de fluxos de trabalho digitais, articulação entre equipes, redação corporativa e consolidação de indicadores de impacto.
           </p>
-
-          <div class="social-links-row">
-            <a
-              href="https://www.instagram.com/maysaaraujo___/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              title="Instagram"
-              class="social-round-btn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
-                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
-                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"></circle>
-              </svg>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/maysavieiradearaujo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              class="social-round-btn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="4" ry="4" fill="currentColor"></rect>
-                <circle cx="8" cy="8.2" r="1.3" fill="var(--bg)"></circle>
-                <rect x="6.8" y="10.8" width="2.4" height="6.4" rx="0.6" fill="var(--bg)"></rect>
-                <path d="M11.2 10.8h2.3v0.9c0.4-0.6 1.1-1.1 2.1-1.1 1.7 0 2.6 1.1 2.6 2.9v3.9h-2.4v-3.5c0-0.9-0.4-1.5-1.2-1.5-0.7 0-1.1 0.5-1.3 1-0.1 0.2-0.1 0.5-0.1 0.8v3.4h-2.4z" fill="var(--bg)"></path>
-              </svg>
-            </a>
-          </div>
         </div>
-
+        
         <section class="motiva-section">
           <h2 class="motiva-heading" data-i18n="sobreMotivaTitle">O que me motiva</h2>
 
