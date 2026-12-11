@@ -24,7 +24,17 @@
       --radius: 10px;
     }
 
-    body.dark-theme {
+    #appShell {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    #appShell.dark-theme {
       --bg: #0f1115;
       --surface: #171a21;
       --surface-2: #1f242e;
@@ -37,6 +47,18 @@
       --danger: #f87171;
       --danger-bg: rgba(185, 28, 28, 0.18);
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      
+    }
+
+    #appShell.dark-theme button.primary {
+      color: var(--bg);
+    }
+
+    #appShell.dark-theme button.primary,
+    #appShell.dark-theme button.primary:hover:not(:disabled) {
+      background: #f3f4f6;
+      color: #0f1115;
+      border-color: #f3f4f6;
     }
 
     *, *::before, *::after {
@@ -3369,17 +3391,34 @@
     }
 
     function applyThemeAndAccent() {
+      const shellEl = document.getElementById("appShell");
+      const metaTheme = document.getElementById("metaThemeColor");
+
+      if (!state.isAuthenticated) {
+        document.body.classList.remove("dark-theme");
+        document.body.style.backgroundImage = "";
+        if (shellEl) {
+          shellEl.classList.remove("dark-theme");
+          shellEl.style.removeProperty("--accent-color");
+          shellEl.style.removeProperty("--accent-contrast");
+          shellEl.style.backgroundImage = "";
+        }
+        if (metaTheme) metaTheme.setAttribute("content", "#111111");
+        return;
+      }
+
       const theme = state.user.customization?.theme || "light";
       const rawAccent = state.user.customization?.accentColor || (theme === "dark" ? "#f3f4f6" : "#111111");
       const accent = /^#[0-9A-Fa-f]{6}$/.test(rawAccent) ? rawAccent : (theme === "dark" ? "#f3f4f6" : "#111111");
-      const wallpaper = state.isAuthenticated ? (state.user.customization?.wallpaper || "") : "";
+      const wallpaper = state.user.customization?.wallpaper || "";
 
-      document.body.classList.toggle("dark-theme", theme === "dark");
-      document.documentElement.style.setProperty("--accent-color", accent);
-      document.documentElement.style.setProperty("--accent-contrast", getContrastTextColor(accent));
-      document.body.style.backgroundImage = wallpaper ? `url("${wallpaper}")` : "";
+      if (shellEl) {
+        shellEl.classList.toggle("dark-theme", theme === "dark");
+        shellEl.style.setProperty("--accent-color", accent);
+        shellEl.style.setProperty("--accent-contrast", getContrastTextColor(accent));
+        shellEl.style.backgroundImage = wallpaper ? `url("${wallpaper}")` : "";
+      }
 
-      const metaTheme = document.getElementById("metaThemeColor");
       if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0f1115" : accent);
     }
 
