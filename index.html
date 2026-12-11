@@ -24,6 +24,71 @@
       --radius: 10px;
     }
 
+.theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      color: #1e293b;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--surface-3);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+
+    /* Quando o tema escuro está ativo, o botão exibe o sol em dourado */
+    #appShell.dark-theme .theme-toggle-btn,
+    body.dark-theme .theme-toggle-btn {
+      background: #232834;
+      border-color: #384152;
+      color: #fbbf24;
+    }
+
+    #appShell.dark-theme .theme-toggle-btn:hover,
+    body.dark-theme .theme-toggle-btn:hover {
+      background: #2d3444;
+    }
+
+    .theme-toggle-btn .icon-sun {
+      display: none;
+    }
+
+    .theme-toggle-btn .icon-moon {
+      display: block;
+    }
+
+    #appShell.dark-theme .theme-toggle-btn .icon-sun,
+    body.dark-theme .theme-toggle-btn .icon-sun {
+      display: block;
+    }
+
+    #appShell.dark-theme .theme-toggle-btn .icon-moon,
+    body.dark-theme .theme-toggle-btn .icon-moon {
+      display: none;
+    }
+
+    
     #appShell {
       min-height: 100vh;
       background-color: var(--bg);
@@ -1731,7 +1796,42 @@
         <button type="button" class="public-nav-btn" id="menuSobre" data-public-page="sobre" data-i18n="navSobre">Sobre Mim</button>
         <button type="button" class="public-nav-btn" id="menuContato" data-public-page="contato" data-i18n="navContato">Contato</button>
       </nav>
+<div class="app-topbar-right">
+        <button
+          type="button"
+          id="appThemeToggleBtn"
+          class="theme-toggle-btn"
+          aria-label="Alternar tema claro ou escuro"
+          title="Alternar tema claro ou escuro"
+        >
+          <!-- Lua (aparece no tema claro) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <!-- Sol (aparece no tema escuro) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
 
+        <select id="appLangSelect" class="lang-switcher" aria-label="Idioma">
+          <option value="pt">PT</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+        <button type="button" class="nav-pill" id="openSettingsPageBtn" data-i18n="settingsBtn">⚙️ Configurações</button>
+        <button type="button" class="danger" id="logoutBtn" data-i18n="logoutBtn">Sair</button>
+      </div>
+
+      
       <div style="display:flex;align-items:center;gap:8px;">
         <select id="publicLangSelect" class="lang-switcher" aria-label="Idioma">
           <option value="pt">PT</option>
@@ -3130,6 +3230,19 @@
         tabCustomization: "Personalización"
       }
     };
+
+    document.getElementById("appThemeToggleBtn")?.addEventListener("click", () => {
+      const currentTheme = state.user.customization?.theme || "light";
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      state.user.customization.theme = nextTheme;
+
+      const customThemeSelect = document.getElementById("customTheme");
+      if (customThemeSelect) customThemeSelect.value = nextTheme;
+
+      applyThemeAndAccent();
+      saveState();
+      renderAll();
+    });
 
     const COLUMNS = [
       { id: "todo", title: "A fazer" },
