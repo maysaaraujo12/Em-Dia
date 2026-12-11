@@ -24,6 +24,39 @@
       --radius: 10px;
     }
 
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+    }
+
+    .brand-sun-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-sun-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    
     body.dark-theme {
       --bg: #0f1115;
       --surface: #171a21;
@@ -1698,9 +1731,20 @@
 <body>
   <!-- ÁREA PÚBLICA -->
   <div id="publicArea">
-    <header class="public-topbar">
-      <button type="button" class="brand-mark" id="navHomeLink">
-        <span>✓</span>
+    <button type="button" class="brand-mark" id="navHomeLink">
+        <span class="brand-sun-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </span>
         <span>Em Dia</span>
       </button>
 
